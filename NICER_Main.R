@@ -1,3 +1,13 @@
+#Environment
+
+# install.packages("gitcreds")
+library(gitcreds)
+gitcreds_set()
+
+install.packages("usethis")
+library(usethis)
+use_github()
+
 #First Class#
 
 #Ctl shift f10 to reset

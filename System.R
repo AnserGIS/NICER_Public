@@ -5,30 +5,64 @@
 
 # FOR EACH ROW #################################################################
 
+for (sysRowIndex in rownames(Systemdf)) {
+  iSysRow <- Systemdf[sysRowIndex,1]
 
-# IF the next row is another case,
-  #MIX in any prior overflow up to capacity of the new NBS.
-  #run the new case
-  #Out put from the NBSDevice is MIXED into the tank in THE APPROPRIATE TIME UNIT
+  systemTypeIndex <- grep("^ROWNAME$", colnames(Systemdf), ignore.case = TRUE)
+  sysRowName <- iSysRow[systemTypeIndex]
+    testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
 
-  #Update all tanks
-  ## Update iTank
+    if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
+
+    x <- 1
+    # IF the  row is a case,
+    # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
+
+
+
+    #MIX in any prior overflow up to capacity of the new NBS.
+      #from the CaseLoop
+
+    #run the new case
+      # From the Time step loop
+
+    #Out put from the NBSDevice is MIXED into the tank in THE APPROPRIATE TIME UNIT
+
+    #Update all tanks
+    ## Update iTank
     ## Update overflow tank
     ## Update discharge tank
 
-#ELSE IF the next row is an iTank. 
-    #MIX in any undischarged overflow
-    #Apply any time delay in piping between devices
-    #look ahead for devices and get their time units
-    #Apply any aggregations to smallest of the next steps time units.
-    
-    
-    #FOR EACH aggregate iTank division, treat as Case.
-      #Apply iTank Conditionals to loadings
-      #Apply Division to effluent to each NBS outflow.
-      #Process each NBS in Syystem_tbl order
 
-#Else IF the next row is an NBS, go to next row.
+
+  } else {
+    x <- 2
+
+  }
+
+
+
+  #ELSE IF the next row is an iTank.
+  #MIX in any undischarged overflow
+  #Apply any time delay in piping between devices
+  #look ahead for devices and get their time units
+  #Apply any aggregations to smallest of the next steps time units.
+
+
+  #FOR EACH aggregate iTank division, treat as Case.
+  #Apply iTank Conditionals to loadings
+  #Apply Division to effluent to each NBS outflow.
+  #Process each NBS in Syystem_tbl order
+
+  #Else IF the next row is an NBS, go to next row.
+
+
+
+  print(iSysRow)
+}
+
+SysRowIndex <- 0
+
 
 
 # END FOR EACH ROW #############################################################

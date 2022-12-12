@@ -8,7 +8,7 @@
 for (sysRowIndex in rownames(Systemdf)) {
   iSysRow <- Systemdf[sysRowIndex,1]
 
-  systemTypeIndex <- grep("^ROWNAME$", colnames(Systemdf), ignore.case = TRUE)
+  systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
   sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
 
@@ -17,7 +17,8 @@ for (sysRowIndex in rownames(Systemdf)) {
     x <- 1
     # IF the  row is a case,
     # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
-
+    sysRowName <- paste("^", sysRowName, "$", sep= "")
+    CaseLoad <- grep(sysRowName, rownames(loaddf), perl = TRUE)
 
 
     #MIX in any prior overflow up to capacity of the new NBS.

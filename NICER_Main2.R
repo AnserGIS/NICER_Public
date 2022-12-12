@@ -1,0 +1,818 @@
+Nice.Main.CaseHandler <- function(CaseEnum) {
+
+#Reset  #Parameters
+
+  loadTracker <- loaddf
+  FlowIn <- FlowRateIn
+  FlowOut <- FlowCapacity
+  TimeStep <- 0
+  Saturation <- 0
+  Saturation <- 0
+  TimeStepMax <- 3
+  Remainder <- -1
+  Overflow <- -1
+  returnflow <- FALSE
+  Mixer <- 0
+  XPL <- 0  #XPL is whatever the base x axis is on a segmented model,
+  #which has the break points. In this code it is assumed to be ProcessedLiters
+  XPLStart <- 0
+  XPLEnd <- 0
+
+
+################################### TANK SET UP ################################
+
+  #Set Up Tank ready for outflow
+
+  if(CaseIndependence == TRUE){#resets tank name so new tank will be created
+  #browser(text = "tankName")
+  #Because Cases may be leaf nodes on the System tree they can be independent of
+  #any prior processing (or even a whole new tree)
+  tankName <- NULL} else {
+  }
+
+  #ADD AND MIX INFLUENT FROM aTanks Here
+
+  if(IOSwitch == 0){
+
+
+    #Vol 1 from Loadings
+
+    aTankVol <- 0
+
+    #Find the relevant tank by name from
+
+    dfSysTanksIndex <- nrow(dfSysTanks)
+    lastTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+    lastTankSubIndex <- grep("^subTankCol$", colnames(dfSysTanks))
+    lastTankName <- dfSysTanks[dfSysTanksIndex, lastTankColIndex]
+    lastTankSub  <- dfSysTanks[dfSysTanksIndex, lastTankSubIndex]
+    lastTank = subset(dfSysTanks, TankCol == lastTankName & subTankCol  == lastTankSub)
+    lastTankRowIndex <- which(dfSysTanks$TankCol == lastTankName & dfSysTanks$subTankCol == lastTankSub)
+    aTankVolIndex <- grep("^TotalVolume$", colnames(lastTank))
+
+
+
+
+
+    aTankVol <- lastTank[1, aTankVolIndex]
+    #Check available volume in lastTank
+    AddFromaTank <- 0
+    FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
+    if (CaseIndependence == FALSE){
+      if (aTankPourRate < (aTankVol / loadTracker[CaseEnum, FlowRateIndex])){#Check if enough water in tank
+        AddFromaTank <- aTankPourRate
+        dfSysTanks[lastTankRowIndex, aTankVolIndex] <- (aTankVol - (aTankPourRate * loadTracker[CaseEnum, FlowRateIndex])) #remove the poured water from the tank
+
+
+      } else {
+        AddFromaTank <- (aTankVol / loadTracker[CaseEnum, FlowRateIndex] )
+        dfSysTanks[lastTankRowIndex, aTankVolIndex] <- 0
+      }
+
+    }
+
+    # Loop over the loadings in loadtracker and mix with the tank water
+    LoadEnumMax <- ncol(loadTracker)
+    LoadEnum <- 1
+    while (LoadEnum <= (FlowRateIndex -1)) {
+
+      Load1 <- (loadTracker [CaseEnum, LoadEnum])
+      Vol1 <- loadTracker[CaseEnum, FlowRateIndex]
+
+      Load2 <- lastTank[1, LoadEnum]
+      Vol2 <- AddFromaTank
+
+      mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+      mixedLoading <- mixedLoadList[[1]]
+      mixedVol <- mixedLoadList[[2]]
+      loadTracker[CaseEnum, LoadEnum] <- mixedLoading
+      loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
+      LoadEnum <- LoadEnum + 1
+    }
+
+  }
+
+############ NBS Device Setup ##################################################
+
+  if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
+
+
+  #Find ther NBS absraction infor for the NBSDevice for this CASE
+  loadNBSDevIndex <- grep("NBSDeviceID", colnames(loaddf))
+  NBSDeviceID <- loaddf[CaseEnum,loadNBSDevIndex]
+  NBSDeviceIndex <- grep(NBSDeviceID, rownames(Absdf))
+
+
+  #Get the flow capacity for the NBSDe
+  NBSDeviceCapacityIndex <- grep("CAPACITY", colnames(Absdf))
+  FlowCapacity <- as.numeric(Absdf[NBSDeviceIndex, NBSDeviceCapacityIndex])
+
+  #Get the NBSDeviceType
+  NBSDeviceTypeIndex <- grep("DeviceType", colnames(Absdf))
+  NBSDevType <- Absdf[NBSDeviceIndex, NBSDeviceTypeIndex]
+
+
+
+
+
+########## CALL Time Step Loop ##################################################
+
+
+  Remainder <- -1
+  FirstPass <- 0
+
+  #Handle Overflow (recycle or into tank)
+
+
+  if (returnflow == FALSE)  { #put effluent into a tank
+    Remainder <- Overflow
+    Overflow <- 0
+
+    #browser(text = "new aTank")
+    if (is.null(aTank)) { #Check if a tank is already assigned for the system
+
+      #storageTank HERE
+      #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
+      if (is.null(tankName)) {
+        timeS <- as.character(Sys.time())
+
+        tN1 <- gsub(":", "", timeS)
+        tN2 <- gsub(" ", "_", tN1)
+        tN3 <-gsub("-", "", tN2)
+        tankName <- paste("Filt.Simple_",tN3)
+        tankName <- gsub(" ", "", tankName)
+        subTank <- 1
+      }  else {
+
+        # Continue with current tank name
+
+        #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+        #tankName <- aTank[5]
+        #subTank <- as.double(aTank[6])
+        #browser()
+        if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
+      }
+    }
+
+    #browser(text = "Call iTank")
+    dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+
+  }
+
+  CaseOutPut [CaseEnum, 5] <- CaseEnum
+  CaseEnum <- CaseEnum + 1
+
+
+
+##################### END OF NICE.MAIN.CASELOOP  ######################################
+}
+
+
+Nice.Main.TimeSteploop <- function(CaseEnum) {
+
+
+
+  browser(text= 'Timestep')
+
+
+  if (Remainder > -1)
+  {FlowIn <- (Remainder + FlowRateIn)} else {
+    FlowIn <- FlowRateIn}
+
+
+
+  if (FlowIn > FlowCapacity) {
+    Overflow <- (FlowIn - FlowCapacity)
+    FlowIn <- FlowCapacity
+
+    # direct the overflow to the the overFlowTank
+    LoadEnumMax <- ncol(loadTracker)
+    LoadEnum <- 1
+
+    FlowRateIndex <- grep("FlowRate", colnames(loaddf))
+
+    while (LoadEnum <= (FlowRateIndex -1)) {
+      #Addthe
+      overFlowTank[CaseEnum, LoadEnum] <- loadTracker[CaseEnum, LoadEnum]
+      LoadEnum <- (LoadEnum + 1)}
+    #Then sum the volume per time step, no need to iMIX as the loadings are the same within Cases
+    overFlowTotVolIndex <- grep("^TotalVolume$", colnames(overFlowTank))
+    overFlowTank[CaseEnum, overFlowTotVolIndex] <- (overFlowTank[CaseEnum, overFlowTotVolIndex] + FlowIn)
+  }
+
+  XPLEnd <- XPLStart + FlowIn #For use in Segmented or as condition
+
+
+
+  #Calculate Change in Loadings
+
+  LoadEnumMax <- ncol(loadTracker)
+  LoadEnum <- 1
+
+  FlowRateIndex <- grep("FlowRate", colnames(loaddf))
+
+  # CALL Loadloop #############################################################
+
+  FirstPass <- 1
+  TimeStep = TimeStep + 1
+
+  #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
+  #To reset device state use a new CASE.
+
+
+}
+
+Nice.Main.loadloop <- function(CaseEnum) {
+
+
+  ####################################################################################
+  #################### LOADING LOOP ##################################################
+  ####################################################################################
+
+  while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP
+
+    loadingsColNames <- colnames(loaddf)
+    loadingName <- loadingsColNames[LoadEnum]
+    #browser(text = "Load Loop")
+
+    ########### LOAN ENUM TEMP HARD CODE ??????????????????????????????????????????????
+    #LoadEnum <- 4
+
+    ################# LOAD LOOP WITH RECICULATION ##################################
+
+    if (recirculate != FALSE) {
+
+
+      if (loadTracker [CaseEnum, LoadEnum] > 0) {
+        ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
+        ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
+        if (NBSDevType == "simple.filter") {
+          browser("Simple Filt")
+
+          #Check Select if the laod is a simple, range or errormargin.
+
+          if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
+            #calculate a random number from normal distribution within the range, then randomly add or minus  this
+
+            #Parse the string into mean and max-min
+            testString <- "87.2±3"
+            AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "±", n = Inf, simplify = FALSE)
+            AbsMean <- as.numeric(AbsStr[[1]][1])
+            AbsRange <- as.numeric(AbsStr[[1]][2])
+
+
+            #Get the SD using the range rule  s = (Maximum – Minimum)/4
+            AbsSD = ((AbsMean+AbsRange)-(AbsMean - AbsRange))/4
+            # Draw a value from the normal distribution
+            AbsValRand <- rnorm(1, AbsMean, AbsSD)
+
+            loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbsValRand)
+
+          } else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
+            #Calculate a random value in the range.
+
+            testString <- "80:90"
+            AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], ":", n = Inf, simplify = FALSE)
+            AbsMin <- as.numeric(AbsStr[[1]][1])
+            AbsMax <- as.numeric(AbsStr[[1]][2])
+
+            AbsValRand <- runif(1, min=AbsMin, max=AbsMax)
+
+            loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbsValRand)
+
+          } else if(grepl("&", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
+            # Assume the second term is the actual standard deviation
+            testString <- "80&20.1"
+
+            AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "&", n = Inf, simplify = FALSE)
+            AbsMean <- as.numeric(AbsStr[[1]][1])
+            AbsSD <- as.numeric(AbsStr[[1]][2])
+            AbsValRand <- rnorm(1, AbsMean, AbsSD)
+
+            loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbsValRand)
+
+          } else {
+
+            loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, LoadEnum])) } ####  Abstraction point with Reciculate
+
+        }
+
+
+
+        if (NBSDevType == "lm.Filter") {
+
+          #retrieve the model
+
+          #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
+
+          zz<-textConnection('tempConnection', 'wb')
+          TEXT <- Absdf[CaseEnum, LoadEnum]
+          OutModel <- readRDS(textConnection(TEXT))
+
+
+
+          #TEST DATA END
+
+
+          #DEFAULT ConditionsDF
+          #PercentExtN <- c(0)
+          #PercentExtP <- c(0)
+          #PercentExtColoid <- c(0)
+          #FlowCapacityRatio <- c(0.8)
+          #Temperature <- c(10)
+
+          #Read required conditions from the lm model
+          Conditions <- OutModel$coefficients
+          names(Conditions) <- names(OutModel$coefficients)
+          #Set the fist column to the dependent variable (the loading)
+          names(Conditions)[1] <- loadingName
+          Conditions[1] <- 0
+
+          #loop over each condition and get its value from the loadings table.
+          Conditional_index <- 0
+          for (i in 2: length(Conditions)) {
+
+            ConditionName <- names(Conditions)[i]
+            Conditional_index <- grep(ConditionName, colnames(loaddf))
+            Conditions[i] <- loaddf[CaseEnum, Conditional_index]
+          }
+
+          # HardCoded Conditionals  ##############################################################
+          # A list of special conditions which might be part of a model but must be calculated ###
+          ########################################################################################
+
+          if (ConditionName == "FlowCapacityRatio") {
+            Conditional_index <- grep("FlowRate", colnames(loaddf))
+            FlowR <- loaddf[CaseEnum, Conditional_index]
+
+            Conditional_index <- grep("Capacity", colnames(Absdf))
+            CapacityR <-Absdf[CaseEnum, Conditional_index]
+
+            Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+            Conditions[Conditional_index] <- FlowR/CapacityR
+          }
+
+
+
+
+          CaseModeldf <- data.frame(as.list(Conditions))
+
+
+
+          #CALL iLinear
+          AbstractionPercent <- iLinear(OutModel, CaseModeldf)  #Pass model and prediction terms here
+
+          loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
+
+        }
+
+        if (NBSDevType == "glm.Filter") {
+
+
+          #retrieve the model
+
+          #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
+
+          zz<-textConnection('tempConnection', 'wb')
+          TEXT <- Absdf[CaseEnum, LoadEnum]
+          OutModel <- readRDS(textConnection(TEXT))
+
+
+          #DEFAULT ConditionsDF
+          #PercentExtN <- c(0)
+          #PercentExtP <- c(0)
+          #PercentExtColoid <- c(0)
+          #FlowCapacityRatio <- c(0.8)
+          #Temperature <- c(10)
+
+
+
+
+          #Read required conditions from the lm model
+          Conditions <- OutModel$coefficients
+          names(Conditions) <- names(OutModel$coefficients)
+          #Set the fist column to the dependent variable (the loading)
+          names(Conditions)[1] <- loadingName
+          Conditions[1] <- 0
+
+          #loop over each condition and get its value from the loadings table.
+          Conditional_index <- 0
+          for (i in 1: length(Conditions)) {
+
+            ConditionName <- names(Conditions)[i]
+            Conditional_index <- grep(ConditionName, colnames(loaddf))
+            Conditions[i] <- loaddf[CaseEnum, Conditional_index] #NB Error once itruns out of matchable columns.
+          }
+
+          # HardCoded Conditionals  ##############################################################
+          # A list of special conditions which might be part of a model but must be calculated ###
+          ########################################################################################
+
+          if (ConditionName == "FlowCapacityRatio") {
+            Conditional_index <- grep("FlowRate", colnames(loaddf))
+            FlowR <- loaddf[CaseEnum, Conditional_index]
+
+            Conditional_index <- grep("Capacity", colnames(Absdf))
+            CapacityR <-Absdf[CaseEnum, Conditional_index]
+
+            Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+            Conditions[Conditional_index] <- FlowR/CapacityR
+          }
+
+
+
+          CaseModeldf <- data.frame(as.list(Conditions))
+
+          #CALL iLinear
+          AbstractionPercent <- iGlm(OutModelGlm, CaseModeldf)  #Pass model and prediction terms here
+
+          loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
+
+
+        }
+
+        if (NBSDevType == "Segmented.Filter") {
+
+          OutModel <- 0
+          loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd)
+
+        }
+
+        # WORKING DRAFT
+        if (NBSDevType == "CWBiModel.Filter") {
+
+
+          loadExtract <- iCWetland.BiModal.Caller(CaseEnum, LoadEnum, loadingName, FlowIn, XPLStart)
+
+
+        }
+
+        if (NBSDevType == "Bespoke") {
+
+          #UNSUSED PLACE HOLDER FOR JSON Held Class
+        }
+
+        loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
+
+
+      } else {
+        loadTracker [CaseEnum, LoadEnum] <- 0
+        loadExtract <-0
+      }
+
+      ###########if (recirculate > 0) FirstPass <- 0  #resets first pass so that  CaseOutput fully updated if recirulation used and thus total volume does not accumulate
+      ###
+
+      CaseOutPut [CaseEnum, LoadEnum]  <-  loadTracker [CaseEnum, LoadEnum]
+
+      #Find Field 'TotalVolume' in CaseOutPut
+      TotVolIndex <- grep("^TotalVolume$", colnames(CaseOutPut))
+      #FindField 'FlowRate' in LaodingTracker
+      FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
+      CaseOutPut [CaseEnum, TotVolIndex]  <-  loadTracker [CaseEnum, FlowRateIndex]
+
+      #Output BiProducts
+      if(BiPRatSwitch <- TRUE) {
+        #Get the Columns in the BIPRatioTable with common Field Name element
+        browser(text = "BiP")
+        loadingsColNames <- colnames(loadTracker)
+        loadingName <- loadingsColNames[LoadEnum]
+        loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+
+        #Multiple the loadExtract by the ratio in BiPRatioTable and add to BiPTable
+        i <- 0
+
+        for (i in loadingBiPIndex){
+          BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
+        }
+
+      }
+
+    } else { #No reciculate i.e. load tracker not updated and volume accumulates per case
+      ################# LOAD LOOP WITHOUT RESICULATION ############################################
+
+      if (FirstPass == 0) {
+
+
+        if (loadTracker [LoadEnum,1 ] > 0) {
+
+
+          ######################################################################################################SWITCH HERE FOR OTHER DEVICE TEMPLATES
+
+          if (NBSDevType == "Simple.Filter") {
+            loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, LoadEnum])) } #######  Abstraction point No Reciculate
+
+          if (NBSDevType == "lm.Filter") {
+
+            #retrieve the model
+
+            #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
+
+            zz<-textConnection('tempConnection', 'wb')
+            TEXT <- Absdf[CaseEnum, LoadEnum]
+            OutModel <- readRDS(textConnection(TEXT))
+
+
+
+
+            #TEST DATA END
+
+
+            #DEFAULT ConditionsDF
+            #PercentExtN <- c(0)
+            #PercentExtP <- c(0)
+            #PercentExtColoid <- c(0)
+            #FlowCapacityRatio <- c(0.8)
+            #Temperature <- c(10)
+
+            #Read required conditions from the lm model
+            Conditions <- OutModel$coefficients
+            names(Conditions) <- names(OutModel$coefficients)
+
+            #Set the fist column to the dependent variable (the loading)
+            names(Conditions)[1] <- loadingName
+            Conditions[1] <- 0
+
+            #loop over each condition and get its value from the loadings table.
+            Conditional_index <- 0
+            for (i in 2: length(Conditions)) {
+
+              ConditionName <- names(Conditions)[i]
+              Conditional_index <- grep(ConditionName, colnames(loaddf))
+              Conditions[i] <- loaddf[CaseEnum, Conditional_index]
+            }
+
+            # HardCoded Conditionals  ##############################################################
+            # A list of special conditions which might be part of a model but must be calculated ###
+            ########################################################################################
+
+            if (ConditionName == "FlowCapacityRatio") {
+              Conditional_index <- grep("FlowRate", colnames(loaddf))
+              FlowR <- loaddf[CaseEnum, Conditional_index]
+
+              Conditional_index <- grep("Capacity", colnames(Absdf))
+              CapacityR <-Absdf[CaseEnum, Conditional_index]
+
+              Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+              Conditions[Conditional_index] <- FlowR/CapacityR
+            }
+
+
+
+            CaseModeldf <- data.frame(as.list(Conditions))
+
+            #CALL iLinear
+            AbstractionPercent <- iLinear(OutModel, CaseModeldf)  #Pass model and prediction terms here
+            loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionsPercent)
+          }
+
+          if (NBSDevType == "glm.Filter") {
+
+
+            #retrieve the model
+
+            #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
+
+            zz<-textConnection('tempConnection', 'wb')
+            TEXT <- Absdf[CaseEnum, LoadEnum]
+            OutModel <- readRDS(textConnection(TEXT))
+
+
+            #DEFAULT ConditionsDF
+            #PercentExtN <- c(0)
+            #PercentExtP <- c(0)
+            #PercentExtColoid <- c(0)
+            #FlowCapacityRatio <- c(0.8)
+            #Temperature <- c(10)
+
+
+
+
+            #Read required conditions from the lm model
+            Conditions <- OutModel$coefficients
+            names(Conditions) <- names(OutModel$coefficients)
+            #Set the fist column to the dependent variable (the loading)
+            names(Conditions)[1] <- loadingName
+            Conditions[1] <- 0
+
+            #loop over each condition and get its value from the loadings table.
+            Conditional_index <- 0
+            for (i in 2: length(Conditions)) {
+
+              ConditionName <- names(Conditions)[i]
+              Conditional_index <- grep(ConditionName, colnames(loaddf))
+              Conditions[i] <- loaddf[CaseEnum, Conditional_index]
+            }
+
+            # HardCoded Conditionals  ##############################################################
+            # A list of special conditions which might be part of a model but must be calculated ###
+            ########################################################################################
+
+            if (ConditionName == "FlowCapacityRatio") {
+              Conditional_index <- grep("FlowRate", colnames(loaddf))
+              FlowR <- loaddf[CaseEnum, Conditional_index]
+
+              Conditional_index <- grep("Capacity", colnames(Absdf))
+              CapacityR <-Absdf[CaseEnum, Conditional_index]
+
+              Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+              Conditions[Conditional_index] <- FlowR/CapacityR
+            }
+
+
+
+            CaseModeldf <- data.frame(as.list(Conditions))
+
+            #CALL iLinear
+            AbstractionPercent <- iGlm(OutModelGlm, CaseModeldf)  #Pass model and prediction terms here
+
+            loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
+
+
+          }
+
+          if (NBSDevType == "Segmented.Filter") {
+
+            OutModel <- 0
+            loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd)
+            Return(loadExtract) }
+
+
+          #!!!!!!!!!! UNLIKE LM AND GLM, WHICH RETURN THE RAW RESULT OFTHE MODEL (A PERCENTAGE) WHICH IS THEN CONVERTED TO A TOTAL
+          #!!!!!!!!!! iSegmented RETURNS THE TOTAL DIRECTLY AS IT MUST BE CALCULATED FROM MULTIPLE CALLS TO THE MODEL.
+
+          loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
+
+        } else {loadTracker [CaseEnum, LoadEnum] <- 0}
+
+        #Find Index for TotalVolume
+        TotVolIndex <- grep("^TotalVolume$", colnames(CaseOutPut))
+        #FindField 'FlowRate' in LaodingTracker
+        FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
+
+        CaseOutPut [CaseEnum, LoadEnum]  <-  loadTracker [CaseEnum, LoadEnum]
+        CaseOutPut [CaseEnum, TotVolIndex]  <-  loadTracker [CaseEnum, FlowRateIndex]
+
+
+        #Output BiProducts
+        if(BiPRatSwitch <- TRUE) {
+          #Get the Columns in the BIPRatioTable with common Field Name element
+          loadingsColNames <- colnames(loadTracker)
+          loadingName <- loadingsColNames[LoadEnum]
+          loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+
+          #Multiple the loadExtract by the ratio in BiPRatioTable and apply to BiPTable
+          i <- 0
+          for (i in loadingBiPIndex){
+            BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
+            browser()
+          }
+
+        }
+
+
+
+      } else {CaseOutPut [CaseEnum, 4]  <- CaseOutPut [CaseEnum, 4]  + loadings [CaseEnum, 4]  #Calculate loadExtract from loadings but do not update loadTracker
+
+      #Output BiProducts
+      loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[1, LoadEnum]))   #!!!!!!!!!!!!!!!!!!!!!!!!!   CHECK HARD CODED !!!!!!!!!!!!!!!!!!!!!!!!!!#
+
+
+      ####### NOT loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract #######
+      if(BiPRatSwitch <- TRUE) {
+        #Get the Columns in the BIPRatioTable with common Field Name element
+        loadingsColNames <- colnames(loadTracker)
+        loadingName <- loadingsColNames[LoadEnum]
+        loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+
+        #Multiple the loadExtract by the ratio in BiPRatioTable and apply to BiPTable
+        i <- 0
+        for (i in loadingBiPIndex){
+          BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
+        }
+
+      }
+
+
+      }
+
+    }
+
+    LoadEnum <- (LoadEnum + 1) }
+
+}
+
+Nice.Main.Tankloop <- function(CaseEnum) {}
+
+iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks) {
+  #browser(text = "iTank")
+  #Look for an existing tank and subtank
+
+
+
+  aTank = subset(dfSysTanks, TankCol == tankName & subTankCol == subTank)
+
+  if (is.na(aTank[1,6])) { #add the caseoutput as a new tank)
+    #dfSysTanks[1, 6] <- "test"
+    dfSysTanks <- rbind(dfSysTanks, CaseOutPut[CaseEnum,])
+    sysTankRLen <- nrow(dfSysTanks)
+
+    dfSysTanks[sysTankRLen, 6] <- tankName
+    dfSysTanks[sysTankRLen, 7] <- subTank
+
+  } else {# MIX the influent with existing contents of the target aTank
+
+
+    sysTankRLen <- nrow(dfSysTanks)
+    #iMix <- function(Vol1, Load1, Vol2, Load2)
+
+    Vol1 <- as.double(aTank[4])
+
+    dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks)) #Get Colum Index
+    Vol2 <- dfSysTanks[sysTankRLen, dfSysTotVolIndex]
+    Load1 <- CaseOutPut[1:3]
+    Load2 <- aTank[1:3]
+    mixedLoad <- iMix(Vol1, Load1, Vol2, Load2)
+
+
+    #Now replace the original content of a tank with the mixed new load
+
+    tankColCounter <- 1
+    while (tankColCounter < length(mixedLoad[[1]])) {
+
+      aTank[tankColCounter] <- mixedLoad[[1]][ ,tankColCounter]
+      tankColCounter <- tankColCounter + 1
+    }
+
+
+    aTank[tankColCounter] <- mixedLoad[2][1]
+    aTankRow <- which(dfSysTanks$TankCol == tankName & dfSysTanks$subTankCol == subTank)
+    dfaTank <- as.data.frame(aTank)
+    dfSysTanks[aTankRow,] <- dfaTank
+
+
+    }
+
+
+
+
+
+
+  if (IOSwitch == 0) {
+    #IN
+
+
+
+    if (is.null(subTank)) {  #Assume first tank as receptacle
+
+      if (MixSwitch == 1) {
+        #Mix inflow with existing contents.
+
+        #iMix()
+
+
+
+      }
+
+
+      if (MixSwitch == TRUE) {
+        #Check if Tank Empty
+        #If tank is not empty create new tank and warning message.
+
+        #iMix()
+
+      }
+
+    } else {#check if subtank exists, if not create new one.
+
+      if (MixSwitch == TRUE) {
+        #Mix inflow with existing contents of subtank.
+
+        #iMix()
+
+
+
+      }
+
+
+      if (MixSwitch == TRUE) {
+        #Check if Tank Empty
+        #If tank is not empty create new tank and warning message that newsubtank needed.
+
+        #iMix()
+
+      }
+
+
+    }
+
+  } else {
+
+    #OUT
+
+
+
+  }
+
+  return(dfSysTanks)
+}

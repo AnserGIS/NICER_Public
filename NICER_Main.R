@@ -671,7 +671,7 @@ aTank <- NULL
 
 
 
-Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstractions, tankName) {
+  Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstractions, tankName) {
 
   #Parameters
 
@@ -756,6 +756,11 @@ Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstraction
     NBSDevType <- Absdf[NBSDeviceIndex, NBSDeviceTypeIndex]
     #??????????????????????????????????????????????   Need Txt Based Device Name  to Match grep for NBSDeviceIndex ????????????????????
 
+
+
+
+
+
     #ADD AND MIX INFLUENT FROM aTanks Here ..
     if(IOSwitch == 0){
 
@@ -783,7 +788,6 @@ Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstraction
 
 
       #Pour Rate from Tank Per Timestep
-
 
       #Check available volume in lastTank
       AddFromaTank <- 0
@@ -932,7 +936,7 @@ Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstraction
                 # Draw a value from the normal distribution
                 AbsValRand <- rnorm(1, AbsMean, AbsSD)
 
-                loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbsValRand]))
+                loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbsValRand)
 
               } else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
                 #Calculate a random value in the range.
@@ -944,7 +948,7 @@ Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstraction
 
                 AbsValRand <- runif(1, min=AbsMin, max=AbsMax)
 
-                loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbsValRand))
+                loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbsValRand)
 
               } else if(grepl("&", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
                 # Assume the second term is the actual standard deviation
@@ -962,6 +966,8 @@ Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstraction
                 loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, LoadEnum])) } ####  Abstraction point with Reciculate
 
               }
+
+
 
             if (NBSDevType == "lm.Filter") {
 
@@ -1455,8 +1461,6 @@ Filt.Simple <- function(DevName, Loadings, FlowRateIn, FlowCapacity, Abstraction
 ###############################################################################################################################
 ########################  TANKS AND MIXING   ##################################################################################
 ###############################################################################################################################
-
-#iStore //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #a storage tank accumulates remainder from previous steps as an array of the same structure as
 #the loading tracker. From each run the total remaining volume will be added and the net concentration of each loading calculated via iMix

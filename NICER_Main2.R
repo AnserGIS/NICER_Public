@@ -712,13 +712,16 @@ iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
 
   aTank = subset(dfSysTanks, TankCol == tankName & subTankCol == subTank)
 
-  if (is.na(aTank[1,6])) { #add the caseoutput as a new tank)
+
+  TankColIndex <- grep("TankCol", colnames(dfSysTanks))
+
+  if (is.na(aTank[1,TankColIndex])) { #add the caseoutput as a new tank)
     #dfSysTanks[1, 6] <- "test"
     dfSysTanks <- rbind(dfSysTanks, CaseOutPut[CaseEnum,])
     sysTankRLen <- nrow(dfSysTanks)
 
-    dfSysTanks[sysTankRLen, 6] <- tankName
-    dfSysTanks[sysTankRLen, 7] <- subTank
+    dfSysTanks[sysTankRLen, TankColIndex] <- tankName
+    dfSysTanks[sysTankRLen, TankColIndex+1] <- subTank
 
   } else {# MIX the influent with existing contents of the target aTank
 
@@ -816,3 +819,22 @@ iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
 
   return(dfSysTanks)
 }
+
+iCreateTankLoadingArray <- function (tankName) {
+
+  #Adds a blank loadingArray to the tank
+  cnames <- colnames(loaddf) #NB Period and FlowRate is Number or RAND#
+  rnames <- toString(c(1:Systemdf$Periods[CaseEnum]))
+  rnames <- str(rnames)
+  tankLoadArray
+  tankLoadArray <- array(c(length(rnames):length(cnames)), dim=c(length(rnames), length(cnames)))
+  colnames(tankLoadArray) <- cnames
+
+  #Name the new loading matrix
+  return(tankLoadArray)
+}
+
+
+
+
+

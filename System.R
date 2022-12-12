@@ -18,8 +18,16 @@ for (sysRowIndex in rownames(Systemdf)) {
     # IF the  row is a case,
     # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
     sysRowName <- paste("^", sysRowName, "$", sep= "")
-    CaseLoad <- grep(sysRowName, rownames(loaddf), perl = TRUE)
+    CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
 
+
+
+
+
+
+
+
+    #Call CaseHandeler
 
     #MIX in any prior overflow up to capacity of the new NBS.
       #from the CaseLoop
@@ -68,7 +76,25 @@ SysRowIndex <- 0
 
 # END FOR EACH ROW #############################################################
 
-
 #Trigger report
+
+print("loadings")
+print(loadings)
+
+print("loadTracker")
+print(loadTracker)
+
+
+print("BiPTable")
+print(BiPTable)
+
+
+print("CaseOutPut")
+print(CaseOutPut)
+
+
+print("dfSysTanks")
+print(dfSysTanks)
+
 #Report from Discharge Tank
 #Report from final tank

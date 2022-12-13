@@ -1,12 +1,12 @@
 #Environment
 
 # install.packages("gitcreds")
-library(gitcreds)
-gitcreds_set()
 
 install.packages("usethis")
 library(usethis)
 use_github()
+
+gitcreds::gitcreds_set("https://github.com")
 
 #First Class#
 
@@ -115,6 +115,9 @@ LoadingsColName <- "NoName"
 
 #loadings <- array(c(1:9),dim=c(5,8),dimnames= list(rnames,cnames))
 #CaseOutPut <- array(c(0),dim=c(5,5),dimnames= list(rnames, CaseOutputNames)) #net loadings after 1 case of X time steps period
+
+
+
 
 CaseOutPut <- loaddf
 for (i in 1:(ncol(CaseOutPut))) {
@@ -1314,6 +1317,7 @@ aTank <- NULL
               loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
 
             } else {loadTracker [CaseEnum, LoadEnum] <- 0}
+
 
             #Find Index for TotalVolume
             TotVolIndex <- grep("^TotalVolume$", colnames(CaseOutPut))

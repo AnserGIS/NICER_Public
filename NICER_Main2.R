@@ -824,9 +824,10 @@ iCreateTankLoadingArray <- function (tankName) {
 
   #Adds a blank loadingArray to the tank
   cnames <- colnames(loaddf) #NB Period and FlowRate is Number or RAND#
-  rnames <- toString(c(1:Systemdf$Periods[CaseEnum]))
+  rnames <- toString(c(1:Systemdf$Periods[CaseEnum])+1)
   rnames <- str(rnames)
   tankLoadArray
+  cnames <- append(cnames, "TimePeriod")
   tankLoadArray <- array(c(length(rnames):length(cnames)), dim=c(length(rnames), length(cnames)))
   colnames(tankLoadArray) <- cnames
 

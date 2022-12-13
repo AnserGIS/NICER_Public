@@ -3,6 +3,43 @@
 #This  code will read the NBS System table row by row and run the NBS System in order.
 #Connect to the CASE table in post gress and read each line in order,
 
+
+#Define Case Output Table
+# Get the index range for loadings up to FlowRate
+FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
+loadNames <- colnames(loaddf)
+loadNames <- loadNames[1:FlowRateColIndex-1]
+CaseNames <- colnames(loaddf)
+CaseNames <- CaseNames[FlowRateColIndex: (length(CaseNames))]
+CaseNames2 <- append(CaseNames,"loadings")
+
+loadRows <- length(rownames(loaddf))
+loadCols <- length(CaseNames2)
+rnames <-rownames(loaddf)
+CaseOutPutB <- array(c(0),dim=c(loadRows, loadCols),dimnames= list(rnames, CaseNames2)) #net loadings after 1 case of X time steps period
+CaseOutPutB <- as.data.frame(CaseOutPut)
+
+
+#Create a dataframe with a matrix in on column
+myDF <- data.frame(i=integer(), loadArray=I(list()))
+myDF[1:10, 'i'] <- 1
+myDF[[1, 'loadArray']] <- matrix(1:100, nrow = 10, ncol = 9)
+colnames(myDF[[1,2]]) <- loadNames
+rownames(myDF[[1,2]]) <- rnames
+
+#Cbind CaseOutPut to myDF
+
+CaseOutPut <- cbind(myDF, CaseOutPutB)
+
+
+#CaseOutPut <- loaddf
+#for (i in 1:(ncol(CaseOutPut))) {
+#  for (r in 1:(nrow(CaseOutPut))) {
+#    CaseOutPut[i,r] <- "NA"
+#  }
+#}
+
+
 # FOR EACH ROW #################################################################
 
 for (sysRowIndex in rownames(Systemdf)) {
@@ -26,8 +63,70 @@ for (sysRowIndex in rownames(Systemdf)) {
 
 
 
+    PeriodIndex <- grep("Period", colnames(loaddf))
+    while (TimeStep < loaddf[CaseEnum,PeriodIndex]) {
 
-    #Call CaseHandeler
+      #Call CaseHandeler
+
+
+
+      Remainder <- -1
+      FirstPass <- 0
+
+
+##########  Handle OVERFLOW (recycle or into tank) #############################
+
+      if (returnflow == FALSE)  { #put effluent into a tank
+        Remainder <- Overflow
+        Overflow <- 0
+
+        #browser(text = "new aTank")
+        if (is.null(aTank)) { #Check if a tank is already assigned for the system
+
+          #storageTank HERE
+          #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
+          if (is.null(tankName)) {
+            timeS <- as.character(Sys.time())
+
+            tN1 <- gsub(":", "", timeS)
+            tN2 <- gsub(" ", "_", tN1)
+            tN3 <-gsub("-", "", tN2)
+            tankName <- paste("Overflow",tN3)
+            tankName <- gsub(" ", "", tankName)
+            subTank <- 1
+          }  else {
+
+            # Continue with current tank name
+
+            #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+            #tankName <- aTank[5]
+            #subTank <- as.double(aTank[6])
+            #browser()
+            if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
+          }
+        }
+
+
+        # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        #browser(text = "Call iTank")
+        dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+
+        # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+########################### END OVERFLOW #######################################
+
+      }
+
+      CaseOutPut [CaseEnum, 5] <- CaseEnum
+
+
+      FirstPass <- 1
+      TimeStep = TimeStep + 1
+      #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
+      #To reset device state use a new CASE.
+
+    }
+
 
     #MIX in any prior overflow up to capacity of the new NBS.
       #from the CaseLoop
@@ -98,3 +197,21 @@ print(dfSysTanks)
 
 #Report from Discharge Tank
 #Report from final tank
+
+
+
+
+iCreateTankLoadingArray <- function (tankName, loadNames) {
+
+  #Adds a blank loadingArray to the tank
+  cnames <- loadNames #NB Period and FlowRate is Number or RAND#
+  rnames <- toString(c(1:Systemdf$Period[CaseEnum])+1)
+  rnames <- str(rnames)
+  tankLoadArray
+  cnames <- append(cnames, "TimePeriod")
+  tankLoadArray <- array(c(length(rnames):length(cnames)), dim=c(length(rnames), length(cnames)))
+  colnames(tankLoadArray) <- cnames
+
+  #Name the new loading matrix
+  return(tankLoadArray)
+  }

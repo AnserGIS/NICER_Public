@@ -9,28 +9,37 @@
 FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
 loadNames <- colnames(loaddf)
 loadNames <- loadNames[1:FlowRateColIndex-1]
+loadNames <- append(loadNames, "Period")
+
 CaseNames <- colnames(loaddf)
 CaseNames <- CaseNames[FlowRateColIndex: (length(CaseNames))]
-CaseNames2 <- append(CaseNames,"loadings")
+CaseNames2 <- append(CaseNames,"loadings")Case
 
 loadRows <- length(rownames(loaddf))
+loadP <- rep("P", 10)
+loadN <- c(1:10)
+
+rowPnames <- c(t(outer(loadP, loadN, paste, sep = "")))
+rowPnames <- rowPnames[1:loadRows]
+
 loadCols <- length(CaseNames2)
 rnames <-rownames(loaddf)
 CaseOutPutB <- array(c(0),dim=c(loadRows, loadCols),dimnames= list(rnames, CaseNames2)) #net loadings after 1 case of X time steps period
-CaseOutPutB <- as.data.frame(CaseOutPut)
+CaseOutPutB <- as.data.frame(CaseOutPutB)
 
 
 #Create a dataframe with a matrix in on column
 myDF <- data.frame(i=integer(), loadArray=I(list()))
 myDF[1:10, 'i'] <- 1
-myDF[[1, 'loadArray']] <- matrix(1:100, nrow = 10, ncol = 9)
+myDF[[1, 'loadArray']] <- matrix(1:90, nrow =  length(rowPnames), ncol = length(loadNames))
 colnames(myDF[[1,2]]) <- loadNames
-rownames(myDF[[1,2]]) <- rnames
+rownames(myDF[[1,2]]) <- rowPnames
 
 #Cbind CaseOutPut to myDF
 
 CaseOutPut <- cbind(myDF, CaseOutPutB)
 
+#Format to read CaseOutPut CaseOutPut[[1,2]][CaseEnum,loadEnum]
 
 #CaseOutPut <- loaddf
 #for (i in 1:(ncol(CaseOutPut))) {

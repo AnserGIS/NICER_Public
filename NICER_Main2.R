@@ -168,6 +168,7 @@ Nice.Main.CaseHandler <- function(CaseEnum) {
 }
 
 
+
 Nice.Main.TimeSteploop <- function(CaseEnum) {
 
 
@@ -213,11 +214,7 @@ Nice.Main.TimeSteploop <- function(CaseEnum) {
 
   # CALL Loadloop #############################################################
 
-  FirstPass <- 1
-  TimeStep = TimeStep + 1
 
-  #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
-  #To reset device state use a new CASE.
 
 
 }
@@ -454,10 +451,17 @@ Nice.Main.loadloop <- function(CaseEnum) {
 
         loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
 
+        ########################################################################
+        ##########  UPDATE TANK ARRAY HERE
+        ########################################################################
+
 
       } else {
         loadTracker [CaseEnum, LoadEnum] <- 0
         loadExtract <-0
+        ########################################################################
+        ##########  UPDATE TANK ARRAY HERE
+        ########################################################################
       }
 
       ###########if (recirculate > 0) FirstPass <- 0  #resets first pass so that  CaseOutput fully updated if recirulation used and thus total volume does not accumulate
@@ -653,6 +657,9 @@ Nice.Main.loadloop <- function(CaseEnum) {
         CaseOutPut [CaseEnum, LoadEnum]  <-  loadTracker [CaseEnum, LoadEnum]
         CaseOutPut [CaseEnum, TotVolIndex]  <-  loadTracker [CaseEnum, FlowRateIndex]
 
+        ########################################################################
+        ##########  UPDATE TANK ARRAY HERE
+        ########################################################################
 
         #Output BiProducts
         if(BiPRatSwitch <- TRUE) {
@@ -702,7 +709,16 @@ Nice.Main.loadloop <- function(CaseEnum) {
 
 }
 
+
+
+
+
+
+
 Nice.Main.Tankloop <- function(CaseEnum) {}
+
+
+
 
 iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks) {
   #browser(text = "iTank")
@@ -820,19 +836,6 @@ iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
   return(dfSysTanks)
 }
 
-iCreateTankLoadingArray <- function (tankName) {
-
-  #Adds a blank loadingArray to the tank
-  cnames <- colnames(loaddf) #NB Period and FlowRate is Number or RAND#
-  rnames <- toString(c(1:Systemdf$Periods[CaseEnum])+1)
-  rnames <- str(rnames)
-  tankLoadArray
-  cnames <- append(cnames, "TimePeriod")
-  tankLoadArray <- array(c(length(rnames):length(cnames)), dim=c(length(rnames), length(cnames)))
-  colnames(tankLoadArray) <- cnames
-
-  #Name the new loading matrix
-  return(tankLoadArray)
 }
 
 

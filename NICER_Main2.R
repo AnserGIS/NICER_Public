@@ -1,4 +1,4 @@
-Nice.Main.CaseHandler <- function(CaseEnum) {
+Nice.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep) {
 
 #Reset  #Parameters
 
@@ -113,8 +113,6 @@ Nice.Main.CaseHandler <- function(CaseEnum) {
 
 
 
-
-
 ########## CALL Time Step Loop ##################################################
 
 
@@ -169,7 +167,7 @@ Nice.Main.CaseHandler <- function(CaseEnum) {
 
 
 
-Nice.Main.TimeSteploop <- function(CaseEnum) {
+Nice.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 
 
@@ -212,14 +210,15 @@ Nice.Main.TimeSteploop <- function(CaseEnum) {
 
   FlowRateIndex <- grep("FlowRate", colnames(loaddf))
 
-  # CALL Loadloop #############################################################
+  # CALL Loadloop pass, CaseEnum, TimeStart, TimeStep
+  #############################################################
 
 
 
 
 }
 
-Nice.Main.loadloop <- function(CaseEnum) {
+Nice.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
 
   ####################################################################################
@@ -454,11 +453,19 @@ Nice.Main.loadloop <- function(CaseEnum) {
         ########################################################################
         ##########  UPDATE TANK ARRAY HERE
         ########################################################################
-
+        CaseOutPut[[1,2]][TimeStep,LoadEnum] <- loadTracker [CaseEnum, LoadEnum]
+        x <- NULL
+        x <- length(CaseOutPut[[1,2]][1,])
+        CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
 
       } else {
         loadTracker [CaseEnum, LoadEnum] <- 0
         loadExtract <-0
+        CaseOutPut[[1,2]][TimeStep,LoadEnum] <- 0
+        x <- NULL
+        x <- length(CaseOutPut[[1,2]][1,])
+        CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
+
         ########################################################################
         ##########  UPDATE TANK ARRAY HERE
         ########################################################################
@@ -467,13 +474,25 @@ Nice.Main.loadloop <- function(CaseEnum) {
       ###########if (recirculate > 0) FirstPass <- 0  #resets first pass so that  CaseOutput fully updated if recirulation used and thus total volume does not accumulate
       ###
 
-      CaseOutPut [CaseEnum, LoadEnum]  <-  loadTracker [CaseEnum, LoadEnum]
+      #CaseOutPut [CaseEnum, LoadEnum]  <-  loadTracker [CaseEnum, LoadEnum]
+      CaseOutPut[[1,2]][TimeStep,LoadEnum] <- loadTracker [CaseEnum, LoadEnum]
+      x <- NULL
+      x <- length(CaseOutPut[[1,2]][1,])
+      CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
+
+
 
       #Find Field 'TotalVolume' in CaseOutPut
       TotVolIndex <- grep("^TotalVolume$", colnames(CaseOutPut))
       #FindField 'FlowRate' in LaodingTracker
       FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
       CaseOutPut [CaseEnum, TotVolIndex]  <-  loadTracker [CaseEnum, FlowRateIndex]
+
+      CaseOutPut[[1,2]][TimeStep,LoadEnum] <- loadTracker [CaseEnum, LoadEnum]
+      x <- NULL
+      x <- length(CaseOutPut[[1,2]][1,])
+      CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
+
 
       #Output BiProducts
       if(BiPRatSwitch <- TRUE) {
@@ -708,12 +727,6 @@ Nice.Main.loadloop <- function(CaseEnum) {
     LoadEnum <- (LoadEnum + 1) }
 
 }
-
-
-
-
-
-
 
 Nice.Main.Tankloop <- function(CaseEnum) {}
 

@@ -36,8 +36,8 @@ colnames(myDF[[1,2]]) <- loadNames
 rownames(myDF[[1,2]]) <- rowPnames
 
 #Cbind CaseOutPut to myDF
-
 CaseOutPut <- cbind(myDF, CaseOutPutB)
+CaseOutPut[[1,2]][] <- NA
 
 #Format to read CaseOutPut CaseOutPut[[1,2]][CaseEnum,loadEnum]
 

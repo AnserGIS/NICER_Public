@@ -1,4 +1,4 @@
-NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep) {
+NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf) {
 
 #Reset  #Parameters
 
@@ -43,7 +43,8 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep) {
     aTankVol <- 0
 
     #Find the relevant tank by name from
-
+    sysdf <- Systemdf
+    dfSysTanks <- dfSysTanks
     dfSysTanksIndex <- nrow(dfSysTanks)
     lastTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
     lastTankSubIndex <- grep("^subTankCol$", colnames(dfSysTanks))

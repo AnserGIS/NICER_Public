@@ -12,7 +12,7 @@ source("NICER_Main2.R")
 #setClass("NICE.System", list(name="SimpleSUD1", id="numeric", contact="character"))
 
 
-#Hard Coded Variables
+#Hard Coded Variables and Switches
 
 #Define afew hard coded variables for now.
 
@@ -22,14 +22,39 @@ FlowCapacity <- 1000
 tankName <- NULL
 aTank <- NULL
 #NBSDeviceID <- "Device5" #The ID of the device to find it in the Abstractions table.
+#Switches
+recirculate <- TRUE
+FirstPass <- 0
+BiPRatSwitch <- FALSE
+NBSDevType <- "NOT PICKED UP"
+
+#Switch to control how effluent is stored/mixed between periods and cases
+CaseIndependence <- TRUE
+DeviceIndependence <- TRUE
+subTankPerPeriod <- TRUE
+
+POUR <- TRUE #True if content of tank to be release, false if not
+IOSwitch <- 0 #0 for inlwo, 1 for outflow
+MixSwitch <- FALSE #True if the influent is to be mixed with any existing water FALSE if to go into new subtank.
+aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the system. #0 switches off code #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Hard Coded - To be controlled from setup.
+
+# Pre Allocation ################################################################
 
 
-#Function Calls
+#BiPRatioTable <- array(c(1:9),dim=c(5,4),dimnames= list(rnames, bipcnames)) #BiProductRatioTable
+#dfSystanksOld <- dfSysTanks
+
+
+#Function Calls  ####################################################################
+
 System.R.SystemRun()  # For calling function from source. #
 
+
+######################  Functions #################################################
 System.R.SystemRun <- function() {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
+  debug(System.R.SystemRun)
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)
   loadNames <- loadNames[1:FlowRateColIndex-1]
@@ -68,6 +93,28 @@ System.R.SystemRun <- function() {
 
 
 
+  dfSysTanks <- as.data.frame(CaseOutPut)  #a dataframe array of tanks which can take the output from Cases
+
+  #Add ID columns and set all to Null
+
+  #'Get a list which is same length as roas in Case TAble
+
+  empty_vec <- rep(NA, nrow(CaseOutPut))
+
+  #TankCol <- c("test", "test", "test","test", "test")
+  TankCol <- empty_vec
+  dfSysTanks['TankCol'] <- TankCol
+  #subTankCol <- c("test", "test", "test", "test")
+  subTankCol <- empty_vec
+  dfSysTanks['subTankCol'] <- TankCol
+  dfSysTanks <- dfSysTanks[NULL,]
+
+  #Indexes
+  LoadingsColName <- "NoName"
+
+
+  browser(text = "SystemSetup")
+
   #########################  FOR EACH ROW IN CASE TABLE ###########################
   sysRowIndex <- 1
   for (sysRowIndex in rownames(Systemdf)) {
@@ -93,7 +140,7 @@ System.R.SystemRun <- function() {
 
         #Call CaseHandeler,
         debug(NICE.Main.CaseHandler)
-        CaseOut <- NICE.Main.CaseHandler(CaseEnum, TimeStart, TimeStep)
+        CaseOut <- NICE.Main.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
 
 

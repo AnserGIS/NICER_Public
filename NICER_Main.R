@@ -2,16 +2,16 @@
 
 # install.packages("gitcreds")
 
-install.packages("usethis")
-library(usethis)
-use_github()
+#install.packages("usethis")
+#library(usethis)
+#use_github()
 
-gitcreds::gitcreds_set("https://github.com")
+#gitcreds::gitcreds_set("https://github.com")
 
 #First Class#
 
 #Ctl shift f10 to reset
-#rm(list=ls()) to clear
+#rm(list=ls( ))to clear
 
 #install.packages("jsonlite")
 #install.packages("segmented")
@@ -850,7 +850,7 @@ aTank <- NULL
     #if (subTankPerPeriod == FALSE) {subTank <- CaseEnum}  #Switch for subtank #TANKS ONLY PER CASE
 
 
-    PeriodIndex <- grep("Period", colnames(loaddf))
+    PeriodIndex <- grep("Periods", colnames(Systemdf))
 
     ####################################################################################
     #################### TIME STEP LOOP ################################################
@@ -1344,9 +1344,9 @@ aTank <- NULL
 
             }
 
+          } else {
 
-
-          } else {CaseOutPut [CaseEnum, 4]  <- CaseOutPut [CaseEnum, 4]  + loadings [CaseEnum, 4]  #Calculate loadExtract from loadings but do not update loadTracker
+            CaseOutPut [CaseEnum, 4]  <- CaseOutPut [CaseEnum, 4]  + loadings [CaseEnum, 4]  #Calculate loadExtract from loadings but do not update loadTracker
 
           #Output BiProducts
           loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[1, LoadEnum]))   #!!!!!!!!!!!!!!!!!!!!!!!!!   CHECK HARD CODED !!!!!!!!!!!!!!!!!!!!!!!!!!#

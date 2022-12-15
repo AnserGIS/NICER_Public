@@ -1,7 +1,9 @@
-Nice.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep) {
+NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep) {
 
 #Reset  #Parameters
 
+
+  browser(text = "MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
@@ -19,8 +21,9 @@ Nice.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep) {
   XPLEnd <- 0
 
 
-################################### TANK SET UP ################################
 
+################################### TANK SET UP ################################
+  browser(text= 'tank set up')
   #Set Up Tank ready for outflow
 
   if(CaseIndependence == TRUE){#resets tank name so new tank will be created
@@ -167,9 +170,7 @@ Nice.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep) {
 
 
 
-Nice.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
-
-
+NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
   browser(text= 'Timestep')
 
@@ -218,7 +219,7 @@ Nice.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-Nice.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
+NICE.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
 
   ####################################################################################
@@ -698,7 +699,19 @@ Nice.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
 
 
-      } else {CaseOutPut [CaseEnum, 4]  <- CaseOutPut [CaseEnum, 4]  + loadings [CaseEnum, 4]  #Calculate loadExtract from loadings but do not update loadTracker
+      } else {
+
+        #CaseOutPut [CaseEnum, 4]  <- CaseOutPut [CaseEnum, 4]  + loadings [CaseEnum, 4]  #Calculate loadExtract from loadings but do not update loadTracker
+
+        x <- NULL
+        x <- length(CaseOutPut[[1,2]][1,]) #ToGetPeriods
+        CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
+
+        x <- NULL
+        x <- (length(CaseOutPut[[1,2]][1,])) -1 #ToGetTotalVolume in Rate*Period
+
+        CaseOutPut[[1,2]][TimeStep,x] < - CaseOutPut[[1,2]][TimeStep - 1,x] + loadings[CaseEnum, FlowRateColIndex]  #!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED NEED TO FIND
+
 
       #Output BiProducts
       loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[1, LoadEnum]))   #!!!!!!!!!!!!!!!!!!!!!!!!!   CHECK HARD CODED !!!!!!!!!!!!!!!!!!!!!!!!!!#
@@ -728,7 +741,7 @@ Nice.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-Nice.Main.Tankloop <- function(CaseEnum) {}
+NICE.Main.Tankloop <- function(CaseEnum) {}
 
 
 
@@ -849,7 +862,7 @@ iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
   return(dfSysTanks)
 }
 
-}
+
 
 
 

@@ -1,214 +1,232 @@
+
 #NBS Systems
 
 #This  code will read the NBS System table row by row and run the NBS System in order.
 #Connect to the CASE table in post gress and read each line in order,
 
-
-#Define Case Output Table
-# Get the index range for loadings up to FlowRate
-FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
-loadNames <- colnames(loaddf)
-loadNames <- loadNames[1:FlowRateColIndex-1]
-loadNames <- append(loadNames, "Period")
-
-CaseNames <- colnames(loaddf)
-CaseNames <- CaseNames[FlowRateColIndex: (length(CaseNames))]
-CaseNames2 <- append(CaseNames,"loadings")Case
-
-loadRows <- length(rownames(loaddf))
-loadP <- rep("P", 10)
-loadN <- c(1:10)
-
-rowPnames <- c(t(outer(loadP, loadN, paste, sep = "")))
-rowPnames <- rowPnames[1:loadRows]
-
-loadCols <- length(CaseNames2)
-rnames <-rownames(loaddf)
-CaseOutPutB <- array(c(0),dim=c(loadRows, loadCols),dimnames= list(rnames, CaseNames2)) #net loadings after 1 case of X time steps period
-CaseOutPutB <- as.data.frame(CaseOutPutB)
+#######################################  SOURCES ###################################
+source("NICER_Main2.R")
 
 
-#Create a dataframe with a matrix in on column
-myDF <- data.frame(i=integer(), loadArray=I(list()))
-myDF[1:10, 'i'] <- 1
-myDF[[1, 'loadArray']] <- matrix(1:90, nrow =  length(rowPnames), ncol = length(loadNames))
-colnames(myDF[[1,2]]) <- loadNames
-rownames(myDF[[1,2]]) <- rowPnames
-
-#Cbind CaseOutPut to myDF
-CaseOutPut <- cbind(myDF, CaseOutPutB)
-CaseOutPut[[1,2]][] <- NA
-
-#Format to read CaseOutPut CaseOutPut[[1,2]][CaseEnum,loadEnum]
-
-#CaseOutPut <- loaddf
-#for (i in 1:(ncol(CaseOutPut))) {
-#  for (r in 1:(nrow(CaseOutPut))) {
-#    CaseOutPut[i,r] <- "NA"
-#  }
-#}
+##### CLASSES
+#setClass("NICE.System", list(name="SimpleSUD1", id="numeric", contact="character"))
 
 
-# FOR EACH ROW #################################################################
+#Hard Coded Variables
 
-for (sysRowIndex in rownames(Systemdf)) {
-  iSysRow <- Systemdf[sysRowIndex,1]
+#Define afew hard coded variables for now.
 
-  systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
-  sysRowName <- iSysRow[systemTypeIndex]
+FlowRateIn <- 1000
+FlowCapacity <- 1000
+
+tankName <- NULL
+aTank <- NULL
+#NBSDeviceID <- "Device5" #The ID of the device to find it in the Abstractions table.
+
+
+#Function Calls
+System.R.SystemRun()  # For calling function from source. #
+
+System.R.SystemRun <- function() {
+  #Define Case Output Table
+  # Get the index range for loadings up to FlowRate
+  FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
+  loadNames <- colnames(loaddf)
+  loadNames <- loadNames[1:FlowRateColIndex-1]
+  loadNames <- append(loadNames, "FlowRate")
+  loadNames <- append(loadNames, "Period")
+  loadNameLength <- length(loadNames)
+
+  CaseNames <- colnames(loaddf)
+  CaseNames <- CaseNames[FlowRateColIndex: (length(CaseNames))]
+  #CaseNames2 <- append(CaseNames,"loadings")Case
+
+  loadRows <- length(rownames(loaddf))
+  loadP <- rep("P", 10)
+  loadN <- c(1:10)
+
+  rowPnames <- c(t(outer(loadP, loadN, paste, sep = "")))
+  rowPnames <- rowPnames[1:loadRows]
+
+  loadCols <- length(CaseNames)
+  rnames <-rownames(loaddf)
+  CaseOutPutB <- array(c(0),dim=c(loadRows, loadCols),dimnames= list(rnames, CaseNames)) #net loadings after 1 case of X time steps period
+  CaseOutPutB <- as.data.frame(CaseOutPutB)
+
+  myDFSize <- loadRows * loadNameLength
+
+  #Create a dataframe with a matrix in on column
+  myDF <- data.frame(i=integer(), loadArray=I(list()))
+  myDF[1:10, 'i'] <- 1
+  myDF[[1, 'loadArray']] <- matrix(1:myDFSize, nrow =  length(rowPnames), ncol = length(loadNames))
+  colnames(myDF[[1,2]]) <- loadNames
+  rownames(myDF[[1,2]]) <- rowPnames
+
+  #Cbind CaseOutPut to myDF
+  CaseOutPut <- cbind(myDF, CaseOutPutB)
+  CaseOutPut[[1,2]][] <- NA #Format to read CaseOutPut CaseOutPut[[1,2]][CaseEnum,loadEnum]
+
+
+
+  #########################  FOR EACH ROW IN CASE TABLE ###########################
+  sysRowIndex <- 1
+  for (sysRowIndex in rownames(Systemdf)) {
+    iSysRow <- Systemdf[sysRowIndex,1]
+
+    systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
+    sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
 
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
-    x <- 1
-    # IF the  row is a case,
-    # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
-    sysRowName <- paste("^", sysRowName, "$", sep= "")
-    CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
+      x <- 1
+      # IF the  row is a case,
+      # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
+      sysRowName <- paste("^", sysRowName, "$", sep= "")
+      CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
+
+      PeriodIndex <- grep("Periods", colnames(Systemdf))
+      TimeStart <- Systemdf[sysRowIndex, PeriodIndex]
+      TimeStep <- 1
+      browser(text = "time step")
+      while (TimeStep <= loaddf[CaseEnum,PeriodIndex]) {
+
+        #Call CaseHandeler,
+        debug(NICE.Main.CaseHandler)
+        CaseOut <- NICE.Main.CaseHandler(CaseEnum, TimeStart, TimeStep)
 
 
 
+          #Remainder <- -1
+          FirstPass <- 0
 
 
+        ##########  Handle OVERFLOW (recycle or into tank) #############################
 
+        if (returnflow == FALSE)  { #put effluent into a tank
+          Remainder <- Overflow
+          Overflow <- 0
 
-    PeriodIndex <- grep("Period", colnames(loaddf))
-    while (TimeStep < loaddf[CaseEnum,PeriodIndex]) {
+          #browser(text = "new aTank")
+          if (is.null(aTank)) { #Check if a tank is already assigned for the system
 
-      #Call CaseHandeler
+            #storageTank HERE
+            #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
+            if (is.null(tankName)) {
+              timeS <- as.character(Sys.time())
 
+              tN1 <- gsub(":", "", timeS)
+              tN2 <- gsub(" ", "_", tN1)
+              tN3 <-gsub("-", "", tN2)
+              tankName <- paste("Overflow",tN3)
+              tankName <- gsub(" ", "", tankName)
+              subTank <- 1
+            }  else {
 
+              # Continue with current tank name
 
-      Remainder <- -1
-      FirstPass <- 0
-
-
-##########  Handle OVERFLOW (recycle or into tank) #############################
-
-      if (returnflow == FALSE)  { #put effluent into a tank
-        Remainder <- Overflow
-        Overflow <- 0
-
-        #browser(text = "new aTank")
-        if (is.null(aTank)) { #Check if a tank is already assigned for the system
-
-          #storageTank HERE
-          #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
-          if (is.null(tankName)) {
-            timeS <- as.character(Sys.time())
-
-            tN1 <- gsub(":", "", timeS)
-            tN2 <- gsub(" ", "_", tN1)
-            tN3 <-gsub("-", "", tN2)
-            tankName <- paste("Overflow",tN3)
-            tankName <- gsub(" ", "", tankName)
-            subTank <- 1
-          }  else {
-
-            # Continue with current tank name
-
-            #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
-            #tankName <- aTank[5]
-            #subTank <- as.double(aTank[6])
-            #browser()
-            if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
+              #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+              #tankName <- aTank[5]
+              #subTank <- as.double(aTank[6])
+              #browser()
+              if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
+            }
           }
+
+
+          # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+          #browser(text = "Call iTank")
+          dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+
+          # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+          ########################### END OVERFLOW #######################################
+
         }
 
+        CaseOutPut [CaseEnum, 5] <- CaseEnum
 
-        # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        #browser(text = "Call iTank")
-        dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
 
-        # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-########################### END OVERFLOW #######################################
+        FirstPass <- 1
+        TimeStep = TimeStep + 1
+        #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
+        #To reset device state use a new CASE.
 
       }
 
-      CaseOutPut [CaseEnum, 5] <- CaseEnum
+
+      #MIX in any prior overflow up to capacity of the new NBS.
+      #from the CaseLoop
+
+      #run the new case
+      # From the Time step loop
+
+      #Out put from the NBSDevice is MIXED into the tank in THE APPROPRIATE TIME UNIT
+
+      #Update all tanks
+      ## Update iTank
+      ## Update overflow tank
+      ## Update discharge tank
 
 
-      FirstPass <- 1
-      TimeStep = TimeStep + 1
-      #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
-      #To reset device state use a new CASE.
+
+    } else {
+      x <- 2
 
     }
 
 
-    #MIX in any prior overflow up to capacity of the new NBS.
-      #from the CaseLoop
 
-    #run the new case
-      # From the Time step loop
-
-    #Out put from the NBSDevice is MIXED into the tank in THE APPROPRIATE TIME UNIT
-
-    #Update all tanks
-    ## Update iTank
-    ## Update overflow tank
-    ## Update discharge tank
+    #ELSE IF the next row is an iTank.
+    #MIX in any undischarged overflow
+    #Apply any time delay in piping between devices
+    #look ahead for devices and get their time units
+    #Apply any aggregations to smallest of the next steps time units.
 
 
+    #FOR EACH aggregate iTank division, treat as Case.
+    #Apply iTank Conditionals to loadings
+    #Apply Division to effluent to each NBS outflow.
+    #Process each NBS in Syystem_tbl order
 
-  } else {
-    x <- 2
+    #Else IF the next row is an NBS, go to next row.
 
+
+
+    print(iSysRow)
   }
 
-
-
-  #ELSE IF the next row is an iTank.
-  #MIX in any undischarged overflow
-  #Apply any time delay in piping between devices
-  #look ahead for devices and get their time units
-  #Apply any aggregations to smallest of the next steps time units.
-
-
-  #FOR EACH aggregate iTank division, treat as Case.
-  #Apply iTank Conditionals to loadings
-  #Apply Division to effluent to each NBS outflow.
-  #Process each NBS in Syystem_tbl order
-
-  #Else IF the next row is an NBS, go to next row.
+  SysRowIndex <- 0
 
 
 
-  print(iSysRow)
+  # END FOR EACH ROW #############################################################
+
+  #Trigger report
+
+  #print("loadings")
+  # print(loadings)
+
+  #print("loadTracker")
+  #print(loadTracker)
+
+
+  #print("BiPTable")
+  #print(BiPTable)
+
+
+  #print("CaseOutPut")
+  #print(CaseOutPut)
+
+
+  #print("dfSysTanks")
+  #print(dfSysTanks)
+
+  #Report from Discharge Tank
+  #Report from final tank
+
+
 }
-
-SysRowIndex <- 0
-
-
-
-# END FOR EACH ROW #############################################################
-
-#Trigger report
-
-print("loadings")
-print(loadings)
-
-print("loadTracker")
-print(loadTracker)
-
-
-print("BiPTable")
-print(BiPTable)
-
-
-print("CaseOutPut")
-print(CaseOutPut)
-
-
-print("dfSysTanks")
-print(dfSysTanks)
-
-#Report from Discharge Tank
-#Report from final tank
-
-
-
 
 iCreateTankLoadingArray <- function (tankName, loadNames) {
 
@@ -223,4 +241,4 @@ iCreateTankLoadingArray <- function (tankName, loadNames) {
 
   #Name the new loading matrix
   return(tankLoadArray)
-  }
+}

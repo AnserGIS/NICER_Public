@@ -1,6 +1,6 @@
 NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf) {
 
-#Reset  #Parameters
+  #Reset  #Parameters
 
 
   browser(text = "MainCase")
@@ -15,23 +15,25 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
   Overflow <- -1
   returnflow <- FALSE
   Mixer <- 0
-  XPL <- 0  #XPL is whatever the base x axis is on a segmented model,
+  XPL <- 0
+
+  #XPL is whatever the base x axis is on a segmented model,
   #which has the break points. In this code it is assumed to be ProcessedLiters
   XPLStart <- 0
   XPLEnd <- 0
 
 
 
-################################### TANK SET UP ################################
+  ################################### TANK SET UP ################################
   browser(text= 'tank set up')
   #Set Up Tank ready for outflow
 
   if(CaseIndependence == TRUE){#resets tank name so new tank will be created
-  #browser(text = "tankName")
-  #Because Cases may be leaf nodes on the System tree they can be independent of
-  #any prior processing (or even a whole new tree)
-  tankName <- NULL} else {
-  }
+    #browser(text = "tankName")
+    #Because Cases may be leaf nodes on the System tree they can be independent of
+    #any prior processing (or even a whole new tree)
+    tankName <- NULL} else {
+    }
 
   #ADD AND MIX INFLUENT FROM aTanks Here
 
@@ -46,24 +48,30 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
     sysdf <- Systemdf
     dfSysTanks <- dfSysTanks
     dfSysTanksIndex <- nrow(dfSysTanks)
-    lastTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
-    lastTankSubIndex <- grep("^subTankCol$", colnames(dfSysTanks))
-    lastTankName <- dfSysTanks[dfSysTanksIndex, lastTankColIndex]
-    lastTankSub  <- dfSysTanks[dfSysTanksIndex, lastTankSubIndex]
-    lastTank = subset(dfSysTanks, TankCol == lastTankName & subTankCol  == lastTankSub)
-    lastTankRowIndex <- which(dfSysTanks$TankCol == lastTankName & dfSysTanks$subTankCol == lastTankSub)
+    #lastTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+    #lastTankSubIndex <- grep("^subTankCol$", colnames(dfSysTanks))
+
+    #dfSysTanksIndex <- nrow(dfSysTanks)
+    CaseSysTankNameIndex <- grep("Output to", colnames(Systemdf))
+    CaseSysTankName <- sysdf[CaseEnum, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
+
+
+    #lastTankName <- dfSysTanks[dfSysTanksIndex, lastTankColIndex]
+    #lastTankSub  <- dfSysTanks[dfSysTanksIndex, lastTankSubIndex]
+    lastTank = subset(dfSysTanks, TankCol == CaseSysTankName)
+    lastTankRowIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
+
     aTankVolIndex <- grep("^TotalVolume$", colnames(lastTank))
 
-
-
-
-
     aTankVol <- lastTank[1, aTankVolIndex]
+
     #Check available volume in lastTank
     AddFromaTank <- 0
     FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
     if (CaseIndependence == FALSE){
       if (aTankPourRate < (aTankVol / loadTracker[CaseEnum, FlowRateIndex])){#Check if enough water in tank
+
+
         AddFromaTank <- aTankPourRate
         dfSysTanks[lastTankRowIndex, aTankVolIndex] <- (aTankVol - (aTankPourRate * loadTracker[CaseEnum, FlowRateIndex])) #remove the poured water from the tank
 
@@ -75,6 +83,8 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
     }
 
+    #Now move to the tanks loading matrix.
+
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
     LoadEnum <- 1
@@ -83,20 +93,41 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
       Load1 <- (loadTracker [CaseEnum, LoadEnum])
       Vol1 <- loadTracker[CaseEnum, FlowRateIndex]
 
-      Load2 <- lastTank[1, LoadEnum]
-      Vol2 <- AddFromaTank
 
-      mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
-      mixedLoading <- mixedLoadList[[1]]
-      mixedVol <- mixedLoadList[[2]]
-      loadTracker[CaseEnum, LoadEnum] <- mixedLoading
-      loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
+      if (length(lastTankRowIndex) > 0) {
+        Load2 <- lastTank[[CaseEnum, LoadEnum]]
+        Vol2 <- AddFromaTank
+
+        mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+        mixedLoading <- mixedLoadList[[1]]
+        mixedVol <- mixedLoadList[[2]]
+
+
+        loadTracker[CaseEnum, LoadEnum] <- mixedLoading
+        loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
+
+      } else {
+        #Add tank
+        debug(iTank)
+        dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+
+
+        loadTracker[CaseEnum, LoadEnum] <- Load1
+        loadTracker[CaseEnum, FlowRateIndex] <- Vol1
+
+        dfSysTanks[[1,2]][CaseEnum, LoadEnum] <- Load1
+
+      }
+
+
+
+
       LoadEnum <- LoadEnum + 1
     }
 
   }
 
-############ NBS Device Setup ##################################################
+  ############ NBS Device Setup ##################################################
 
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
 
@@ -117,7 +148,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
 
 
-########## CALL Time Step Loop ##################################################
+  ########## CALL Time Step Loop ##################################################
 
 
   Remainder <- -1
@@ -166,7 +197,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
 
 
-##################### END OF NICE.MAIN.CASELOOP  ######################################
+  ##################### END OF NICE.MAIN.CASELOOP  ######################################
 }
 
 
@@ -714,24 +745,24 @@ NICE.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
         CaseOutPut[[1,2]][TimeStep,x] < - CaseOutPut[[1,2]][TimeStep - 1,x] + loadings[CaseEnum, FlowRateColIndex]  #!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED NEED TO FIND
 
 
-      #Output BiProducts
-      loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[1, LoadEnum]))   #!!!!!!!!!!!!!!!!!!!!!!!!!   CHECK HARD CODED !!!!!!!!!!!!!!!!!!!!!!!!!!#
+        #Output BiProducts
+        loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * as.numeric(Absdf[1, LoadEnum]))   #!!!!!!!!!!!!!!!!!!!!!!!!!   CHECK HARD CODED !!!!!!!!!!!!!!!!!!!!!!!!!!#
 
 
-      ####### NOT loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract #######
-      if(BiPRatSwitch <- TRUE) {
-        #Get the Columns in the BIPRatioTable with common Field Name element
-        loadingsColNames <- colnames(loadTracker)
-        loadingName <- loadingsColNames[LoadEnum]
-        loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+        ####### NOT loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract #######
+        if(BiPRatSwitch <- TRUE) {
+          #Get the Columns in the BIPRatioTable with common Field Name element
+          loadingsColNames <- colnames(loadTracker)
+          loadingName <- loadingsColNames[LoadEnum]
+          loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
 
-        #Multiple the loadExtract by the ratio in BiPRatioTable and apply to BiPTable
-        i <- 0
-        for (i in loadingBiPIndex){
-          BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
+          #Multiple the loadExtract by the ratio in BiPRatioTable and apply to BiPTable
+          i <- 0
+          for (i in loadingBiPIndex){
+            BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
+          }
+
         }
-
-      }
 
 
       }
@@ -744,16 +775,13 @@ NICE.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
 NICE.Main.Tankloop <- function(CaseEnum) {}
 
-
-
-
-iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks) {
+iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks) {
   #browser(text = "iTank")
   #Look for an existing tank and subtank
 
 
-
-  aTank = subset(dfSysTanks, TankCol == tankName & subTankCol == subTank)
+  dfSysTanks <- dfSysTanks
+  aTank = subset(dfSysTanks, TankCol == tankName)
 
 
   TankColIndex <- grep("TankCol", colnames(dfSysTanks))
@@ -764,7 +792,7 @@ iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
     sysTankRLen <- nrow(dfSysTanks)
 
     dfSysTanks[sysTankRLen, TankColIndex] <- tankName
-    dfSysTanks[sysTankRLen, TankColIndex+1] <- subTank
+    #dfSysTanks[sysTankRLen, TankColIndex+1] <- subTank
 
   } else {# MIX the influent with existing contents of the target aTank
 
@@ -797,75 +825,36 @@ iTank <- function(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
     dfSysTanks[aTankRow,] <- dfaTank
 
 
-    }
-
-
-
-
-
-
-  if (IOSwitch == 0) {
-    #IN
-
-
-
-    if (is.null(subTank)) {  #Assume first tank as receptacle
-
-      if (MixSwitch == 1) {
-        #Mix inflow with existing contents.
-
-        #iMix()
-
-
-
-      }
-
-
-      if (MixSwitch == TRUE) {
-        #Check if Tank Empty
-        #If tank is not empty create new tank and warning message.
-
-        #iMix()
-
-      }
-
-    } else {#check if subtank exists, if not create new one.
-
-      if (MixSwitch == TRUE) {
-        #Mix inflow with existing contents of subtank.
-
-        #iMix()
-
-
-
-      }
-
-
-      if (MixSwitch == TRUE) {
-        #Check if Tank Empty
-        #If tank is not empty create new tank and warning message that newsubtank needed.
-
-        #iMix()
-
-      }
-
-
-    }
-
-  } else {
-
-    #OUT
-
-
-
   }
+
 
   return(dfSysTanks)
 }
 
+iMix <- function(Vol1, Load1, Vol2, Load2) {
+
+  #Formula to caclulate absolute total volume "ml & liter X number of liters"
 
 
+  #browser("iMix")
 
 
+  if (is.na(Load1)) {Load1 <- 0}
+  if (is.na(Load2)) {Load2 <- 0}
+  if (is.na.data.frame(Vol1)) {Vol1 <- 0}
+  if (is.na(Vol2)) {Vol1 <- 0}
+
+  LoadingVol1 <- Load1*Vol1
+  LoadingVol2 <- Load2*Vol2
+
+
+  MixedLoading <- LoadingVol1 + LoadingVol2
+  TotalVolume <- Vol1 + Vol2
+  MixedLoading <- MixedLoading / TotalVolume  #to get new concentration
+
+  MixedLoadingList <- list(MixedLoading, TotalVolume)
+
+  return(MixedLoadingList)
+}
 
 

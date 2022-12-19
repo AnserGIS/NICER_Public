@@ -1,4 +1,3 @@
-
 #NBS Systems
 
 #This  code will read the NBS System table row by row and run the NBS System in order.
@@ -91,10 +90,6 @@ System.R.SystemRun <- function() {
   CaseOutPut <- cbind(myDF, CaseOutPutB)
   CaseOutPut[[1,2]][] <- NA #Format to read CaseOutPut CaseOutPut[[1,2]][CaseEnum,loadEnum]
 
-
-
-  dfSysTanks <- as.data.frame(CaseOutPut)  #a dataframe array of tanks which can take the output from Cases
-
   #Add ID columns and set all to Null
 
   #'Get a list which is same length as roas in Case TAble
@@ -102,12 +97,12 @@ System.R.SystemRun <- function() {
   empty_vec <- rep(NA, nrow(CaseOutPut))
 
   #TankCol <- c("test", "test", "test","test", "test")
+  browser(text = "Tank Col Break")
   TankCol <- empty_vec
-  dfSysTanks['TankCol'] <- TankCol
-  #subTankCol <- c("test", "test", "test", "test")
-  subTankCol <- empty_vec
-  dfSysTanks['subTankCol'] <- TankCol
+  CaseOutPut['TankCol'] <- TankCol
+  dfSysTanks <- as.data.frame(CaseOutPut)  #a dataframe array of tanks which can take the output from Cases
   dfSysTanks <- dfSysTanks[NULL,]
+
 
   #Indexes
   LoadingsColName <- "NoName"
@@ -144,8 +139,8 @@ System.R.SystemRun <- function() {
 
 
 
-          #Remainder <- -1
-          FirstPass <- 0
+        #Remainder <- -1
+        FirstPass <- 0
 
 
         ##########  Handle OVERFLOW (recycle or into tank) #############################
@@ -289,3 +284,4 @@ iCreateTankLoadingArray <- function (tankName, loadNames) {
   #Name the new loading matrix
   return(tankLoadArray)
 }
+

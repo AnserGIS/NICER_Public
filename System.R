@@ -54,6 +54,12 @@ System.R.SystemRun <- function() {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
   debug(System.R.SystemRun)
+  
+  #Get User Input on the loadings table
+  usrSystemTbl <- readline("Enter  System table name")
+  Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
+  
+  
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)
   loadNames <- loadNames[1:FlowRateColIndex-1]

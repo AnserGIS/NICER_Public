@@ -35,8 +35,9 @@ if (newstart == 1) {
   library(readxl)
   #NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_devices_tbl")
   #NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadings_tbl")
-  SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "System_tbl")
-  Systemdf <- as.data.frame(SystemTableExcel)
+  #SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "System_tbl")
+  #Systemdf <- as.data.frame(SystemTableExcel)
+
   #NBSDevdf <- as.data.frame(NBSDevExcelDevices)
   #BiPExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "BiPRatioTable_tbl")
   #BiPRatioTable <- as.data.frame(BiPExcel)
@@ -55,17 +56,19 @@ if (newstart == 1) {
   #CaseTable
   #DBI::dbWriteTable(con,'casetable',loaddf, row.names=TRUE)
   #SystemTable
+  #DBI::dbWriteTable(con,'SystemTable',Systemdf, row.names=TRUE)
+  #Systemdf <- DBI::dbReadTable(con,'SystemTable', Systemdf, row.names=FALSE)
 
-
-  NBSDevExcelDevices <- DBI::dbReadTable(con,'NBSDevicesTable',NBSDevExcelDevice, row.names=FALSE)
+  #NBSDevExcelDevices <- DBI::dbReadTable(con,'NBSDevices',NBSDevExcelDevice, row.names=FALSE)
   #NBSDevicesTable
 
-  loadingsPG <- DBI::dbReadTable(con,'loadings_tbl', loadings_tbl, row.names=FALSE)
   install.packages("tidyverse")
   library(tidyverse)
+
+  loadingsPG <- DBI::dbReadTable(con,'loadings_tbl', loadings_tbl, row.names=FALSE)
   loaddf <- loadingsPG %>% remove_rownames %>% column_to_rownames(var="...1")
   #Absdf <- as.data.frame(NBSDevExcelDevices) #Absdf stanbds for Abstraction Data Frame, to provide a working table (it may eventually be a subset of NBSDevices)
-  AbdsfPG <- DBI::dbReadTable(con,'NBSDevicesTable', NBSDevicesTable, row.names=FALSE)
+  AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)
   Absdf <- AbdsfPG %>% remove_rownames %>% column_to_rownames(var="nbs_device_name")
 
   BiPRatioTable <- DBI::dbReadTable(con,'BiPRatioTable_tbl', loadings_tbl, row.names=TRUE)
@@ -116,18 +119,12 @@ LoadingsColName <- "NoName"
 #loadings <- array(c(1:9),dim=c(5,8),dimnames= list(rnames,cnames))
 #CaseOutPut <- array(c(0),dim=c(5,5),dimnames= list(rnames, CaseOutputNames)) #net loadings after 1 case of X time steps period
 
-
-
-
 CaseOutPut <- loaddf
 for (i in 1:(ncol(CaseOutPut))) {
   for (r in 1:(nrow(CaseOutPut))) {
     CaseOutPut[i,r] <- "NA"
   }
 }
-
-
-
 
 
 #BiPRatioTable <- array(c(1:9),dim=c(5,4),dimnames= list(rnames, bipcnames)) #BiProductRatioTable
@@ -151,10 +148,6 @@ dfSysTanks['subTankCol'] <- TankCol
 dfSysTanks <- dfSysTanks[NULL,]
 
 #Abstractions <- array(c(1:9),dim=c(5,7),dimnames= list(deviceRnames, deviceCnames))
-
-
-
-
 
 ##################################################################################
 ##################  OLD TEST DATA ##############################################
@@ -691,7 +684,10 @@ aTank <- NULL
   returnflow <- FALSE
   Mixer <- 0
 
-
+  #Get the loading table to use
+  usrLoadTbl <- readline("Enter loading table name")
+  loadingsPG <- DBI::dbReadTable(con, usrLoadTbl, loadings_tbl, row.names=FALSE)
+  loaddf <- loadingsPG %>% remove_rownames %>% column_to_rownames(var="...1")
 
 
   #{RunDevice#

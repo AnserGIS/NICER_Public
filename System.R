@@ -47,7 +47,7 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 #Function Calls  ####################################################################
 
 System.R.SystemRun()  # For calling function from source. #
-
+ 
 
 ######################  Functions #################################################
 System.R.SystemRun <- function() {
@@ -58,7 +58,7 @@ System.R.SystemRun <- function() {
   #Get User Input on the loadings table
   usrSystemTbl <- readline("Enter  System table name")
   Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
-  
+  Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
   
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)

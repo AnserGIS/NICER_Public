@@ -52,7 +52,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
     #lastTankSubIndex <- grep("^subTankCol$", colnames(dfSysTanks))
 
     #dfSysTanksIndex <- nrow(dfSysTanks)
-    CaseSysTankNameIndex <- grep("Output to", colnames(Systemdf))
+    CaseSysTankNameIndex <- grep("Output.to", colnames(Systemdf))
     CaseSysTankName <- sysdf[CaseEnum, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
 
 
@@ -105,7 +105,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
         loadTracker[CaseEnum, LoadEnum] <- mixedLoading
         loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
-
+       
       } else {
         #Add tank
         debug(iTank)
@@ -114,13 +114,13 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
         loadTracker[CaseEnum, FlowRateIndex] <- Vol1
-
+        
+        
         dfSysTanks[[1,2]][CaseEnum, LoadEnum] <- Load1
-
+        print(dfSysTanks[[1,2]][CaseEnum, LoadEnum])
       }
 
-
-
+      
 
       LoadEnum <- LoadEnum + 1
     }

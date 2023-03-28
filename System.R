@@ -47,29 +47,29 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 #Function Calls  ####################################################################
 
 System.R.SystemRun()  # For calling function from source. #
- 
+
 
 ######################  Functions #################################################
 System.R.SystemRun <- function() {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
   debug(System.R.SystemRun)
-  
+
   #Get User Input on the loadings table
   usrSystemTbl <- readline("Enter  System table name")
   Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
   Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
-  
+
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)
   loadNames <- loadNames[1:FlowRateColIndex-1]
   loadNames <- append(loadNames, "FlowRate")
-  loadNames <- append(loadNames, "Period")
   loadNameLength <- length(loadNames)
 
   CaseNames <- colnames(loaddf)
+  CaseNames <- append(CaseNames, "TotalVolume")
   CaseNames <- CaseNames[FlowRateColIndex: (length(CaseNames))]
-  #CaseNames2 <- append(CaseNames,"loadings")Case
+  CaseNames <- append(CaseNames,"loadings")
 
   loadRows <- length(rownames(loaddf))
   loadP <- rep("P", 10)
@@ -133,11 +133,19 @@ System.R.SystemRun <- function() {
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
 
-      PeriodIndex <- grep("Periods", colnames(Systemdf))
-      TimeStart <- Systemdf[sysRowIndex, PeriodIndex]
-      TimeStep <- 1
+      PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
+      TimeStartIndexSystemdf <- grep("Time.Start", colnames(Systemdf))
+
+      PeriodIndexLoaddf <- grep("Period", colnames(loaddf))
+      TimeStart <- as.integer(Systemdf[sysRowIndex, TimeStartIndexSystemdf])
+
+      NumberofPerdiodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
+      Systemdf[sysRowIndex, PeriodIndexSystemdf] <- NumberofPerdiodsloaddf
+
+      TimeStop <- TimeStart + NumberofPerdiodsloaddf
+      TimeStep <- 0
       browser(text = "time step")
-      while (TimeStep <= loaddf[CaseEnum,PeriodIndex]) {
+      while (TimeStep <= TimeStop - TimeStart) {
 
         #Call CaseHandeler,
         debug(NICE.Main.CaseHandler)
@@ -283,6 +291,7 @@ iCreateTankLoadingArray <- function (tankName, loadNames) {
   rnames <- toString(c(1:Systemdf$Period[CaseEnum])+1)
   rnames <- str(rnames)
   tankLoadArray
+  cnames <- append(cnames, "TotalVolume")
   cnames <- append(cnames, "TimePeriod")
   tankLoadArray <- array(c(length(rnames):length(cnames)), dim=c(length(rnames), length(cnames)))
   colnames(tankLoadArray) <- cnames

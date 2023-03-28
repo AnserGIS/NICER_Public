@@ -11,7 +11,7 @@
 #First Class#
 
 #Ctl shift f10 to reset
-#rm(list=ls( ))to clear
+#rm(list=ls() to clear
 
 #install.packages("jsonlite")
 #install.packages("segmented")
@@ -33,31 +33,33 @@ if (newstart == 1) {
   #Get Excel
   #read_xlsx(“Excel File Path”, sheetName = “sheet name”, …)
   library(readxl)
-  #NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_devices_tbl")
-  #NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadings_tbl")
-  #SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "System_tbl")
-  #Systemdf <- as.data.frame(SystemTableExcel)
+  NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_devices_tbl")
+  NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadings_tbl")
+  SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "System_tbl")
+  Systemdf <- as.data.frame(SystemTableExcel)
 
-  #NBSDevdf <- as.data.frame(NBSDevExcelDevices)
-  #BiPExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "BiPRatioTable_tbl")
-  #BiPRatioTable <- as.data.frame(BiPExcel)
-  #DBI::dbWriteTable(con,'BiPRatioTable_tbl',BiPRatioTable, row.names=FALSE)
+  NBSDevdf <- as.data.frame(NBSDevExcelDevices)
+  BiPExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "BiPRatioTable_tbl")
+  BiPRatioTable <- as.data.frame(BiPExcel)
+  DBI::dbWriteTable(con,'BiPRatioTable_tbl',BiPRatioTable, row.names=FALSE)
 
-  #install.packages("RPostgres")
+  Absdf <- as.data.frame(NBSDevExcelDevices)
+  loaddf <- as.data.frame(NBSDevExcelloadings)
+    #install.packages("RPostgres")
 
   #Write Table to database
   #NBSDevice
-  #DBI::dbWriteTable(con,'NBSDevicesTableNew',NBSDevicesTable, row.names=FALSE)
-  #DBI::dbWriteTable(con,'loadingsNew_tbl',NBSDevExcelloadings, row.names=FALSE)
+  DBI::dbWriteTable(con,'NBSDevicesTableNew',NBSDevicesTable, row.names=FALSE)
+  DBI::dbWriteTable(con,'loadingsNew_tbl',NBSDevExcelloadings, row.names=FALSE)
   #BiPdf <- BiPRatioTable
-  #BiPdf <- as.dataframe(BiPRatioTable)
-  #DBI::dbWriteTable(con,'BiPRatioTable_tbl',BiPdf, row.names=TRUE)
-  #DBI::dbWriteTable(con,'NBSDevices',Absdf, row.names=FALSE)
+  #BiPdf <- as.data.frame(BiPRatioTable)
+  DBI::dbWriteTable(con,'BiPRatioTable_tbl',BiPdf, row.names=TRUE)
+  DBI::dbWriteTable(con,'NBSDevices',Absdf, row.names=FALSE)
   #CaseTable
-  #DBI::dbWriteTable(con,'casetable',loaddf, row.names=TRUE)
+  DBI::dbWriteTable(con,'casetable',loaddf, row.names=TRUE)
   #SystemTable
-  #DBI::dbWriteTable(con,'SystemTable',Systemdf, row.names=TRUE)
-  #Systemdf <- DBI::dbReadTable(con,'SystemTable', Systemdf, row.names=FALSE)
+  DBI::dbWriteTable(con,'SystemTable',Systemdf, row.names=TRUE)
+  Systemdf <- DBI::dbReadTable(con,'SystemTable', Systemdf, row.names=FALSE)
 
   #NBSDevExcelDevices <- DBI::dbReadTable(con,'NBSDevices',NBSDevExcelDevice, row.names=FALSE)
   #NBSDevicesTable
@@ -65,7 +67,7 @@ if (newstart == 1) {
   install.packages("tidyverse")
   library(tidyverse)
 
-  loadingsPG <- DBI::dbReadTable(con,'loadings_tbl', loadings_tbl, row.names=FALSE)
+  loadingsPG <- DBI::dbReadTable(con,'loadingsNew_tbl', loadings_tbl, row.names=FALSE)
   loaddf <- loadingsPG %>% remove_rownames %>% column_to_rownames(var="...1")
   #Absdf <- as.data.frame(NBSDevExcelDevices) #Absdf stanbds for Abstraction Data Frame, to provide a working table (it may eventually be a subset of NBSDevices)
   AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)

@@ -105,7 +105,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
         loadTracker[CaseEnum, LoadEnum] <- mixedLoading
         loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
-       
+
       } else {
         #Add tank
         debug(iTank)
@@ -114,13 +114,13 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
         loadTracker[CaseEnum, FlowRateIndex] <- Vol1
-        
-        
+
+
         dfSysTanks[[1,2]][CaseEnum, LoadEnum] <- Load1
         print(dfSysTanks[[1,2]][CaseEnum, LoadEnum])
       }
 
-      
+
 
       LoadEnum <- LoadEnum + 1
     }
@@ -786,6 +786,12 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
   TankColIndex <- grep("TankCol", colnames(dfSysTanks))
 
+
+  # Vol1  The new loading volume
+  # Load  1 the new loading
+  # Vol2 The total volume of water in the tank
+  # Vol2 the current amount of pollutant in the tank
+
   if (is.na(aTank[1,TankColIndex])) { #add the caseoutput as a new tank)
     #dfSysTanks[1, 6] <- "test"
     dfSysTanks <- rbind(dfSysTanks, CaseOutPut[CaseEnum,])
@@ -800,12 +806,16 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
     sysTankRLen <- nrow(dfSysTanks)
     #iMix <- function(Vol1, Load1, Vol2, Load2)
 
-    Vol1 <- as.double(aTank[4])
+
+
+    Vol1 <- as.double(aTank['loadArray'][1,1])
 
     dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks)) #Get Colum Index
     Vol2 <- dfSysTanks[sysTankRLen, dfSysTotVolIndex]
+
+
     Load1 <- CaseOutPut[1:3]
-    Load2 <- aTank[1:3]
+    Load2 <- aTank[4]
     mixedLoad <- iMix(Vol1, Load1, Vol2, Load2)
 
 

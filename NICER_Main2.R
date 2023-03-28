@@ -117,6 +117,12 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
 
 
         dfSysTanks[[1,2]][CaseEnum, LoadEnum] <- Load1
+
+        #  ADD to Total Tank Volume HERE but only if loadEnum = 1
+        if(LoadEnum == 1){
+          dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[CaseEnum, aTankVolIndex] + Vol1
+        }
+
         print(dfSysTanks[[1,2]][CaseEnum, LoadEnum])
       }
 

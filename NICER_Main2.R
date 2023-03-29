@@ -7,7 +7,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
-  TimeStep <- 0
+  #TimeStep <- 0
   Saturation <- 0
   Saturation <- 0
   TimeStepMax <- 3
@@ -61,9 +61,9 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
     lastTank = subset(dfSysTanks, TankCol == CaseSysTankName)
     lastTankRowIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
 
-    aTankVolIndex <- grep("^TotalVolume$", colnames(lastTank))
+    aTankTotVolIndex <- grep("^TotalVolume$", colnames(lastTank))
 
-    aTankVol <- lastTank[1, aTankVolIndex]
+    aTankVol <- lastTank[1, aTankTotVolIndex]
 
     #Check available volume in lastTank
     AddFromaTank <- 0
@@ -110,20 +110,37 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
         #Add tank
         debug(iTank)
         dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
-
+         browser()
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
         loadTracker[CaseEnum, FlowRateIndex] <- Vol1
+        dfSysTanks[[1,2]][TimeStep, LoadEnum] <- Load1
+        templist <-  colnames(dfSysTanks[[1,2]])
+        aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
+        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
 
 
-        dfSysTanks[[1,2]][CaseEnum, LoadEnum] <- Load1
+        # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
+        #the flow rate from the new case..
+        if(LoadEnum == 1) #Manage the volum to be added per TIME STEP (NOT PER CASE OR PER LOADING)
+          {
+          if(is.na(dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex])) {#This is the first loop for the tank at that time step
+              #Continue with the from previous case
+              dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- Vol1
+
+          } else {# add to the volume already there
+            dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- dfSysTanks[[1,2]][TimeStep-1,  aTankmyDFTotVolIndex] + Vol1
+          }
+
+        }
+
 
         #  ADD to Total Tank Volume HERE but only if loadEnum = 1
         if(LoadEnum == 1){
-          dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[CaseEnum, aTankVolIndex] + Vol1
+          dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[TimeStep, aTankVolIndex] + Vol1
         }
 
-        print(dfSysTanks[[1,2]][CaseEnum, LoadEnum])
+        print(dfSysTanks[[1,2]][TimeStep, LoadEnum])
       }
 
 
@@ -809,12 +826,14 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
   } else {# MIX the influent with existing contents of the target aTank
 
 
+
+
     sysTankRLen <- nrow(dfSysTanks)
     #iMix <- function(Vol1, Load1, Vol2, Load2)
 
 
 
-    Vol1 <- as.double(aTank['loadArray'][1,1])
+    Vol1 <- loadTracker[CaseEnum, FlowRateIndex]
 
     dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks)) #Get Colum Index
     Vol2 <- dfSysTanks[sysTankRLen, dfSysTotVolIndex]

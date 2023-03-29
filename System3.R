@@ -143,7 +143,7 @@ System.R.SystemRun <- function() {
       Systemdf[sysRowIndex, PeriodIndexSystemdf] <- NumberofPerdiodsloaddf
 
       TimeStop <- TimeStart + NumberofPerdiodsloaddf
-      TimeStep <- 0
+      TimeStep <- 1
       browser(text = "time step")
       while (TimeStep <= TimeStop - TimeStart) {
 

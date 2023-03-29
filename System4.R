@@ -64,6 +64,7 @@ System.R.SystemRun <- function() {
   loadNames <- colnames(loaddf)
   loadNames <- loadNames[1:FlowRateColIndex-1]
   loadNames <- append(loadNames, "FlowRate")
+  aseNames <- append(CaseNames, "TotalVolume")
   loadNameLength <- length(loadNames)
 
   CaseNames <- colnames(loaddf)

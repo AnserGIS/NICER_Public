@@ -109,7 +109,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
       } else {
         #Add tank
         debug(iTank)
-        dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+        dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
          browser()
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
@@ -245,6 +245,7 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
     LoadEnum <- 1
 
     FlowRateIndex <- grep("FlowRate", colnames(loaddf))
+
 
     while (LoadEnum <= (FlowRateIndex -1)) {
       #Addthe
@@ -798,7 +799,7 @@ NICE.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
 NICE.Main.Tankloop <- function(CaseEnum) {}
 
-iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks) {
+iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum) {
   #browser(text = "iTank")
   #Look for an existing tank and subtank
 
@@ -808,12 +809,15 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
 
   TankColIndex <- grep("TankCol", colnames(dfSysTanks))
-
+  Load1b <- Load1
+  Vol1b <- Vol1
+  TimeStepB <- TimeStep
+  LoadEnumB <- LoadEnum
 
   # Vol1  The new loading volume
   # Load  1 the new loading
   # Vol2 The total volume of water in the tank
-  # Vol2 the current amount of pollutant in the tank
+  # Load2 the current amount of pollutant in the tank
 
   if (is.na(aTank[1,TankColIndex])) { #add the caseoutput as a new tank)
     #dfSysTanks[1, 6] <- "test"
@@ -833,31 +837,43 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
 
 
-    Vol1 <- loadTracker[CaseEnum, FlowRateIndex]
+    Vol1 <- Vol1# loadTracker[CaseEnum, FlowRateIndex]
+    Load1 <- Load1
 
-    dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks)) #Get Colum Index
-    Vol2 <- dfSysTanks[sysTankRLen, dfSysTotVolIndex]
+    dfSysTotVolIndex <- grep("^TotalVolume$", colnames(aTank)) #Get Colum Index #  LOOK HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!
+    Vol2 <- aTank[sysTankRLen, dfSysTotVolIndex]
 
 
-    Load1 <- CaseOutPut[1:3]
-    Load2 <- aTank[4]
+    # Check if the TimeStep is the first or not.
+      #If the first time step then Vol2 is Zero as nothing to mix with.
+      #If the timestep is above zero but tank is empty, this will set both vol and load2 to zero
+      #If the timstep is above zer and the tank is not empty, then call iMix with the Vol2 Load2 numbers from the prior time step.
+
+    if(TimeStep > 1) {
+      Vol2 <- aTank[[1,2]][TimeStep-1, LoadEnum]
+      Load2 <- aTank[[1,2]][TimeStep-1, LoadEnum]
+    } else {
+      Vol2 <- 0
+      Load2 <- 0}
+
+
     mixedLoad <- iMix(Vol1, Load1, Vol2, Load2)
 
 
     #Now replace the original content of a tank with the mixed new load
 
-    tankColCounter <- 1
-    while (tankColCounter < length(mixedLoad[[1]])) {
-
-      aTank[tankColCounter] <- mixedLoad[[1]][ ,tankColCounter]
-      tankColCounter <- tankColCounter + 1
-    }
-
-
-    aTank[tankColCounter] <- mixedLoad[2][1]
-    aTankRow <- which(dfSysTanks$TankCol == tankName & dfSysTanks$subTankCol == subTank)
-    dfaTank <- as.data.frame(aTank)
-    dfSysTanks[aTankRow,] <- dfaTank
+    #tankColCounter <- 1
+    #while (tankColCounter < length(mixedLoad[[1]])) {#
+#
+#      aTank[tankColCounter] <- mixedLoad[[1]][ ,tankColCounter]
+#      tankColCounter <- tankColCounter + 1
+#    }
+#
+#
+ #   aTank[tankColCounter] <- mixedLoad[2][1]
+  #  aTankRow <- which(dfSysTanks$TankCol == tankName & dfSysTanks$subTankCol == subTank)
+   # dfaTank <- as.data.frame(aTank)
+    #dfSysTanks[aTankRow,] <- dfaTank
 
 
   }

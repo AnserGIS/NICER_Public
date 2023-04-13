@@ -211,12 +211,12 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
     }
 
     #browser(text = "Call iTank")
-    dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+    #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
 
   }
 
-  CaseOutPut [CaseEnum, 5] <- CaseEnum
-  CaseEnum <- CaseEnum + 1
+  #CaseOutPut [CaseEnum, 5] <- CaseEnum
+  #CaseEnum <- CaseEnum + 1
 
 
 
@@ -286,7 +286,7 @@ NICE.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
     loadingsColNames <- colnames(loaddf)
     loadingName <- loadingsColNames[LoadEnum]
-    #browser(text = "Load Loop")
+    browser(text = "Load Loop")
 
     ########### LOAN ENUM TEMP HARD CODE ??????????????????????????????????????????????
     #LoadEnum <- 4
@@ -793,7 +793,7 @@ NICE.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
 
     }
 
-    LoadEnum <- (LoadEnum + 1) }
+    LoadEnum <- LoadEnum + 1 }
 
 }
 
@@ -858,22 +858,6 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
 
     mixedLoad <- iMix(Vol1, Load1, Vol2, Load2)
-
-
-    #Now replace the original content of a tank with the mixed new load
-
-    #tankColCounter <- 1
-    #while (tankColCounter < length(mixedLoad[[1]])) {#
-#
-#      aTank[tankColCounter] <- mixedLoad[[1]][ ,tankColCounter]
-#      tankColCounter <- tankColCounter + 1
-#    }
-#
-#
- #   aTank[tankColCounter] <- mixedLoad[2][1]
-  #  aTankRow <- which(dfSysTanks$TankCol == tankName & dfSysTanks$subTankCol == subTank)
-   # dfaTank <- as.data.frame(aTank)
-    #dfSysTanks[aTankRow,] <- dfaTank
 
 
   }

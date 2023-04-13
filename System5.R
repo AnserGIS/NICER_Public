@@ -145,10 +145,11 @@ System.R.SystemRun <- function() {
 
       TimeStop <- TimeStart + NumberofPerdiodsloaddf
       TimeStep <- 1
-      browser(text = "time step")
+
       while (TimeStep <= TimeStop - TimeStart) {
 
         #Call CaseHandeler,
+        browser(text = "time step")
         debug(NICE.Main.CaseHandler)
         CaseOut <- NICE.Main.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
@@ -193,7 +194,7 @@ System.R.SystemRun <- function() {
 
           # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
           #browser(text = "Call iTank")
-          dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+          #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
 
           # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
@@ -201,7 +202,7 @@ System.R.SystemRun <- function() {
 
         }
 
-        CaseOutPut [CaseEnum, 5] <- CaseEnum
+        #CaseOutPut [CaseEnum, 5] <- CaseEnum
 
 
         FirstPass <- 1

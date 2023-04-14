@@ -13,7 +13,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
   TimeStepMax <- 3
   Remainder <- -1
   Overflow <- -1
-  returnflow <- FALSE
+  #returnflow <- FALSE
   Mixer <- 0
   XPL <- 0
 
@@ -110,7 +110,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
         #Add tank
         debug(iTank)
         dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-         browser()
+        browser()
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
         loadTracker[CaseEnum, FlowRateIndex] <- Vol1
@@ -123,10 +123,10 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
         # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
         #the flow rate from the new case..
         if(LoadEnum == 1) #Manage the volum to be added per TIME STEP (NOT PER CASE OR PER LOADING)
-          {
+        {
           if(is.na(dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex])) {#This is the first loop for the tank at that time step
-              #Continue with the from previous case
-              dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- Vol1
+            #Continue with the from previous case
+            dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- Vol1
 
           } else {# add to the volume already there
             dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- dfSysTanks[[1,2]][TimeStep-1,  aTankmyDFTotVolIndex] + Vol1
@@ -149,7 +149,7 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
     }
 
   }
-
+  browser("LoadLoopEnd")
   ############ NBS Device Setup ##################################################
 
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
@@ -180,40 +180,40 @@ NICE.Main.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Cas
   #Handle Overflow (recycle or into tank)
 
 
-  if (returnflow == FALSE)  { #put effluent into a tank
-    Remainder <- Overflow
-    Overflow <- 0
-
-    #browser(text = "new aTank")
-    if (is.null(aTank)) { #Check if a tank is already assigned for the system
-
-      #storageTank HERE
-      #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
-      if (is.null(tankName)) {
-        timeS <- as.character(Sys.time())
-
-        tN1 <- gsub(":", "", timeS)
-        tN2 <- gsub(" ", "_", tN1)
-        tN3 <-gsub("-", "", tN2)
-        tankName <- paste("Filt.Simple_",tN3)
-        tankName <- gsub(" ", "", tankName)
-        subTank <- 1
-      }  else {
-
-        # Continue with current tank name
-
-        #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
-        #tankName <- aTank[5]
-        #subTank <- as.double(aTank[6])
-        #browser()
-        if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
-      }
-    }
-
-    #browser(text = "Call iTank")
-    #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
-
-  }
+  # if (returnflow == FALSE)  { #put effluent into a tank
+  #   Remainder <- Overflow
+  #   Overflow <- 0
+  #
+  #   #browser(text = "new aTank")
+  #   if (is.null(aTank)) { #Check if a tank is already assigned for the system
+  #
+  #     #storageTank HERE
+  #     #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
+  #     if (is.null(tankName)) {
+  #       timeS <- as.character(Sys.time())
+  #
+  #       tN1 <- gsub(":", "", timeS)
+  #       tN2 <- gsub(" ", "_", tN1)
+  #       tN3 <-gsub("-", "", tN2)
+  #       tankName <- paste("Filt.Simple_",tN3)
+  #       tankName <- gsub(" ", "", tankName)
+  #       subTank <- 1
+  #     }  else {
+  #
+  #       # Continue with current tank name
+  #
+  #       #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+  #       #tankName <- aTank[5]
+  #       #subTank <- as.double(aTank[6])
+  #       #browser()
+  #       if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
+  #     }
+  #   }
+  #
+  #   #browser(text = "Call iTank")
+  #   #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+  #
+  # }
 
   #CaseOutPut [CaseEnum, 5] <- CaseEnum
   #CaseEnum <- CaseEnum + 1

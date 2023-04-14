@@ -18,7 +18,6 @@
 
   loadingsPG <- DBI::dbReadTable(con,'loadingsNew_tbl', loadings_tbl, row.names=FALSE)
   loaddf = loadingsPG[,!(names(loadingsPG) %in% drop)]
-
   loaddf <- loadingsPG %>% remove_rownames %>% column_to_rownames(var="...1")
 
   AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)

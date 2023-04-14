@@ -4,7 +4,7 @@
 #Connect to the CASE table in post gress and read each line in order,
 
 #######################################  SOURCES ###################################
-source("NICER_Main2.R")
+source("NICER_Main3.R")
 
 
 ##### CLASSES
@@ -46,14 +46,14 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 
 #Function Calls  ####################################################################
 
-System.R.SystemRun()  # For calling function from source. #
+System8.R.SystemRun()  # For calling function from source. #
 
 
 ######################  Functions #################################################
-System.R.SystemRun <- function() {
+System8.R.SystemRun <- function() {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
-  debug(System.R.SystemRun)
+  debug(System8.R.SystemRun)
 
   #Get User Input on the loadings table
   usrSystemTbl <- readline("Enter  System table name")
@@ -150,8 +150,8 @@ System.R.SystemRun <- function() {
 
         #Call CaseHandeler,
         browser(text = "time step")
-        debug(NICE.Main.CaseHandler)
-        CaseOut <- NICE.Main.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
+        debug(NICE.Main3.CaseHandler)
+        CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
 
 
@@ -161,46 +161,46 @@ System.R.SystemRun <- function() {
 
         ##########  Handle OVERFLOW (recycle or into tank) #############################
 
-        if (returnflow == FALSE)  { #put effluent into a tank
-          Remainder <- Overflow
-          Overflow <- 0
-
-          #browser(text = "new aTank")
-          if (is.null(aTank)) { #Check if a tank is already assigned for the system
-
-            #storageTank HERE
-            #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
-            if (is.null(tankName)) {
-              timeS <- as.character(Sys.time())
-
-              tN1 <- gsub(":", "", timeS)
-              tN2 <- gsub(" ", "_", tN1)
-              tN3 <-gsub("-", "", tN2)
-              tankName <- paste("Overflow",tN3)
-              tankName <- gsub(" ", "", tankName)
-              subTank <- 1
-            }  else {
-
-              # Continue with current tank name
-
-              #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
-              #tankName <- aTank[5]
-              #subTank <- as.double(aTank[6])
-              #browser()
-              if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
-            }
-          }
-
-
-          # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-          #browser(text = "Call iTank")
-          #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
-
-          # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-          ########################### END OVERFLOW #######################################
-
-        }
+        # if (returnflow == FALSE)  { #put effluent into a tank
+        #   Remainder <- Overflow
+        #   Overflow <- 0
+        #
+        #   #browser(text = "new aTank")
+        #   if (is.null(aTank)) { #Check if a tank is already assigned for the system
+        #
+        #     #storageTank HERE
+        #     #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
+        #     if (is.null(tankName)) {
+        #       timeS <- as.character(Sys.time())
+        #
+        #       tN1 <- gsub(":", "", timeS)
+        #       tN2 <- gsub(" ", "_", tN1)
+        #       tN3 <-gsub("-", "", tN2)
+        #       tankName <- paste("Overflow",tN3)
+        #       tankName <- gsub(" ", "", tankName)
+        #       subTank <- 1
+        #     }  else {
+        #
+        #       # Continue with current tank name
+        #
+        #       #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+        #       #tankName <- aTank[5]
+        #       #subTank <- as.double(aTank[6])
+        #       #browser()
+        #       if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
+        #     }
+        #   }
+        #
+        #
+        #   # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        #   #browser(text = "Call iTank")
+        #   #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
+        #
+        #   # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        #
+        #   ########################### END OVERFLOW #######################################
+        #
+        # }
 
         #CaseOutPut [CaseEnum, 5] <- CaseEnum
 

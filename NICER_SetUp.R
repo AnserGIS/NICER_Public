@@ -1,6 +1,6 @@
   con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 
-  install.packages("tidyverse")
+  #install.packages("tidyverse")
   library(tidyverse)
 
   Systemdf <- DBI::dbReadTable(con,'SystemTable', Systemdf, row.names=FALSE)

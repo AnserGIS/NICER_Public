@@ -151,9 +151,10 @@ System8.R.SystemRun <- function() {
         #Call CaseHandeler,
         browser(text = "time step")
         debug(NICE.Main3.CaseHandler)
+        if (TimeStep > 1) {dfSysTanks <- CaseOut}
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
-
+        browser(text = "time step done")
 
         #Remainder <- -1
         FirstPass <- 0

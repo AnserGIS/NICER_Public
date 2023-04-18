@@ -28,7 +28,7 @@ BiPRatSwitch <- FALSE
 NBSDevType <- "NOT PICKED UP"
 
 #Switch to control how effluent is stored/mixed between periods and cases
-CaseIndependence <- TRUE
+CaseIndependence <- FALSE
 DeviceIndependence <- TRUE
 subTankPerPeriod <- TRUE
 
@@ -151,8 +151,9 @@ System9.R.SystemRun <- function() {
         #Call CaseHandeler,
         browser(text = "time step")
         debug(NICE.Main3.CaseHandler)
-        if (TimeStep > 1) {dfSysTanks <- CaseOut}
+        #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
+        dfSysTanks <- CaseOut
 
         browser(text = "time step done")
 

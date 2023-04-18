@@ -68,20 +68,21 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     #Check available volume in lastTank
     AddFromaTank <- 0
     FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
-    if (CaseIndependence == FALSE){
-      if (aTankPourRate < (aTankVol / loadTracker[CaseEnum, FlowRateIndex])){#Check if enough water in tank
-
-
-        AddFromaTank <- aTankPourRate
-        dfSysTanks[lastTankRowIndex, aTankVolIndex] <- (aTankVol - (aTankPourRate * loadTracker[CaseEnum, FlowRateIndex])) #remove the poured water from the tank
-
-
-      } else {
-        AddFromaTank <- (aTankVol / loadTracker[CaseEnum, FlowRateIndex] )
-        dfSysTanks[lastTankRowIndex, aTankVolIndex] <- 0
-      }
-
-    }
+    browser("Case Independence")
+    # if (CaseIndependence == FALSE){
+    #   if (aTankPourRate < (aTankVol / loadTracker[CaseEnum, FlowRateIndex])){#Check if enough water in tank
+    #
+    #
+    #     AddFromaTank <- aTankPourRate
+    #     dfSysTanks[lastTankRowIndex, aTankVolIndex] <- (aTankVol - (aTankPourRate * loadTracker[CaseEnum, FlowRateIndex])) #remove the poured water from the tank
+    #
+    #
+    #   } else {
+    #     AddFromaTank <- (aTankVol / loadTracker[CaseEnum, FlowRateIndex] )
+    #     dfSysTanks[lastTankRowIndex, aTankVolIndex] <- 0
+    #   }
+    #
+    # }
 
     #Now move to the tanks loading matrix.
 
@@ -93,10 +94,15 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
       Load1 <- (loadTracker [CaseEnum, LoadEnum])
       Vol1 <- loadTracker[CaseEnum, FlowRateIndex]
 
-      browser("TEMP ERROR STOP HERE")
       if (length(lastTankRowIndex) > 0) {
         Load2 <- lastTank[[1,2]][[TimeStep, LoadEnum]]
-        Vol2 <- AddFromaTank
+        if(LoadEnum == 1){
+          VolIndex <- length(lastTank[[1,2]][1,])
+          Vol2 <-lastTank[[1,2]][[TimeStep, VolIndex]]
+        } else {
+          Vol2 <- 0
+        }
+
 
         mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
         mixedLoading <- mixedLoadList[[1]]
@@ -121,15 +127,15 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
             dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- mixedVol
 
           } else {# add to the volume already there
-            dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- dfSysTanks[[1,2]][TimeStep-1,  aTankmyDFTotVolIndex] + mixedVol
+            dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- mixedVol
           }
 
         }
 
 
-        #  ADD to Total Tank Volume HERE but only if loadEnum = 1
+        #  Update to Total Tank Volume HERE but only if loadEnum = 1
         if(LoadEnum == 1){
-          dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[TimeStep, aTankVolIndex] + mixedVol
+          dfSysTanks[CaseEnum, aTankVolIndex] <- mixedVol
         }
 
         print(dfSysTanks[[1,2]][TimeStep, LoadEnum])
@@ -909,7 +915,7 @@ iMix <- function(Vol1, Load1, Vol2, Load2) {
   if (is.na(Load1)) {Load1 <- 0}
   if (is.na(Load2)) {Load2 <- 0}
   if (is.na.data.frame(Vol1)) {Vol1 <- 0}
-  if (is.na(Vol2)) {Vol1 <- 0}
+  if (is.na(Vol2)) {Vol2 <- 0}
 
   LoadingVol1 <- Load1*Vol1
   LoadingVol2 <- Load2*Vol2

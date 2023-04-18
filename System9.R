@@ -117,7 +117,7 @@ System9.R.SystemRun <- function() {
 
   browser(text = "SystemSetup")
 
-  #########################  FOR EACH ROW IN CASE TABLE ###########################
+  #########################  FOR EACH ROW IN SYSTEM  ###########################
   sysRowIndex <- 1
   for (sysRowIndex in rownames(Systemdf)) {
     iSysRow <- Systemdf[sysRowIndex,1]
@@ -150,7 +150,7 @@ System9.R.SystemRun <- function() {
 
         #Call CaseHandeler,
         browser(text = "time step")
-        debug(NICE.Main3.CaseHandler)
+        #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
         dfSysTanks <- CaseOut
@@ -159,6 +159,75 @@ System9.R.SystemRun <- function() {
 
         #Remainder <- -1
         FirstPass <- 0
+
+
+
+
+        #CaseOutPut [CaseEnum, 5] <- CaseEnum
+
+
+        FirstPass <- 1
+        TimeStep = TimeStep + 1
+        #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
+        #To reset device state use a new CASE.
+
+      }
+
+
+      #MIX in any prior overflow up to capacity of the new NBS.
+      #from the CaseLoop
+
+      #run the new case
+      # From the Time step loop
+
+      #Out put from the NBSDevice is MIXED into the tank in THE APPROPRIATE TIME UNIT
+
+      #Update all tanks
+      ## Update iTank
+      ## Update overflow tank
+      ## Update discharge tank
+
+
+
+    } else if  (grepl("^TANK", sysRowName, ignore.case = TRUE)) {
+
+
+      #FIND THE TANK IN DF SYSTEM TANKS
+      CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+      CaseTank = subset(dfSysTanks, TankCol == sysRowName)
+
+      #Get the loadings
+      CaseLoad <- CaseTank['loadArray'][1,1]
+
+
+      TimeStop <- TimeStart + NumberofPerdiodsloaddf
+      TimeStep <- 1
+
+      while (TimeStep <= TimeStop - TimeStart) {
+
+
+
+
+        # CALL Main TANK HANDLER
+        debug(NICE.Main3.CaseHandler)
+        #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
+        CaseOut <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep)
+
+
+        browser(text = "time step done")
+
+        #Apply any time delay in piping between devices
+        #look ahead for devices and get their time units
+        #Apply any aggregations to smallest of the next steps time units.
+
+
+        #FOR EACH aggregate iTank division, treat as Case.
+
+
+
+        #Apply Division to effluent to each NBS outflow.
+        #Process each NBS in Syystem_tbl order
+
 
 
         ##########  Handle OVERFLOW (recycle or into tank) #############################
@@ -204,52 +273,26 @@ System9.R.SystemRun <- function() {
         #
         # }
 
-        #CaseOutPut [CaseEnum, 5] <- CaseEnum
-
 
         FirstPass <- 1
         TimeStep = TimeStep + 1
-        #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
-        #To reset device state use a new CASE.
-
       }
 
 
-      #MIX in any prior overflow up to capacity of the new NBS.
-      #from the CaseLoop
 
-      #run the new case
-      # From the Time step loop
-
-      #Out put from the NBSDevice is MIXED into the tank in THE APPROPRIATE TIME UNIT
-
-      #Update all tanks
-      ## Update iTank
-      ## Update overflow tank
-      ## Update discharge tank
 
 
 
     } else {
+    #go to next row
+      #Else the it must be an NBS Unit, skip to next row.
       x <- 2
 
     }
 
 
 
-    #ELSE IF the next row is an iTank.
-    #MIX in any undischarged overflow
-    #Apply any time delay in piping between devices
-    #look ahead for devices and get their time units
-    #Apply any aggregations to smallest of the next steps time units.
 
-
-    #FOR EACH aggregate iTank division, treat as Case.
-    #Apply iTank Conditionals to loadings
-    #Apply Division to effluent to each NBS outflow.
-    #Process each NBS in Syystem_tbl order
-
-    #Else IF the next row is an NBS, go to next row.
 
 
 

@@ -3,7 +3,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   #Reset  #Parameters
 
 
-  browser(text = "MainCase")
+  #browser(text = "MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
@@ -25,7 +25,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 
   ################################### TANK SET UP ################################
-  browser(text= 'tank set up')
+  #browser(text= 'tank set up')
   #Set Up Tank ready for outflow
 
   if(CaseIndependence == TRUE){#resets tank name so new tank will be created
@@ -35,7 +35,6 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     tankName <- NULL} else {
     }
 
-  #ADD AND MIX INFLUENT FROM aTanks Here
 
   if(IOSwitch == 0){
 
@@ -67,24 +66,10 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
     #Check available volume in lastTank
     AddFromaTank <- 0
-    FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
-    browser("Case Independence")
-    # if (CaseIndependence == FALSE){
-    #   if (aTankPourRate < (aTankVol / loadTracker[CaseEnum, FlowRateIndex])){#Check if enough water in tank
-    #
-    #
-    #     AddFromaTank <- aTankPourRate
-    #     dfSysTanks[lastTankRowIndex, aTankVolIndex] <- (aTankVol - (aTankPourRate * loadTracker[CaseEnum, FlowRateIndex])) #remove the poured water from the tank
-    #
-    #
-    #   } else {
-    #     AddFromaTank <- (aTankVol / loadTracker[CaseEnum, FlowRateIndex] )
-    #     dfSysTanks[lastTankRowIndex, aTankVolIndex] <- 0
-    #   }
-    #
-    # }
 
-    #Now move to the tanks loading matrix.
+    FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
+    #browser("Case Independence")
+
 
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
@@ -127,7 +112,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
             dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- mixedVol
 
           } else {# add to the volume already there
-            dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- mixedVol
+            dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] <- mixedVol  #Turns out no need to add as iMix does this.
           }
 
         }
@@ -135,7 +120,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
         #  Update to Total Tank Volume HERE but only if loadEnum = 1
         if(LoadEnum == 1){
-          dfSysTanks[CaseEnum, aTankVolIndex] <- mixedVol
+          dfSysTanks[CaseEnum, aTankVolIndex] <- mixedVol #old added to new in iMix
         }
 
         print(dfSysTanks[[1,2]][TimeStep, LoadEnum])
@@ -145,7 +130,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         #Add tank
         debug(iTank)
         dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-        browser()
+        #browser()
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
         loadTracker[CaseEnum, FlowRateIndex] <- Vol1
@@ -208,7 +193,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 
 
-  ########## CALL Time Step Loop ##################################################
+
+
 
 
   Remainder <- -1
@@ -265,7 +251,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
-  browser(text= 'Timestep')
+  #browser(text= 'Timestep')
 
 
   if (Remainder > -1)
@@ -313,18 +299,22 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-NICE.Main.loadloop <- function(CaseEnum, TimeStart, TimeStep) {
+NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep) {
 
 
   ####################################################################################
   #################### LOADING LOOP ##################################################
   ####################################################################################
+  LoadEnum <- 1
+  browser('Start of NBSImpactCalc')
+  CaseLoadM <- CaseLoad[[1]]
+  FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
 
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP
 
-    loadingsColNames <- colnames(loaddf)
-    loadingName <- loadingsColNames[LoadEnum]
-    browser(text = "Load Loop")
+    #loadingsColNames <- colnames(loaddf)
+    #loadingName <- loadingsColNames[LoadEnum]
+    #browser(text = "Load Loop")
 
     ########### LOAN ENUM TEMP HARD CODE ??????????????????????????????????????????????
     #LoadEnum <- 4

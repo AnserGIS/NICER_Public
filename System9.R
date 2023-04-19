@@ -199,6 +199,11 @@ System9.R.SystemRun <- function() {
       #Get the loadings
       CaseLoad <- CaseTank['loadArray'][1,1]
 
+      #Get the NBS Device
+      NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
+      NBSDeviceName <- Systemdf[CaseEnum, CaseSysTankNameIndex ] #Get the Name of the NBS which should receive the effluent
+      NBSDevice = subset(NBDDevdf, CaseName == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
+      browser(text = "Get NBS Device for Tank")
 
       TimeStop <- TimeStart + NumberofPerdiodsloaddf
       TimeStep <- 1
@@ -211,7 +216,7 @@ System9.R.SystemRun <- function() {
         # CALL Main TANK HANDLER
         debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-        CaseOut <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep)
+        CaseOut <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDevice)
 
 
         browser(text = "time step done")
@@ -284,7 +289,7 @@ System9.R.SystemRun <- function() {
 
 
     } else {
-    #go to next row
+      #go to next row
       #Else the it must be an NBS Unit, skip to next row.
       x <- 2
 

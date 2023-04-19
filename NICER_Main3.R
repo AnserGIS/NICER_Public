@@ -44,7 +44,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     aTankVol <- 0
 
     #Find the relevant tank by name from
-    sysdf <- Systemdf
+
     dfSysTanks <- dfSysTanks
     dfSysTanksIndex <- nrow(dfSysTanks)
     #lastTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
@@ -52,7 +52,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
     #dfSysTanksIndex <- nrow(dfSysTanks)
     CaseSysTankNameIndex <- grep("Output.to", colnames(Systemdf))
-    CaseSysTankName <- sysdf[CaseEnum, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
+    CaseSysTankName <- Systemdf[CaseEnum, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
 
 
     #lastTankName <- dfSysTanks[dfSysTanksIndex, lastTankColIndex]
@@ -173,9 +173,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   browser("LoadLoopEnd")
   ############ NBS Device Setup ##################################################
 
-
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
-
 
   #Find ther NBS absraction infor for the NBSDevice for this CASE
   loadNBSDevIndex <- grep("NBSDeviceID", colnames(loaddf))
@@ -192,60 +190,13 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   NBSDevType <- Absdf[NBSDeviceIndex, NBSDeviceTypeIndex]
 
 
-
-
-
-
-
   Remainder <- -1
   FirstPass <- 0
-
-  #Handle Overflow (recycle or into tank)
-
-
-  # if (returnflow == FALSE)  { #put effluent into a tank
-  #   Remainder <- Overflow
-  #   Overflow <- 0
-  #
-  #   #browser(text = "new aTank")
-  #   if (is.null(aTank)) { #Check if a tank is already assigned for the system
-  #
-  #     #storageTank HERE
-  #     #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
-  #     if (is.null(tankName)) {
-  #       timeS <- as.character(Sys.time())
-  #
-  #       tN1 <- gsub(":", "", timeS)
-  #       tN2 <- gsub(" ", "_", tN1)
-  #       tN3 <-gsub("-", "", tN2)
-  #       tankName <- paste("Filt.Simple_",tN3)
-  #       tankName <- gsub(" ", "", tankName)
-  #       subTank <- 1
-  #     }  else {
-  #
-  #       # Continue with current tank name
-  #
-  #       #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
-  #       #tankName <- aTank[5]
-  #       #subTank <- as.double(aTank[6])
-  #       #browser()
-  #       if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
-  #     }
-  #   }
-  #
-  #   #browser(text = "Call iTank")
-  #   #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
-  #
-  # }
-
-  #CaseOutPut [CaseEnum, 5] <- CaseEnum
-  #CaseEnum <- CaseEnum + 1
-
 
 
   ##################### END OF NICE.MAIN.CASELOOP  ######################################
   return(dfSysTanks)
-  browser("LoadLoopEnd")
+  #browser("LoadLoopEnd")
 
 }
 
@@ -299,7 +250,7 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep) {
+NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex) {
 
 
   ####################################################################################
@@ -310,6 +261,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep) {
   CaseLoadM <- CaseLoad[[1]]
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
 
+  #GET THE NBSDev
+
+  NBSDeviceIC <- NBSDevice
+  NBSDevType <- NBSDevice$DeviceType
+
+  browser('Start of LoadLoop for NBS Device')
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP
 
     #loadingsColNames <- colnames(loaddf)
@@ -324,7 +281,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep) {
     if (recirculate != FALSE) {
 
 
-      if (loadTracker [CaseEnum, LoadEnum] > 0) {
+      if (CaseLoadM[TimeStep, LoadEnum] > 0) {
         ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
         ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
         if (NBSDevType == "simple.filter") {

@@ -250,7 +250,7 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf) {
+NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo) {
 
 
   ####################################################################################
@@ -262,13 +262,30 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
   Absdf1 <- Absdf
   Absdf <- Absdf1
+  Systedf1 <- Systemdf
+  CaseOutPut1 <- CaseOutPut
+  NBSDeviceOutputTo1 <- NBSDeviceOutputTo
 
   #Temporary Hard Code for ReCycles
-  ReCycles <- 1
+  Cycles <- 1 #Take this from System Table
 
   #GET THE NBSDev
   AbsdfDevTypeIndex <- grep("^DeviceType$", colnames(Absdf))
   NBSDevType <- Absdf[NBSDeviceIndex, AbsdfDevTypeIndex]
+
+  #Handle Overflow
+  #OverflowIndex <- grep("^Overflow$", colnames(CaseLoadM))
+  #OverflowTankName <- Systemdf[NBSDeviceIndex, OverflowIndex]
+  tankName <- NBSDeviceOutputTo
+  debug(iTank)
+  Load1 <- 0
+  Vol1 <- 0
+  overflowTank <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+  dfSysTanks <- overflowTank
+
+  #browser()
+
+
 
 
   browser('Start of LoadLoop for NBS Device')
@@ -289,6 +306,9 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     browser("Check if Case Load Exists before applying to the NBS Device ")
 
     if (CaseLoadM[TimeStep, LoadEnum] > 0) {
+
+      while (Cycle < 0){
+
 
       ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
       ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
@@ -500,32 +520,32 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
       browser("NBS Applied, about to record result")
-      loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
-      if(ReCycles > 1){CaseLoadM[TimeStep, LoadEnum] <- loadExtract}
+      #loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
+
+      CaseLoadM[TimeStep, LoadEnum] <- loadExtract #Update the source tank
 
       ########################################################################
       ##########  UPDATE TANK ARRAY HERE
       ########################################################################
-      CaseOutPut[[1,2]][TimeStep,LoadEnum] <- loadTracker [CaseEnum, LoadEnum]
-      x <- NULL
-      x <- length(CaseOutPut[[1,2]][1,])
-      CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
+      #CaseOutPut[[1,2]][TimeStep,LoadEnum] <- loadTracker [CaseEnum, LoadEnum]
+      #x <- NULL
+      #x <- length(CaseOutPut[[1,2]][1,])
+      #CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
 
-    } else {
+      loadEnum <- loadEnum + 1
+      Cycle <- Cycle - 1
+      }
+      } else {
+      loadEnum <- loadEnum + 1
 
-      #There is nothing in this loading so move on.
-
-      loadTracker [CaseEnum, LoadEnum] <- 0
-      loadExtract <-0
-      CaseOutPut[[1,2]][TimeStep,LoadEnum] <- 0
-      x <- NULL
-      x <- length(CaseOutPut[[1,2]][1,])
-      CaseOutPut[[1,2]][TimeStep,x] < - TimeStart + TimeStep - 1
-
-      ########################################################################
-      ##########  UPDATE TANK ARRAY HERE
-      ########################################################################
     }
+
+
+    #OUTPUT ################################################################
+    ####### After all cycles complete copy the contents of the input tank into the output tank.
+
+
+
 
     ###########if (recirculate > 0) FirstPass <- 0  #resets first pass so that  CaseOutput fully updated if recirulation used and thus total volume does not accumulate
     ###
@@ -597,7 +617,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
   if (is.na(aTank[1,TankColIndex])) { #add the caseoutput as a new tank)
     #dfSysTanks[1, 6] <- "test"
-    dfSysTanks <- rbind(dfSysTanks, CaseOutPut[CaseEnum,])
+    dfSysTanks <- rbind(dfSysTanks, CaseOutPut[1,])
     sysTankRLen <- nrow(dfSysTanks)
 
     dfSysTanks[sysTankRLen, TankColIndex] <- tankName

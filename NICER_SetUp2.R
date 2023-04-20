@@ -8,11 +8,11 @@
 
 
 
-  #  library(tidyverse)
-  # library(dplyr)
-  # #library(textshape)
-  # library(tibble)
-  #
+ library(tidyverse)
+library(dplyr)
+#library(textshape)
+library(tibble)
+
   # library(readxl)
   # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_devices_tbl")
   # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")

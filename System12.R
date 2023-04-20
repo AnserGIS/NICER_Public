@@ -217,7 +217,7 @@ System12.R.SystemRun <- function() {
         # CALL Main TANK HANDLER
         debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-        CaseOut <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex)
+        CaseOut <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf)
 
 
         browser(text = "time step done")

@@ -250,7 +250,7 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex) {
+NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf) {
 
 
   ####################################################################################
@@ -260,11 +260,13 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   browser('Start of NBSImpactCalc')
   CaseLoadM <- CaseLoad[[1]]
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
+  Absdf1 <- Absdf
+  Absdf <- Absdf1
 
   #GET THE NBSDev
+  AbsdfDevTypeIndex <- grep("^DeviceType$", colnames(Absdf))
+  NBSDeviceType <- Absdf[NBSDeviceIndex, AbsdfDevTypeIndex]
 
-  NBSDeviceIC <- NBSDevice
-  NBSDevType <- NBSDevice$DeviceType
 
   browser('Start of LoadLoop for NBS Device')
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP

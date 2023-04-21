@@ -215,75 +215,18 @@ System14.R.SystemRun <- function() {
 
       while (TimeStep <= TimeStop - TimeStart) {
 
-
-
-
         # CALL Main TANK HANDLER
         debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
         CaseOut <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo)
         #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
+        CaseLoad <- CaseOut
 
-
-        browser(text = "time step done")
+        browser(text = "NBS time step done")
 
         #Apply any time delay in piping between devices
         #look ahead for devices and get their time units
         #Apply any aggregations to smallest of the next steps time units.
-
-
-        #FOR EACH aggregate iTank division, treat as Case.
-
-
-
-        #Apply Division to effluent to each NBS outflow.
-        #Process each NBS in Syystem_tbl order
-
-
-
-        ##########  Handle OVERFLOW (recycle or into tank) #############################
-
-        # if (returnflow == FALSE)  { #put effluent into a tank
-        #   Remainder <- Overflow
-        #   Overflow <- 0
-        #
-        #   #browser(text = "new aTank")
-        #   if (is.null(aTank)) { #Check if a tank is already assigned for the system
-        #
-        #     #storageTank HERE
-        #     #CHECK IF TANK SELECTED AND CREATE IF NOT Create a name for a new tank
-        #     if (is.null(tankName)) {
-        #       timeS <- as.character(Sys.time())
-        #
-        #       tN1 <- gsub(":", "", timeS)
-        #       tN2 <- gsub(" ", "_", tN1)
-        #       tN3 <-gsub("-", "", tN2)
-        #       tankName <- paste("Overflow",tN3)
-        #       tankName <- gsub(" ", "", tankName)
-        #       subTank <- 1
-        #     }  else {
-        #
-        #       # Continue with current tank name
-        #
-        #       #aTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
-        #       #tankName <- aTank[5]
-        #       #subTank <- as.double(aTank[6])
-        #       #browser()
-        #       if (MixSwitch == FALSE){subTank <- subTank +1} #Creates a newsubtank
-        #     }
-        #   }
-        #
-        #
-        #   # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        #   #browser(text = "Call iTank")
-        #   #dfSysTanks <- iTank(tankName, subTank, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks)
-        #
-        #   # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        #
-        #   ########################### END OVERFLOW #######################################
-        #
-        # }
-
 
         FirstPass <- 1
         TimeStep = TimeStep + 1

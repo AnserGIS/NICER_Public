@@ -74,6 +74,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
     LoadEnum <- 1
+    #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
 
       Load1 <- (loadTracker [CaseEnum, LoadEnum])
@@ -129,8 +130,9 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
       } else {
         #Add tank
         debug(iTank)
+        #browser("I tank 1 start")
         dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-        browser("I tank 1")
+        #browser("I tank 1 end")
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
         loadTracker[CaseEnum, FlowRateIndex] <- Vol1
@@ -170,7 +172,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     }
 
   }
-  browser("LoadLoopEnd")
+  #browser("LoadLoopEnd")
   ############ NBS Device Setup ##################################################
 
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
@@ -284,7 +286,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   if(is.na(NBSCapacity)){ NBSCapacity <- 1000000000}  #Make Capcacity default to "infinate"
 
-  #Iterate through CaseLoadM to transfer overflow to overflow tank
+  #Iterate through CaseLoadM to transfer overflow to overflow tank###################
 
   tankName <- NBSDeviceOutputTo
   debug(iTank)
@@ -297,42 +299,102 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   CaseLoadMIndex1 <- 1
   CaseLoadMIndex2 <- 1
 
-  while (CaseLoadMIndex1 <= length(colnames(CaseLoadM))) {
-    CaseLoadMTotalVolume <- CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
-    overflowvol <- CaseLoadMTotalVolume - NBSCapacity
-    if(overflowvol < 0) overflowvol <- 0
+  TimeStepHold <- TimeStep
 
-    while (CaseLoadMIndex2 <= length(CaseLoadM[,1])){
-      LoadEnum <- as.integer(CaseLoadMIndex2)
 
-      if(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2] == 'TotalVolume'){  #update the volume
-        #Move over flow from CaseLoad to Overflow tank
-        #if the tank contains water for that time step iTank will mix them.
-        Load1 <- 0
-        Vol1 <- overflowvol
-        browser("i tank 2")
-        dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-        dfSysTanks <- dfSysTanksPlusoverflow
-      }else{ #Copy loadings over AS CONCENTRATIONS i.e. not proportional to volume
-        #if the tank contains values for that time stop iTank will mix them.
+  while (CaseLoadMIndex1 <= length(CaseLoadM[,1])) {  #Loop Each Time Step P#
+   browser('CaseLoadM Loop')
+    Timestep <- CaseLoadMIndex1
+   CaseLoadMTotalVolume <- CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
+    if(is.na(CaseLoadMTotalVolume)) { } else {
 
-        Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
-        Vol1 <- overflowvol
 
-        dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-        dfSysTanks <- dfSysTanksPlusoverflow
+      ##########################################################################
+      ##########################################################################
 
-      }
-      CaseLoadMIndex2 <- CaseLoadMIndex2 +1 }
+
+      overflowvol <- CaseLoadMTotalVolume - NBSCapacity
+      if(overflowvol < 0) overflowvol <- 0
+
+      while (CaseLoadMIndex2 <= length(CaseLoadM[1,])){ #Loop Each Load
+        if(is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])){ NoLoad <- 1} else {
+          LoadEnum <- as.integer(CaseLoadMIndex2)
+
+
+          if(CaseLoadMIndex2 == CaseLoadMTotVolIndex){  #update the volume
+            #Move over flow from CaseLoad to Overflow tank
+            #if the tank contains water for that time step iTank will mix them.
+            Load1 <- 0
+            Vol1 <- overflowvol
+            browser("i tank 2")
+
+
+            dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+            dfSysTanks <- dfSysTanksPlusoverflow
+
+
+
+
+          }else{ #Copy loadings over AS CONCENTRATIONS i.e. not proportional to volume
+            #if the tank contains values for that time stop iTank will mix them.
+
+            Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+            Vol1 <- overflowvol
+
+            dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+            dfSysTanks <- dfSysTanksPlusoverflow
+
+
+            # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
+            #the flow rate from the new case..
+            if(LoadEnum == 1) { #Manage the volum to be added per TIME STEP (NOT PER CASE OR PER LOADING)
+              browser("start Load Loop for overflow tank")
+              dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
+              templist <-  colnames(dfSysTanks[[1,2]])
+              aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
+              aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
+
+              Vol2  <- dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1, aTankmyDFTotVolIndex]
+              dfSysTanks <- dfSysTanksPlusoverflow
+              Load2 <- dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1, LoadEnum]
+
+
+              mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+              mixedLoad <- as.numeric(mixedLoadList[[1]])
+              mixedVol <- as.numeric(mixedLoadList[[2]])
+
+
+
+              # Update SysTank
+              dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1, LoadEnum] <- mixedLoad
+
+
+              if(is.na(dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1,  aTankmyDFTotVolIndex])) {#This is the first loop for the tank at that time step
+                #Continue with the from previous case
+                dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1,  aTankmyDFTotVolIndex] <- Vol1
+
+              } else {# add to the volume already there
+                dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1,  aTankmyDFTotVolIndex] <- dfSysTanks[[1,2]][CaseLoadMIndex1,  aTankmyDFTotVolIndex] + Vol1
+              }
+            }
+
+
+          }
+
+
+        } #End If is.na loadEnum
+        CaseLoadMIndex2 <- CaseLoadMIndex2 +1 }
+
+      ###########################################################################
+      ##########################################################################
+
+  }
+
   CaseLoadMIndex1 <- CaseLoadMIndex1 + 1}
   #Caclulate the amount of overflow and the amount treated (least than or equal to capacity)
 
-
-
-
-  #browser()
-
-
+  #Returm tp global TimeStep
+  TimeStep <- TimeStepHold
 
 
   browser('Start of LoadLoop for NBS Device')
@@ -354,7 +416,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
     if (CaseLoadM[TimeStep, LoadEnum] > 0) {
 
-      while (Cycle > 0){
+      while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
 
 
       ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
@@ -614,7 +676,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 }
 
 iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum) {
-  #browser(text = "iTank")
+  browser(text = "iTank")
   #Look for an existing tank and subtank
 
 
@@ -655,28 +717,40 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
     Vol1 <- Vol1# loadTracker[CaseEnum, FlowRateIndex]
     Load1 <- Load1
 
-    dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks)) #Get Colum Index #  LOOK HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!
-    Vol2 <- dfSysTanks[[1,2]][TimeStep, LoadEnum]
+    dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks)) #Get Colum Index #
+
+    #get the volume of any existing water in the tank at that time step
+    #NB!!!!! It does not matter if there is existing water at PREVIOUS time steps
+    #WATER IN TANKS IS PER TIME STEP, WATER COLLECTED IN OVERFLOW TANKS IS MIXED ON RELEASE!!!!
+
+    Vol2 <-  dfSysTanks[[dfSysTanksIndex,2]][TimeStep,  dfSysTotVolIndex]
+    if(is.na(Vol2)) {Vol2 <- 0}
 
 
-    # Check if the TimeStep is the first or not.
-    #If the first time step then Vol2 is Zero as nothing to mix with.
-    #If the timestep is above zero but tank is empty, this will set both vol and load2 to zero
-    #If the timstep is above zer and the tank is not empty, then call iMix with the Vol2 Load2 numbers from the prior time step.
+    mixedLoadings <- iMix(Vol1, Load1, Vol2, Load2)
 
-    if(TimeStep > 1) {
-      Vol2 <- aTank[[1,2]][TimeStep-1, LoadEnum]
-      Load2 <- aTank[[1,2]][TimeStep-1, LoadEnum]
-    } else {
-      Vol2 <- 0
-      Load2 <- 0}
-
-
-    mixedLoad <- iMix(Vol1, Load1, Vol2, Load2)
+    MixedLoad <- as.numeric(mixedLoadings[1])
+    MixedVol <- as.numeric(mixedLoadings[2])
 
     # Update SysTank
-    dfSysTanks[[1,2]][TimeStep, LoadEnum] <- mixedLoad[1]
-    dfSysTanks[dfSysTotVolIndex, dfSysTanksIndex] <- mixedLoad[2]
+    dfSysTanks[[dfSysTanksIndex,2]][TimeStep, LoadEnum] <- MixedLoad
+    templist <-  colnames(dfSysTanks[[1,2]])
+    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
+    aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
+
+    # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
+    #the flow rate from the new case..
+    if(LoadEnum == 1) #Manage the volum to be added per TIME STEP (NOT PER CASE OR PER LOADING)
+    {
+      if(is.na(dfSysTanks[[dfSysTanksIndex,1]][TimeStep,  aTankmyDFTotVolIndex])) {#This is the first loop for the tank at that time step
+        #Continue with the from previous case
+        dfSysTanks[[dfSysTanksIndex,2]][TimeStep,  aTankmyDFTotVolIndex] <- Vol1
+
+      } else {# add to the volume already there
+        dfSysTanks[[dfSysTanksIndex,2]][TimeStep,  aTankmyDFTotVolIndex] <- dfSysTanks[[1,2]][TimeStep,  aTankmyDFTotVolIndex] + Vol1
+      }
+    }
+
 
   }
 

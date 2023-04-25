@@ -53,7 +53,7 @@ System14.R.SystemRun()  # For calling function from source. #
 System14.R.SystemRun <- function() {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
-  debug(System14.R.SystemRun)
+  #debug(System14.R.SystemRun)
 
   #Get User Input on the loadings table
   usrSystemTbl <- readline("Enter  System table name")
@@ -104,7 +104,7 @@ System14.R.SystemRun <- function() {
   empty_vec <- rep(NA, nrow(CaseOutPut))
 
   #TankCol <- c("test", "test", "test","test", "test")
-  browser(text = "Tank Col Break")
+  #browser(text = "Tank Col Break")
   TankCol <- empty_vec
   CaseOutPut['TankCol'] <- TankCol
   dfSysTanks <- as.data.frame(CaseOutPut)  #a dataframe array of tanks which can take the output from Cases
@@ -115,7 +115,7 @@ System14.R.SystemRun <- function() {
   LoadingsColName <- "NoName"
 
 
-  browser(text = "SystemSetup")
+  #browser(text = "SystemSetup")
 
   #########################  FOR EACH ROW IN SYSTEM  ###########################
   sysRowIndex <- 1
@@ -192,16 +192,18 @@ System14.R.SystemRun <- function() {
 
     } else if  (grepl("^TANK", sysRowName, ignore.case = TRUE)) {
 
-      browser("run Tank")
+      ## PRocess a Tank into the NBS and and overflow tank ########################
+      #browser("run Tank")
       #FIND THE TANK IN DF SYSTEM TANKS
       CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
       CaseTank = subset(dfSysTanks, TankCol == sysRowName)
+      SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
 
       #Get the loadings
       CaseLoad <- CaseTank['loadArray'][1,1]
 
       #Get the NBS Device
-      browser(text = "Get NBS Device for Tank")
+      #browser(text = "Get NBS Device for Tank")
       NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
       NBSDeviceName <- Systemdf[sysRowIndex, NBSDeviceNameIndex] #Get the Name of the NBS which should receive the effluent
       #NBSDevice = subset(Absdf, nbs_device_id == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
@@ -216,11 +218,17 @@ System14.R.SystemRun <- function() {
       while (TimeStep <= TimeStop - TimeStart) {
 
         # CALL Main TANK HANDLER
-        debug(NICE.Main3.CaseHandler)
+        #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-        CaseOut <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo)
+        NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo)
         #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
+
+        browser('NBS Caclculation Returned')
+        dfSysOut <- NBSCalcOutList[1]
+        dfSysTanks <- dfSysOut
+        CaseOut <- NBSCalcOutList[2]
         CaseLoad <- CaseOut
+
 
         browser(text = "NBS time step done")
 
@@ -233,6 +241,37 @@ System14.R.SystemRun <- function() {
       }
 
 
+      # Write the treated water into the OUTPUT tank of the NBS
+
+      #Get the name of the output tank.
+      Load1 <- 0
+      Vol1 <- 0
+      LoadEnum <- 1
+
+      tankName <- Systemdf$Output.to[sysRowInt+1]
+      dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+
+      #Get Row in dfSy
+      dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
+      dfSysTanks['loadArray'][dfSysTanksIndex, 1] <- CaseLoad
+
+
+      #Swap Loading Array in dfSystanks for CaseLoad
+
+      #replace the array in the tank with CaseLoad
+      #SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
+      #dfSysTanks['loadArray'][SysTankCaseIndex,1]
+
+      #
+
+
+
+    } else if  (grepl("^overflow", sysRowName, ignore.case = TRUE)) {
+
+      ################################# Handle and Overflow Tank
+
+      # Works exaclty like an ordinary tank except:
+        ## When discharging all time points are mixed and accumulated up to that of the start time
 
 
 

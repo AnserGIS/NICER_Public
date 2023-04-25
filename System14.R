@@ -224,10 +224,10 @@ System14.R.SystemRun <- function() {
         #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
         browser('NBS Caclculation Returned')
-        dfSysOut <- NBSCalcOutList[1]
+        dfSysOut <- NBSCalcOutList[[1]]
         dfSysTanks <- dfSysOut
-        CaseOut <- NBSCalcOutList[2]
-        CaseLoad <- CaseOut
+        CaseOut <- NBSCalcOutList[[2]]
+        CaseLoad <- CaseOut[[1]]
 
 
         browser(text = "NBS time step done")
@@ -244,6 +244,7 @@ System14.R.SystemRun <- function() {
       # Write the treated water into the OUTPUT tank of the NBS
 
       #Get the name of the output tank.
+      browser('NBS Completed, Writing Output Tank ')
       Load1 <- 0
       Vol1 <- 0
       LoadEnum <- 1

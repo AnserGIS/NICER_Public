@@ -436,6 +436,19 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   ##############################################################################
 
 
+  ###################### Accumulation Phase ####################################
+
+
+  #1) Check if NBS has a start time in the system table
+  #2) If the start time is not immediate, accumulate the effluent until the start time
+  #using iMix and set the prior timee step loadings to 0
+
+  #################### Retention Phase #########################################
+  #1) Check the retention time and add any link time so the NBS output is at the correct time
+
+
+
+
   browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc

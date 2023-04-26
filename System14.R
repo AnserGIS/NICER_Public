@@ -192,21 +192,7 @@ System14.R.SystemRun <- function() {
 
     } else if  (grepl("^TANK", sysRowName, ignore.case = TRUE)) {
 
-      ## PRocess a Tank into the NBS and and overflow tank ########################
-      #browser("run Tank")
-      #FIND THE TANK IN DF SYSTEM TANKS
-      CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
-      CaseTank = subset(dfSysTanks, TankCol == sysRowName)
-      SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
-
-      #Get the loadings
-      CaseLoad <- CaseTank['loadArray'][1,1]
-
-
-
-
-
-
+      # IF Output to is another tank
       #Get the NBS Device
       #browser(text = "Get NBS Device for Tank")
       NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
@@ -214,84 +200,113 @@ System14.R.SystemRun <- function() {
       #NBSDevice = subset(Absdf, nbs_device_id == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
       NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
-      NBSDeviceOutputTo <- Systemdf$Overflow[sysRowInt+1]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
-      NBSSystemdfIndex <- sysRowInt+1
 
-      TimeStop <- TimeStart + NumberofPerdiodsloaddf
-      TimeStep <- 1
+      if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
 
-      while (TimeStep <= TimeStop - TimeStart) {
+        #
 
-        # CALL Main TANK HANDLER
-        #debug(NICE.Main3.CaseHandler)
-        #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-        NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
-        #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
+      } else { #ASSUME OUITPUT TO TO AN NBS
 
-        browser('NBS Caclculation Returned')
-        dfSysOut <- NBSCalcOutList[[1]]
-        dfSysTanks <- dfSysOut
-        CaseOut <- NBSCalcOutList[[2]]
-        CaseLoad <- CaseOut[[1]]
+        #Else Assum its an NBS Unit
 
 
-        browser(text = "NBS time step done")
+        ## PRocess a Tank into the NBS and and overflow tank ########################
+        #browser("run Tank")
+        #FIND THE TANK IN DF SYSTEM TANKS
+        CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+        CaseTank = subset(dfSysTanks, TankCol == sysRowName)
+        SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
 
-        #Apply any time delay in piping between devices
-        #look ahead for devices and get their time units
-        #Apply any aggregations to smallest of the next steps time units.
+        #Get the loadings
+        CaseLoad <- CaseTank['loadArray'][1,1]
 
-        FirstPass <- 1
-        TimeStep = TimeStep + 1
+
+
+
+
+
+        # #Get the NBS Device
+        # #browser(text = "Get NBS Device for Tank")
+        # NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
+        # NBSDeviceName <- Systemdf[sysRowIndex, NBSDeviceNameIndex] #Get the Name of the NBS which should receive the effluent
+        # ##NBSDevice = subset(Absdf, nbs_device_id == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
+        # NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
+
+        NBSDeviceOutputTo <- Systemdf$Overflow[sysRowInt+1]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
+        NBSSystemdfIndex <- sysRowInt+1
+
+        TimeStop <- TimeStart + NumberofPerdiodsloaddf
+        TimeStep <- 1
+
+        while (TimeStep <= TimeStop - TimeStart) {
+
+          # CALL Main TANK HANDLER
+          #debug(NICE.Main3.CaseHandler)
+          #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
+          NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
+          #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
+
+          browser('NBS Caclculation Returned')
+          dfSysOut <- NBSCalcOutList[[1]]
+          dfSysTanks <- dfSysOut
+          CaseOut <- NBSCalcOutList[[2]]
+          CaseLoad <- CaseOut[[1]]
+
+
+          browser(text = "NBS time step done")
+
+          #Apply any time delay in piping between devices
+          #look ahead for devices and get their time units
+          #Apply any aggregations to smallest of the next steps time units.
+
+          FirstPass <- 1
+          TimeStep = TimeStep + 1
+        }
+
+
+        # Write the treated water into the OUTPUT tank of the NBS
+
+        #Get the name of the output tank.
+        browser('NBS Completed, Writing Output Tank ')
+        Load1 <- 0
+        Vol1 <- 0
+        LoadEnum <- 1
+
+        tankName <- Systemdf$Output.to[sysRowInt+1]
+        dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+
+        #Get Row in dfSy
+        dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
+
+        #################### Retention Phase #########################################
+        #Check the retention time and add any link time so the NBS output is at the correct time
+        # Get the retention time from the devices table and the link time from the system table
+
+        # LAG = retention time plus link time for NBS to TANK
+        # Lag = link time for tank to tank.
+
+
+        #Apply Lag HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!  TO DO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+
+        dfSysTanks['loadArray'][dfSysTanksIndex, 1] <- CaseLoad
+
+
+        #Swap Loading Array in dfSystanks for CaseLoad
+
+        #replace the array in the tank with CaseLoad
+        #SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
+        #dfSysTanks['loadArray'][SysTankCaseIndex,1]
+
+        #
+
+
+
       }
 
 
-      # Write the treated water into the OUTPUT tank of the NBS
-
-      #Get the name of the output tank.
-      browser('NBS Completed, Writing Output Tank ')
-      Load1 <- 0
-      Vol1 <- 0
-      LoadEnum <- 1
-
-      tankName <- Systemdf$Output.to[sysRowInt+1]
-      dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-
-      #Get Row in dfSy
-      dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
-
-      #################### Retention Phase #########################################
-      #Check the retention time and add any link time so the NBS output is at the correct time
-      lag <- ((Systemdf$retention_time[NBSSystemdfIndex]) + Systemdf$link_time[NBSSystemdfIndex])
-
-      #Apply Lag HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!  TO DO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-
-
-      dfSysTanks['loadArray'][dfSysTanksIndex, 1] <- CaseLoad
-
-
-      #Swap Loading Array in dfSystanks for CaseLoad
-
-      #replace the array in the tank with CaseLoad
-      #SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
-      #dfSysTanks['loadArray'][SysTankCaseIndex,1]
-
-      #
-
-
-
-    } else if  (grepl("^overflow", sysRowName, ignore.case = TRUE)) {
-
-      ################################# Handle and Overflow Tank
-
-      # Works exaclty like an ordinary tank except:
-        ## When discharging all time points are mixed and accumulated up to that of the start time
-
-
-
-
-    } else {
+      }    else {
       #go to next row
       #Else the it must be an NBS Unit, skip to next row.
       x <- 2

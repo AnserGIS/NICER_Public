@@ -202,6 +202,11 @@ System14.R.SystemRun <- function() {
       #Get the loadings
       CaseLoad <- CaseTank['loadArray'][1,1]
 
+
+
+
+
+
       #Get the NBS Device
       #browser(text = "Get NBS Device for Tank")
       NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
@@ -210,7 +215,7 @@ System14.R.SystemRun <- function() {
       NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
       NBSDeviceOutputTo <- Systemdf$Overflow[sysRowInt+1]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
-
+      NBSSystemdfIndex <- sysRowInt+1
 
       TimeStop <- TimeStart + NumberofPerdiodsloaddf
       TimeStep <- 1
@@ -220,7 +225,7 @@ System14.R.SystemRun <- function() {
         # CALL Main TANK HANDLER
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-        NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo)
+        NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
         #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
         browser('NBS Caclculation Returned')
@@ -254,6 +259,15 @@ System14.R.SystemRun <- function() {
 
       #Get Row in dfSy
       dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
+
+      #################### Retention Phase #########################################
+      #Check the retention time and add any link time so the NBS output is at the correct time
+      lag <- ((Systemdf$retention_time[NBSSystemdfIndex]) + Systemdf$link_time[NBSSystemdfIndex])
+
+      #Apply Lag HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!  TO DO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+
       dfSysTanks['loadArray'][dfSysTanksIndex, 1] <- CaseLoad
 
 

@@ -252,7 +252,7 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo) {
+NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, NBSSystemdfIndex) {
 
 
   ####################################################################################
@@ -440,14 +440,39 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
   #1) Check if NBS has a start time in the system table
-  #2) If the start time is not immediate, accumulate the effluent until the start time
-  #using iMix and set the prior timee step loadings to 0
 
-  #################### Retention Phase #########################################
-  #1) Check the retention time and add any link time so the NBS output is at the correct time
+  if(is.na(Systemdf$StartTime[NBSSystemdfIndex])){ temp <- 1 } else
+  {
+
+    #2) If the start time is not immediate, accumulate the effluent until the start time
+    #using iMix and set the prior timee step loadings to 0
+    i <- 1
+    if(Systemdf$StartTime[NBSSystemdfIndex] > 0) {
+
+      while(i < NBSSystemdfIndex){  #For each  time step prior to the start time of the NBS
+
+        #For each loading move accumulate to the next time step.
+        j <- 1
+        while (j <= (FlowRateIndex -1)) {
+
+          CaseLoadM[i+1, j] <- CaseLoadM[i, j]  # Accumulate
+          CaseLoadM[i+1, j] <- 0 #Empty the prior timestep
+
+          CaseLoadM[i+1, CaseLoadMTotVolIndex] <- CaseLoadM[i, CaseLoadMTotVolIndex] #Accumulate Water
+          CaseLoadM[i+1, CaseLoadMTotVolIndex] <- 0 # Empty prior timestep
+          j <- j+1
+        }
+
+      i <- i +1}
+    }
+
+  }
 
 
 
+
+
+  #################### Cleaning Phase ##########################################
 
   browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
@@ -683,6 +708,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
         browser("NBS Applied, about to record result")
         #loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
+
+
 
         CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
 

@@ -295,8 +295,8 @@ System14.R.SystemRun <- function() {
 
         CaseList <- list(CaseLoad)
         CaseList <- as.list(CaseList)
-        dfSysTanks[4,2][[1]] <- CaseList
-        dfSysTanks['loadArray'][dfSysTanksIndex, 1] <- CaseList
+        dfSysTanks[dfSysTanksIndex,2][[1]] <- CaseList
+
 
 
         #Swap Loading Array in dfSystanks for CaseLoad

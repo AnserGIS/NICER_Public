@@ -203,7 +203,10 @@ System14.R.SystemRun <- function() {
 
       if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
 
-        #
+        TankMixOut <- Nice.Main3.TankMixer(tankIn1, tankIn2, timelag)
+
+        browser("Tank  Mixing Complete")
+
 
       } else { #ASSUME OUITPUT TO TO AN NBS
 
@@ -246,7 +249,7 @@ System14.R.SystemRun <- function() {
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
-          browser('NBS Caclculation Returned')
+          browser('NBS Calculation Returned')
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]

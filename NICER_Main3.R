@@ -260,7 +260,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   ####################################################################################
   LoadEnum <- 1
   #browser('Start of NBSImpactCalc')
-  browser("Case Load Check Point")
+
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
 
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
@@ -478,7 +478,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #################### Cleaning Phase ##########################################
 
-  browser('Start of LoadLoop for NBS Device')
+  #browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
 
@@ -700,10 +700,11 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
         }
 
 
-        browser("NBS Applied, about to record result")
+        #browser("NBS Applied, about to record result")
         #loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
 
-
+        if(is.na(loadExtract)){loadExtract <- 0} # Set load Extract to zero if there is no effect of device on that loading
+        if(loadExtract > CaseLoadM[TimeStep, LoadEnum] ) {loadExtract <- CaseLoadM[TimeStep, LoadEnum]} #Cannot have negative loading
 
         CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
         print(loadExtract)
@@ -721,7 +722,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
         Cycle <- Cycle - 1
       } # End Cycle Loop
       print(CaseLoadM)
-    browser("Cycle Done")
+    #browser("Cycle Done")
     } #End of Case Lood if
 
 
@@ -756,7 +757,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   ###################### NBS END ###############################################
   ##############################################################################
 
-  browser('NBS Load Loop Completed')
+  #browser('NBS Load Loop Completed')
 
   NBSCalcOutList <- list(dfSysTanks, CaseLoadM)
 

@@ -1,3 +1,5 @@
+
+
 #NB S Systems
 
 #This  code will read the NBS System table row by row and run the NBS System in order.
@@ -253,7 +255,7 @@ System14.R.SystemRun <- function() {
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]
-          CaseLoad <- CaseOut[[1]]
+          if(is.list(CaseOut)){CaseLoad <- CaseOut[[1]]} else {CaseLoad <- CaseOut}
 
 
           browser(text = "NBS time step done")
@@ -274,10 +276,10 @@ System14.R.SystemRun <- function() {
         Load1 <- 0
         Vol1 <- 0
         LoadEnum <- 1
-
+        browser("Update dfSystanks from NBS")
         tankName <- Systemdf$Output.to[sysRowInt+1]
         dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-
+        dfSysTanks <- dfSysTanksNBSOUT
         #Get Row in dfSy
         dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
 
@@ -291,9 +293,10 @@ System14.R.SystemRun <- function() {
 
         #Apply Lag HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!  TO DO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-
-
-        dfSysTanks['loadArray'][dfSysTanksIndex, 1] <- CaseLoad
+        CaseList <- list(CaseLoad)
+        CaseList <- as.list(CaseList)
+        dfSysTanks[4,2][[1]] <- CaseList
+        dfSysTanks['loadArray'][dfSysTanksIndex, 1] <- CaseList
 
 
         #Swap Loading Array in dfSystanks for CaseLoad
@@ -309,7 +312,7 @@ System14.R.SystemRun <- function() {
       }
 
 
-      }    else {
+    }    else {
       #go to next row
       #Else the it must be an NBS Unit, skip to next row.
       x <- 2

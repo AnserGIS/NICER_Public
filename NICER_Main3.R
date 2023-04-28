@@ -832,7 +832,7 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
             }
 
 
-            dfSysTanks <- dfSysTanksPlusmixedTankOut
+            dfSysTanks <- dfSysTanksPlusmixedTankOutlength
 
             if (dfSysTanksLength < dfSysTanksPlusmixedTankOutlength) {
               # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume

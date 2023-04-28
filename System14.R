@@ -46,7 +46,7 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 #dfSystanksOld <- dfSysTanks
 
 
-#Function Calls  ####################################################################
+#Function Calls ####################################################################
 
 System14.R.SystemRun()  # For calling function from source. #
 
@@ -211,7 +211,7 @@ System14.R.SystemRun <- function() {
         timelag <- 0  #!!!!!!!!!!!!!!!!!!!! Hard Coded !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
         TankMixOut <- Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, timelag)
-
+        dfSysTanks <- TankMixOut
         # Loopd through tank 1 to provide loadings INTO tank 2
 
 

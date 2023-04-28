@@ -722,7 +722,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
         Cycle <- Cycle - 1
       } # End Cycle Loop
       print(CaseLoadM)
-    #browser("Cycle Done")
+      #browser("Cycle Done")
     } #End of Case Lood if
 
 
@@ -765,17 +765,33 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 }
 
-Nice.Main3.TankMixer <- function(tank1, tank2, dfSystanks, timelag) {
+Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,timelag) {
 
   #for each time step in tank1, for lead lcading in tank 1, call iTank with tanke name <- tank 2
   #Apply lag
 
+  sourceTankIndex <- which(dfSysTanks$TankCol == sourceTankName)
+  targetTankIndex <- which(dfSysTanks$TankCol == targetTankName)
+
   # TANK 2 IS THE TARGET
 
-  tank1CaseLoadM <- tank1[[1]]
+  #
+  # CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+  # CaseTank = subset(dfSysTanks, TankCol == sysRowName)
+  # SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
+  #
+  # #Get the loadings
+  # CaseLoad <- CaseTank['loadArray'][1,1]
+  #
+
+  browser("Get source Tank")
+  sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
+
+
+  tank1CaseLoadM <- sourceTank[[1]]
   #tank2CaseLoadM <- tank2[[1]]
 
-  TotVolIndex <- grep("^TotalVolume$", colnames(tank1CaseLoadM))
+  CaseLoadMTotVolIndex <- grep("^TotalVolume$", colnames(tank1CaseLoadM))
 
   CaseLoadMIndex1 <- 1
   CaseLoadMIndex2 <- 1
@@ -788,9 +804,9 @@ Nice.Main3.TankMixer <- function(tank1, tank2, dfSystanks, timelag) {
     if(is.na(CaseLoadMTotalVolume)) { } else {
 
 
-      while (CaseLoadMIndex2 <= length(CaseLoadM[1,])){ #Loop Each Load
+      while (CaseLoadMIndex2 <= length(tank1CaseLoadM[1,])){ #Loop Each Load
         #browser('tank1CaseLoadM Loop2')
-        if(is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])){ NoLoad <- 1} else {
+        if(is.na(tank1CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])){ NoLoad <- 1} else {
           LoadEnum <- as.integer(CaseLoadMIndex2)
 
 
@@ -802,23 +818,23 @@ Nice.Main3.TankMixer <- function(tank1, tank2, dfSystanks, timelag) {
 
             Load1 <- tank1CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
             Vol1 <-  tank1CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
-
-            mixedTankOut <- iTank(tank2, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+            browser("tank col check")
+            dfSysTanksPlusmixedTankOut <- iTank(targetTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
 
             #Test if a new tank waqs added
 
             dfSysTanksLength <- length(dfSysTanks[,1])
-            dfSysTanksPlusmixedTankOut<- length(dfSysTanksPlusmixedTankOut[,1])
+            dfSysTanksPlusmixedTankOutlength <- length(dfSysTanksPlusmixedTankOut[,1])
             if(is.null(dfSysTanksLength)){
               #Both are null so make the asame as a new row
               dfSysTanksLength <- 0
-              dfSysTanksPlusmixedTankOut <- 1
+              dfSysTanksPlusmixedTankOutlength <- 1
             }
 
 
-            dfSysTanks <- mixedTankOut
+            dfSysTanks <- dfSysTanksPlusmixedTankOut
 
-            if (dfSysTanksLength < dfSysTanksPlusmixedTankOut) {
+            if (dfSysTanksLength < dfSysTanksPlusmixedTankOutlength) {
               # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
               #the flow rate from the new case..
               if(LoadEnum == 1) { #Manage the volum to be added per TIME STEP (NOT PER CASE OR PER LOADING)
@@ -870,7 +886,8 @@ Nice.Main3.TankMixer <- function(tank1, tank2, dfSystanks, timelag) {
     }
 
     CaseLoadMIndex1 <- CaseLoadMIndex1 + 1}
-
+  browser("End of TankMixer")
+  return(dfSysTanks)
 
 }
 

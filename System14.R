@@ -205,7 +205,17 @@ System14.R.SystemRun <- function() {
 
       if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
 
-        TankMixOut <- Nice.Main3.TankMixer(tankIn1, tankIn2, timelag)
+        sourceTankName <- sysRowName
+        targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
+
+        timelag <- 0  #!!!!!!!!!!!!!!!!!!!! Hard Coded !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+        TankMixOut <- Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, timelag)
+
+        # Loopd through tank 1 to provide loadings INTO tank 2
+
+
+
 
         browser("Tank  Mixing Complete")
 

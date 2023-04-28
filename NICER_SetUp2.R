@@ -8,31 +8,33 @@
 
 
 
- library(tidyverse)
+#
+# library(readxl)
+# NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_devices_tbl")
+# NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_tbl2")
+# Systemdf <- as.data.frame(SystemTableExcel)
+#
+# NBSDevdf <- as.data.frame(NBSDevExcelDevices)
+# BiPExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "bip_ratio_tbl")
+# BiPRatioTable <- as.data.frame(BiPExcel)
+#
+#
+#
+# Absdf <- as.data.frame(NBSDevExcelDevices)
+# loaddf <- as.data.frame(NBSDevExcelloadings)
+#
+#
+# DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_tbl2',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
+# DBI::dbWriteTable(con,'NBSDevices',Absdf, row.names=FALSE)
+
+
+library(tidyverse)
 library(dplyr)
 #library(textshape)
 library(tibble)
-
-  # library(readxl)
-  # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_devices_tbl")
-  # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
-  # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_tbl")
-  # Systemdf <- as.data.frame(SystemTableExcel)
-  #
-  # NBSDevdf <- as.data.frame(NBSDevExcelDevices)
-  # BiPExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "bip_ratio_tbl")
-  # BiPRatioTable <- as.data.frame(BiPExcel)
-  #
-  #
-  #
-  # Absdf <- as.data.frame(NBSDevExcelDevices)
-  # loaddf <- as.data.frame(NBSDevExcelloadings)
-  #
-  #
-  # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
-  # DBI::dbWriteTable(con,'system_tbl',Systemdf, row.names=FALSE)
-  # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
-  # DBI::dbWriteTable(con,'NBSDevices',Absdf, row.names=FALSE)
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 

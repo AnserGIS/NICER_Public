@@ -59,6 +59,7 @@ System14.R.SystemRun <- function() {
 
   #Get User Input on the loadings table
   usrSystemTbl <- readline("Enter  System table name")
+  #browser(text = "User Enters System Table Break")
   Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
   Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 
@@ -75,8 +76,8 @@ System14.R.SystemRun <- function() {
   CaseNames <- append(CaseNames,"loadings")
 
   loadRows <- length(rownames(loaddf))
-  loadP <- rep("P", 10)
-  loadN <- c(1:10)
+  loadP <- rep("P", 11)   #  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Hard Coded, needs to take this value from loadings table  ALSO for mydf 94
+  loadN <- c(1:11)
 
   rowPnames <- c(t(outer(loadP, loadN, paste, sep = "")))
   rowPnames <- rowPnames[1:loadRows]
@@ -90,7 +91,7 @@ System14.R.SystemRun <- function() {
 
   #Create a dataframe with a matrix in on column
   myDF <- data.frame(i=integer(), loadArray=I(list()))
-  myDF[1:10, 'i'] <- 1
+  myDF[1:11, 'i'] <- 1
   myDF[[1, 'loadArray']] <- matrix(1:myDFSize, nrow =  length(rowPnames), ncol = length(loadNames))
   colnames(myDF[[1,2]]) <- loadNames
   rownames(myDF[[1,2]]) <- rowPnames
@@ -117,7 +118,7 @@ System14.R.SystemRun <- function() {
   LoadingsColName <- "NoName"
 
 
-  #browser(text = "SystemSetup")
+  browser(text = "SystemSetup")
 
   #########################  FOR EACH ROW IN SYSTEM  ###########################
   sysRowIndex <- 1
@@ -138,15 +139,15 @@ System14.R.SystemRun <- function() {
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
 
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
-      TimeStartIndexSystemdf <- grep("Time.Start", colnames(Systemdf))
+      TimeStartIndexSystemdf <- grep("time_start", colnames(Systemdf))
 
       PeriodIndexLoaddf <- grep("Period", colnames(loaddf))
       TimeStart <- as.integer(Systemdf[sysRowIndex, TimeStartIndexSystemdf])
 
-      NumberofPerdiodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
-      Systemdf[sysRowIndex, PeriodIndexSystemdf] <- NumberofPerdiodsloaddf
+      NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
+      Systemdf[sysRowInt, PeriodIndexSystemdf] <- NumberofPeriodsloaddf
 
-      TimeStop <- TimeStart + NumberofPerdiodsloaddf
+      TimeStop <- TimeStart + NumberofPeriodsloaddf
       TimeStep <- 1
 
       while (TimeStep <= TimeStop - TimeStart) {
@@ -250,7 +251,7 @@ System14.R.SystemRun <- function() {
         NBSDeviceOutputTo <- Systemdf$Overflow[sysRowInt+1]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
         NBSSystemdfIndex <- sysRowInt+1
 
-        TimeStop <- TimeStart + NumberofPerdiodsloaddf
+        TimeStop <- TimeStart + NumberofPeriodsloaddf
         TimeStep <- 1
 
         while (TimeStep <= TimeStop - TimeStart) {
@@ -261,14 +262,14 @@ System14.R.SystemRun <- function() {
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
-          browser('NBS Calculation Returned')
+          #browser('NBS Calculation Returned')
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]
           if(is.list(CaseOut)){CaseLoad <- CaseOut[[1]]} else {CaseLoad <- CaseOut}
 
 
-          browser(text = "NBS time step done")
+          #browser(text = "NBS time step done")
 
           #Apply any time delay in piping between devices
           #look ahead for devices and get their time units

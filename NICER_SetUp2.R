@@ -38,7 +38,7 @@ library(tibble)
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 
-  Systemdf <- DBI::dbReadTable(con,'system_tbl', Systemdf, row.names=FALSE)
+  Systemdf <- DBI::dbReadTable(con,'system_tbl2', Systemdf, row.names=FALSE)
   drop <- c('row_names')
   Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 

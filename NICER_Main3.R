@@ -3,7 +3,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   #Reset  #Parameters
 
 
-  browser(text = "MainCase")
+  #browser(text = "MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
@@ -98,7 +98,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         loadTracker[CaseEnum, LoadEnum] <- mixedLoading
         loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
 
-        dfSysTanks[[1,2]][TimeStep, LoadEnum] <- mixedLoading
+        dfSysTanks[[lastTankRowIndex,2]][TimeStep, LoadEnum] <- mixedLoading
         templist <-  colnames(dfSysTanks[[1,2]])
         aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
         aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
@@ -287,12 +287,14 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #OverflowTankName <- Systemdf[NBSDeviceIndex, OverflowIndex]
 
   #Get the capacity of the NBS
+  browser("NBS Capacity")
   AbsdfCapacityIndex <- grep("^CAPACITY$", colnames(Absdf))
   NBSCapacity <- Absdf[NBSDeviceIndex, AbsdfCapacityIndex]
   NBSCapacity <- as.numeric(NBSCapacity)
-
+  if(length(NBSCapacity)==0) {NBSCapacity <- 1000000000}
+  if(is.null(NBSCapacity)) {NBSCapacity <- 1000000000}
   if(is.na(NBSCapacity)){ NBSCapacity <- 1000000000}  #Make Capcacity default to "infinite"
-
+  #browser("overflow")
   ####################################### OVER FLOW START ###############################
   #################################################################################
 
@@ -483,7 +485,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #################### Cleaning Phase ##########################################
 
-  browser('Start of LoadLoop for NBS Device')
+  #browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
 
@@ -495,7 +497,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
       Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
       #browser("Cycle Loop Start")
       while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
-        browser("Case Load Exists and Cycle > 0")
+        #browser("Case Load Exists and Cycle > 0")
 
         ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
         ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
@@ -728,7 +730,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
         Cycle <- Cycle - 1
       } # End Cycle Loop
       print(CaseLoadM)
-      browser("Cycle Done")
+      #browser("Cycle Done")
     } #End of Case Lood if
    }
 
@@ -763,7 +765,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   ###################### NBS END ###############################################
   ##############################################################################
 
-  browser('NBS Load Loop Completed')
+  #browser('NBS Load Loop Completed')
 
   NBSCalcOutList <- list(dfSysTanks, CaseLoadM)
 
@@ -892,9 +894,9 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
       ##########################################################################
 
     }
-    browser("CaseLoadIndex1 Loop Time Steps")
+    #browser("CaseLoadIndex1 Loop Time Steps")
     CaseLoadMIndex1 <- CaseLoadMIndex1 + 1}
-  browser("End of TankMixer")
+  #browser("End of TankMixer")
   return(dfSysTanks)
 
 }

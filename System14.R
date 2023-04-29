@@ -129,7 +129,7 @@ System14.R.SystemRun <- function() {
     systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
-
+    browser("system table row")
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
       x <- 1
@@ -218,7 +218,7 @@ System14.R.SystemRun <- function() {
 
 
 
-        browser("Tank  Mixing Complete")
+        #browser("Tank  Mixing Complete")
 
 
       } else { #ASSUME OUITPUT TO TO AN NBS
@@ -283,11 +283,11 @@ System14.R.SystemRun <- function() {
         # Write the treated water into the OUTPUT tank of the NBS
 
         #Get the name of the output tank.
-        browser('NBS Completed, Writing Output Tank ')
+        #browser('NBS Completed, Writing Output Tank ')
         Load1 <- 0
         Vol1 <- 0
         LoadEnum <- 1
-        browser("Update dfSystanks from NBS")
+        #browser("Update dfSystanks from NBS")
         tankName <- Systemdf$Output.to[sysRowInt+1]
         dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
         dfSysTanks <- dfSysTanksNBSOUT

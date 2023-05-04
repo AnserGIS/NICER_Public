@@ -1,10 +1,10 @@
 
 
-  #install.packages("tidyverse")
-  #install.packages("dplyr")
-  #install.packages("textshape")
-  #install.packages("tidyverse")
-  #install.packages("tibble")
+  # install.packages("tidyverse")
+  # install.packages("dplyr")
+  # install.packages("textshape")
+  # install.packages("tidyverse")
+  # install.packages("tibble")
 
 
 
@@ -23,12 +23,12 @@
 #
 # Absdf <- as.data.frame(NBSDevExcelDevices)
 # loaddf <- as.data.frame(NBSDevExcelloadings)
-#
-#
+# #
+# #
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
 # DBI::dbWriteTable(con,'system_tbl2',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
-# DBI::dbWriteTable(con,'NBSDevices',Absdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 
 
 library(tidyverse)
@@ -52,3 +52,5 @@ con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db"
 
   BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
   BiPRatioTable <- as.data.frame(BiPRatioTable)
+
+

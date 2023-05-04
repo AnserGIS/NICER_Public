@@ -51,7 +51,6 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 System14.R.SystemRun()  # For calling function from source. #
 
 
-######################  Functions #################################################
 System14.R.SystemRun <- function() {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
@@ -369,7 +368,8 @@ System14.R.SystemRun <- function() {
   #Report from final tank
 
 
-}
+}######################  Functions #################################################
+
 
 iCreateTankLoadingArray <- function (tankName, loadNames) {
 

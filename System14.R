@@ -1,5 +1,7 @@
 
 
+
+
 #NB S Systems
 
 #This  code will read the NBS System table row by row and run the NBS System in order.
@@ -117,18 +119,22 @@ System14.R.SystemRun <- function() {
   LoadingsColName <- "NoName"
 
 
-  browser(text = "SystemSetup")
+  #browser(text = "SystemSetup")
 
   #########################  FOR EACH ROW IN SYSTEM  ###########################
   sysRowIndex <- 1
+
   for (sysRowIndex in rownames(Systemdf)) {
     iSysRow <- Systemdf[sysRowIndex,1]
     sysRowInt <- as.integer(sysRowIndex)
 
+    reportCheck <- FALSE
+
     systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
-    browser("system table row")
+    #browser("system table row")
+
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
       x <- 1
@@ -220,7 +226,25 @@ System14.R.SystemRun <- function() {
         #browser("Tank  Mixing Complete")
 
 
-      } else { #ASSUME OUITPUT TO TO AN NBS
+      } else if (grepl("^Report", NBSDeviceName, ignore.case = TRUE)) {
+        #report only the contents of this tank
+        #browser("report1")
+
+        printRowIndex <- which(dfSysTanks$TankCol == sysRowName)
+        print(dfSysTanks[printRowIndex,])
+        print(dfSysTanks['loadArray'][printRowIndex,1])
+      }
+
+
+      else { #ASSUME OUITPUT TO TO AN NBS
+
+        #Find the NBS Device ID from the DeviceName
+
+
+        SystemdfDeviceNameIndex <-  which(Systemdf$CaseName == NBSDeviceName)
+        NBSDeviceName <- Systemdf$NBSDeviceID[SystemdfDeviceNameIndex]
+        NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
+
 
         #Else Assum its an NBS Unit
 
@@ -247,7 +271,7 @@ System14.R.SystemRun <- function() {
         # ##NBSDevice = subset(Absdf, nbs_device_id == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
         # NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
-        NBSDeviceOutputTo <- Systemdf$Overflow[sysRowInt+1]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
+        NBSDeviceOutputTo <- Systemdf$Overflow[SystemdfDeviceNameIndex ]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
         NBSSystemdfIndex <- sysRowInt+1
 
         TimeStop <- TimeStart + NumberofPeriodsloaddf
@@ -319,14 +343,32 @@ System14.R.SystemRun <- function() {
 
 
 
-      }
+      } # SEND TO NBS
 
 
-    }    else {
+    } else {
       #go to next row
       #Else the it must be an NBS Unit, skip to next row.
       x <- 2
 
+    }
+    #browser("temp")
+    NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
+    NBSDeviceName <- Systemdf$Output.to[sysRowIndex]
+
+    if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "Report") {
+      #browser("temp")
+      messageStr <- "NICER Complete on System: "
+      messageStrAll <- paste(messageStr, usrSystemTbl)
+      print(messageStrAll)
+      for (sysRowIndexPrint in rownames(Systemdf)) {
+        #browser("report3")
+        sysRowPrintInt <- as.integer(sysRowIndexPrint)
+
+        print(dfSysTanks$TankCol[sysRowPrintInt])
+        print(dfSysTanks['loadArray'][sysRowPrintInt,1])
+
+      }
     }
 
 
@@ -335,7 +377,9 @@ System14.R.SystemRun <- function() {
 
 
 
-    print(iSysRow)
+
+
+    #print(iSysRow)
   }
 
   SysRowIndex <- 0

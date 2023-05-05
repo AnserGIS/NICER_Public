@@ -6,11 +6,11 @@
   # install.packages("tidyverse")
   # install.packages("tibble")
 
-
-
 #
+#
+# #
 # library(readxl)
-# NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_devices_tbl")
+# NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_tbl2")
 # Systemdf <- as.data.frame(SystemTableExcel)
@@ -47,7 +47,7 @@ con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db"
   loaddf <- loadingsPG %>% remove_rownames %>% column_to_rownames(var="...1")
   loaddf <- loaddf[order(row.names(loaddf)), ]
 
-  AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)
+  AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FALSE)
   Absdf = AbdsfPG[,!(names(AbdsfPG) %in% drop)]
 
   BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)

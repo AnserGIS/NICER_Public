@@ -9,11 +9,11 @@
 #library(jsonlite)
 #install.packages("xlsx")
 
-NICER_NBSManager.AddRegressionModel <- function(Absdf, regressionType, LoadingName, regressionModel, rowIndex, dependentVarName, explanVarList, DeviceID)
+NICER_NBSManager.AddRegressionModel <- function(Absdf, regressionType, LoadingName, regressionModel, dependentVarName, DeviceID) {
 
-# Test Vals
-  regressionType <- "linear.filter"
-  dependentVarName <- "COD"
+# # Test Vals
+#   regressionType <- "linear.filter"
+#   dependentVarName <- "COD"
 
 
 
@@ -39,7 +39,7 @@ AbsdfRowIndex <- which(Absdf$nbs_device_id == DeviceID)
 #
 # TestModeldf<-data.frame(COD, BOD, Temperature, FlowCapacityRatio)
 
-regressionModel <- lm(dependentVar ~ BOD+FlowCapacityRatio, data = TestModeldf)
+#regressionModel <- lm(dependentVar ~ BOD+FlowCapacityRatio, data = TestModeldf)
 
 ########################### Make a CaseModel Data Frame
 #The case Model is used to pass condition parameters per CASE from which to predict)
@@ -56,39 +56,100 @@ regressionModel <- lm(dependentVar ~ BOD+FlowCapacityRatio, data = TestModeldf)
 # parcel the model as binary
 
 #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
+regressionClass <- 0
 
-zz<-textConnection('tempConnection', 'wb')
-saveRDS(iLmDevN, zz, ascii = T)
-serialisedModel <-paste(textConnectionValue(zz), collapse='\n')
-
-# Test the model can be unparcelled
-
-#2. recover the object
-recoveredData <- readRDS(textConnection(serialisedModel))
-
-# List of elements
-JList <- as.list(c(regressionType, serialisedModel))
-#JList <- as.list(c("lm.Filter",3))
-#names(JList) <- c("NBSType","C")
-names(JList) <- c("NBSType","Serialised")   ##### Servialised must be the last column
-testJIO <- toJSON(JList)
-JListOut <- as.list(fromJSON(testJIO))
-
-#Absdf$Abs1[2] <- JListOut$Serialised
-#TEXT <- Absdf$Abs1[2]
-
-########################### write the model to the relevant loading in Absdf
-Absdf[dependentVarIndex][AbsdfRowIndex] <-JListOut$Serialised
-
-##################### Check update is correct ###############################
+if (regressionType == "linear.filter") {
+regressionClass <- 1
+}
+if (regressionType == "glm.filter") {
+  regressionClass <- 1
+}
+if (regressionType == "segmented.filter") {
+  regressionClass <- 2
+}
+if(regressionType == "CWBiModel.filter") {
+  regressionClass <- 3
+}
 
 
-TEXT <- Absdf[dependentVarIndex][AbsdfRowIndex]
-OutModel <- readRDS(textConnection(TEXT))
+if (regressionClass == 1) {
+  zz<-textConnection('tempConnection', 'wb')
+  saveRDS(iLmDevN, zz, ascii = T)
+  serialisedModel <-paste(textConnectionValue(zz), collapse='\n')
+
+  # Test the model can be unparcelled
+
+  #2. recover the object
+  recoveredData <- readRDS(textConnection(serialisedModel))
+
+  # List of elements
+  JList <- as.list(c(regressionType, serialisedModel))
+  #JList <- as.list(c("lm.Filter",3))
+  #names(JList) <- c("NBSType","C")
+  names(JList) <- c("NBSType","Serialised")   ##### Servialised must be the last column
+  testJIO <- toJSON(JList)
+  JListOut <- as.list(fromJSON(testJIO))
+
+  #Absdf$Abs1[2] <- JListOut$Serialised
+  #TEXT <- Absdf$Abs1[2]
+
+  ########################### write the model to the relevant loading in Absdf
+  Absdf[dependentVarIndex][AbsdfRowIndex] <-JListOut$Serialised
+
+  ##################### Check update is correct ###############################
+
+
+  TEXT <- Absdf[dependentVarIndex][AbsdfRowIndex]
+  OutModel <- readRDS(textConnection(TEXT))
+}
+
+else if (regressionClass == 2) {
+  #store a segmented model
+}
+else if(regressionClass == 3) {
+  #store a bi modal model
+}
+
+
+
+
+
+# zz<-textConnection('tempConnection', 'wb')#######################################
+# saveRDS(iLmDevN, zz, ascii = T)
+# serialisedModel <-paste(textConnectionValue(zz), collapse='\n')
+#
+# # Test the model can be unparcelled
+#
+# #2. recover the object
+# recoveredData <- readRDS(textConnection(serialisedModel))
+#
+# # List of elements
+# JList <- as.list(c(regressionType, serialisedModel))
+# #JList <- as.list(c("lm.Filter",3))
+# #names(JList) <- c("NBSType","C")
+# names(JList) <- c("NBSType","Serialised")   ##### Servialised must be the last column
+# testJIO <- toJSON(JList)
+# JListOut <- as.list(fromJSON(testJIO))
+#
+# #Absdf$Abs1[2] <- JListOut$Serialised
+# #TEXT <- Absdf$Abs1[2]
+#
+# ########################### write the model to the relevant loading in Absdf
+# Absdf[dependentVarIndex][AbsdfRowIndex] <-JListOut$Serialised
+#
+#
+#
+#
+# ##################### Check update is correct ###############################
+#
+#
+# TEXT <- Absdf[dependentVarIndex][AbsdfRowIndex]
+# OutModel <- readRDS(textConnection(TEXT))
+
+
 
 ############## Update Database??? ##############################################
-
-return(Absdf[dependentVarIndex][AbsdfRowIndex])
+if (regressionClass > 0) {
 
 ### When all updates to the NBS Device Table are complete the following code will
 # REPLACE the table in database.
@@ -111,6 +172,12 @@ DBI::dbSendQuery(con, qAllSQL)
 
 #Write the new tabl
 DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
+
+}
+
+return(OutModel)
+
+}
 
 
 

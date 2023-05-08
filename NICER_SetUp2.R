@@ -5,7 +5,8 @@
   # install.packages("textshape")
   # install.packages("tidyverse")
   # install.packages("tibble")
-
+  #
+  #install.packages("readxl")
 #
 #
 # #
@@ -30,11 +31,13 @@
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 
+excelFilePath <- "~/foobar/NICERExcel2.xlsx"
 
 library(tidyverse)
 library(dplyr)
 #library(textshape)
 library(tibble)
+
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 

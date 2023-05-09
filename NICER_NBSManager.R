@@ -39,7 +39,7 @@ AbsdfRowIndex <- which(Absdf$nbs_device_id == DeviceID)
 #
 # TestModeldf<-data.frame(COD, BOD, Temperature, FlowCapacityRatio)
 
-#regressionModel <- lm(dependentVar ~ BOD+FlowCapacityRatio, data = TestModeldf)
+  #regressionModel <- lm(dependentVar ~ BOD+FlowCapacityRatio, data = TestModeldf)
 
 ########################### Make a CaseModel Data Frame
 #The case Model is used to pass condition parameters per CASE from which to predict)

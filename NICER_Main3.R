@@ -1,4 +1,4 @@
-NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf) {
+NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf, sysRowInt) {
 
   #Reset  #Parameters
 
@@ -52,7 +52,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
     #dfSysTanksIndex <- nrow(dfSysTanks)
     CaseSysTankNameIndex <- grep("Output.to", colnames(Systemdf))
-    CaseSysTankName <- Systemdf[CaseEnum, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
+    CaseSysTankName <- Systemdf[sysRowInt, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
 
 
     #lastTankName <- dfSysTanks[dfSysTanksIndex, lastTankColIndex]
@@ -183,8 +183,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
 
   #Find ther NBS absraction infor for the NBSDevice for this CASE
-  loadNBSDevIndex <- grep("NBSDeviceID", colnames(loaddf))
-  NBSDeviceID <- loaddf[CaseEnum,loadNBSDevIndex]
+  loadNBSDevIndex <- grep("NBSDeviceID", colnames(Systemdf))
+  NBSDeviceID <- Systemdf[sysRowInt,loadNBSDevIndex]
   NBSDeviceIndex <- grep(NBSDeviceID, rownames(Absdf))
 
 
@@ -267,7 +267,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #browser('Start of NBSImpactCalc')
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
-
+  browser("FlowRate Grepper")
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
   Absdf1 <- Absdf
   Absdf <- Absdf1

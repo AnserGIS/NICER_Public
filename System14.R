@@ -133,7 +133,7 @@ System14.R.SystemRun <- function() {
     systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
-    #browser("system table row")
+    browser("system table row")
 
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
@@ -161,7 +161,7 @@ System14.R.SystemRun <- function() {
         #browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-        CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
+        CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf, sysRowInt)
         dfSysTanks <- CaseOut
 
         #browser(text = "time step done")
@@ -282,6 +282,7 @@ System14.R.SystemRun <- function() {
           # CALL Main TANK HANDLER
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
+           browser("Impact")
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 

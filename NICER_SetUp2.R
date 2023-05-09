@@ -1,5 +1,5 @@
 
-
+############  DEPENDENCIES ######################################################
   # install.packages("tidyverse")
   # install.packages("dplyr")
   # install.packages("textshape")
@@ -7,10 +7,17 @@
   # install.packages("tibble")
   #
   #install.packages("readxl")
-#
-#
-# #
-# library(readxl)
+
+#################  lIBRARIES ####################################################
+
+# library(tidyverse)
+# library(dplyr)
+# #library(textshape)
+# library(tibble)
+# # library(readxl)
+
+##################  READ EXCEL FILES INTO R STUDIO
+
 # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_tbl2")
@@ -24,20 +31,25 @@
 #
 # Absdf <- as.data.frame(NBSDevExcelDevices)
 # loaddf <- as.data.frame(NBSDevExcelloadings)
-# #
-# #
+
+
+SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_Case1_5_hf1to4_97")
+Systemdf <- as.data.frame(SystemTableExcel)
+DBI::dbWriteTable(con,'system_Case1_5_hf1to4_97',Systemdf, row.names=FALSE)
+
+###################### WRITE EXCEL FILES TO DATABASE ###########################
+
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
 # DBI::dbWriteTable(con,'system_tbl2',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 
+
+#### DEFAULT EXCEL FILE PATH #####################################################
 excelFilePath <- "~/foobar/NICERExcel2.xlsx"
 
-library(tidyverse)
-library(dplyr)
-#library(textshape)
-library(tibble)
 
+####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 

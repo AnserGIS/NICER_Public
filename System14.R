@@ -1,9 +1,4 @@
 
-
-
-
-#NB S Systems
-
 #This  code will read the NBS System table row by row and run the NBS System in order.
 #Connect to the CASE table in post gress and read each line in order,
 
@@ -62,7 +57,7 @@ System14.R.SystemRun <- function() {
   usrSystemTbl <- readline("Enter  System table name")
   #browser(text = "User Enters System Table Break")
   Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
-  Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
+  Systemdf <<- Systemdf[,!(names(Systemdf) %in% drop)]
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)
@@ -435,31 +430,7 @@ System14.R.SystemRun <- function() {
 
 }######################  Functions #################################################
 
-#https://stackoverflow.com/questions/6034655/convert-string-to-a-variable-name/56929853#56929853
-# test <- function() {
-#   do.call("<<-",list("vartest","xxx"))
-# }
-# test()
-# vartest
-#
-# [1] "xxx"
-#
-# iCreateTankLoadingArray <- function (tankName, loadNames) {
-#
-#   #Adds a blank loadingArray to the tank
-#   cnames <- loadNames #NB Period and FlowRate is Number or RAND#
-#   rnames <- toString(c(1:Systemdf$Period[CaseEnum])+1)
-#   rnames <- str(rnames)
-#   tankLoadArray
-#   cnames <- append(cnames, "TotalVolume")
-#   cnames <- append(cnames, "TimePeriod")
-#   tankLoadArray <- array(c(length(rnames):length(cnames)), dim=c(length(rnames), length(cnames)))
-#   colnames(tankLoadArray) <- cnames
-#
-#   #Name the new loading matrix
-#   return(tankLoadArray)
-# }
-#
+
 iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
 
   #library(xlsx)

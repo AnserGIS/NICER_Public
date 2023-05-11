@@ -267,7 +267,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #browser('Start of NBSImpactCalc')
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
-  browser("FlowRate Grepper")
+  #browser("FlowRate Grepper")
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
   Absdf1 <- Absdf
   Absdf <- Absdf1

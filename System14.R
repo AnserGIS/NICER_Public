@@ -128,7 +128,10 @@ System14.R.SystemRun <- function() {
     systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
-    browser("system table row")
+    if(sysRowInt == 98) {
+      browser("system table row")
+    }
+
 
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
@@ -277,7 +280,7 @@ System14.R.SystemRun <- function() {
           # CALL Main TANK HANDLER
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-           browser("Impact")
+           #browser("Impact")
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
@@ -306,8 +309,10 @@ System14.R.SystemRun <- function() {
         Load1 <- 0
         Vol1 <- 0
         LoadEnum <- 1
-        #browser("Update dfSystanks from NBS")
-        tankName <- Systemdf$Output.to[sysRowInt+1]
+        browser("Update dfSystanks from NBS")
+        tankNameIndex <- which(Systemdf$CaseName == Systemdf$Output.to[sysRowInt])
+        tankName <- Systemdf$Output.to[tankNameIndex]
+
         dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
         dfSysTanks <- dfSysTanksNBSOUT
         #Get Row in dfSy

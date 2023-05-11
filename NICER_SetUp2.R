@@ -12,11 +12,11 @@
 
 # library(tidyverse)
 # library(dplyr)
-# #library(textshape)
+#library(textshape)
 # library(tibble)
-# # library(readxl)
+# library(readxl)
 
-##################  READ EXCEL FILES INTO R STUDIO
+##################  READ EXCEL FILES INTO R STUDIO ##############################
 
 # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
@@ -30,12 +30,12 @@
 #
 #
 # Absdf <- as.data.frame(NBSDevExcelDevices)
-# loaddf <- as.data.frame(NBSDevExcelloadings)
-
-
-SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_Case1_5_hf1to4_97")
-Systemdf <- as.data.frame(SystemTableExcel)
-DBI::dbWriteTable(con,'system_Case1_5_hf1to4_97',Systemdf, row.names=FALSE)
+# # loaddf <- as.data.frame(NBSDevExcelloadings)
+#
+#
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_Case1_5_hf1to4_97")
+# Systemdf <- as.data.frame(SystemTableExcel)
+# DBI::dbWriteTable(con,'system_Case1_5_hf1to4_97',Systemdf, row.names=FALSE)
 
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
 

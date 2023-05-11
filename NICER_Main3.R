@@ -301,6 +301,9 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #Iterate through CaseLoadM to transfer overflow to overflow tank###################
 
   tankName <- NBSDeviceOutputTo
+  if(tankName == "HF1"){
+    browser("tankName")
+  }
   #debug(iTank)
   Load1 <- 0
   Vol1 <- 0

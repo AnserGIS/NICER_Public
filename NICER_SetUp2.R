@@ -12,7 +12,7 @@
 
 # library(tidyverse)
 # library(dplyr)
-#library(textshape)
+# library(textshape)
 # library(tibble)
 # library(readxl)
 
@@ -20,7 +20,7 @@
 
 # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
-# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_tbl2")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_tbl3")
 # Systemdf <- as.data.frame(SystemTableExcel)
 #
 # NBSDevdf <- as.data.frame(NBSDevExcelDevices)
@@ -40,7 +40,7 @@
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
 
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
-# DBI::dbWriteTable(con,'system_tbl2',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_tbl3',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 
@@ -53,17 +53,18 @@ excelFilePath <- "~/foobar/NICERExcel2.xlsx"
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 
-  Systemdf <- DBI::dbReadTable(con,'system_tbl2', Systemdf, row.names=FALSE)
+  Systemdf <- DBI::dbReadTable(con,'system_tbl3', Systemdf, row.names=FALSE)
   drop <- c('row_names')
   Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 
   loadingsPG <- DBI::dbReadTable(con,'loadingsnew_tbl', loadings_tbl, row.names=FALSE)
   loaddf = loadingsPG[,!(names(loadingsPG) %in% drop)]
-  loaddf <- loadingsPG %>% remove_rownames %>% column_to_rownames(var="...1")
+  loaddf <- loadingsPG %>% remove_rownames %>% column_to_rownames("...1")
   loaddf <- loaddf[order(row.names(loaddf)), ]
 
   AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FALSE)
   Absdf = AbdsfPG[,!(names(AbdsfPG) %in% drop)]
+  Absdf <<- Absdf
 
   BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
   BiPRatioTable <- as.data.frame(BiPRatioTable)

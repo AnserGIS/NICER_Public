@@ -492,8 +492,10 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   LoadEnum <- 1
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
 
+    loadingName <- colnames(CaseLoadM)[LoadEnum]
+
     # Cycle and update CaseLoad until cycles complete, then pass CaseLoad On
-    #browser("Check if Case Load Exists before applying to the NBS Device ")
+    browser("Check if Case Load Exists before applying to the NBS Device ")
     if(is.null(CaseLoadM[TimeStep, LoadEnum]))  {caseloadisnull <- 1} else
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
@@ -505,7 +507,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
             if (NBSDevType == "simple.filter") {
-              #browser("Simple Filt")
+              browser("Simple Filt")
 
               #Check Select if the laod is a simple, range or errormargin.
 
@@ -557,70 +559,76 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
-            if (NBSDevType == "lm.Filter") {
+            if (NBSDevType == "lm.filter") {
 
               #retrieve the model
 
               #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
 
               zz<-textConnection('tempConnection', 'wb')
-              TEXT <- Absdf[CaseEnum, LoadEnum]
-              OutModel <- readRDS(textConnection(TEXT))
+              TEXT <- ''
+              TEXT <- Absdf[NBSDeviceIndex, LoadEnum] #TEXT <- Absdf[CaseEnum, LoadEnum]
+              if(is.na(TEXT)){} else {
+                OutModel <- readRDS(textConnection(TEXT))
 
 
 
-              #TEST DATA END
+                #TEST DATA END
 
 
-              #DEFAULT ConditionsDF
-              #PercentExtN <- c(0)
-              #PercentExtP <- c(0)
-              #PercentExtColoid <- c(0)
-              #FlowCapacityRatio <- c(0.8)
-              #Temperature <- c(10)
+                #DEFAULT ConditionsDF
+                #PercentExtN <- c(0)
+                #PercentExtP <- c(0)
+                #PercentExtColoid <- c(0)
+                #FlowCapacityRatio <- c(0.8)
+                #Temperature <- c(10)
 
-              #Read required conditions from the lm model
-              Conditions <- OutModel$coefficients
-              names(Conditions) <- names(OutModel$coefficients)
-              #Set the fist column to the dependent variable (the loading)
-              names(Conditions)[1] <- loadingName
-              Conditions[1] <- 0
+                #Read required conditions from the lm model
+                Conditions <- OutModel$coefficients
+                names(Conditions) <- names(OutModel$coefficients)
+                #Set the fist column to the dependent variable (the loading)
+                names(Conditions)[1] <- loadingName
+                Conditions[1] <- 0
 
-              #loop over each condition and get its value from the loadings table.
-              Conditional_index <- 0
-              for (i in 2: length(Conditions)) {
+                #loop over each condition and get its value from the loadings table.
+                Conditional_index <- 0
+                for (i in 2: length(Conditions)) {
 
-                ConditionName <- names(Conditions)[i]
-                Conditional_index <- grep(ConditionName, colnames(loaddf))
-                Conditions[i] <- loaddf[CaseEnum, Conditional_index]
+                  ConditionName <- names(Conditions)[i]
+                  Conditional_index <- grep(ConditionName, colnames(loaddf))
+                  Conditions[i] <- loaddf[CaseEnum, Conditional_index]
+                }
+
+                # HardCoded Conditionals  ##############################################################
+                # A list of special conditions which might be part of a model but must be calculated ###
+                ########################################################################################
+
+                if (ConditionName == "FlowCapacityRatio") {
+                  Conditional_index <- grep("FlowRate", colnames(loaddf))
+                  FlowR <- loaddf[CaseEnum, Conditional_index]
+
+                  Conditional_index <- grep("Capacity", colnames(Absdf))
+                  CapacityR <-Absdf[CaseEnum, Conditional_index]
+
+                  Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+                  Conditions[Conditional_index] <- FlowR/CapacityR
+                }
+
+
+
+
+                CaseModeldf <- data.frame(as.list(Conditions))
+
+
+
+                #CALL iLinear
+                AbstractionPercent <- iLinear(OutModel, CaseModeldf)  #Pass model and prediction terms here
+
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbstractionPercent)
+                #loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
+
               }
 
-              # HardCoded Conditionals  ##############################################################
-              # A list of special conditions which might be part of a model but must be calculated ###
-              ########################################################################################
-
-              if (ConditionName == "FlowCapacityRatio") {
-                Conditional_index <- grep("FlowRate", colnames(loaddf))
-                FlowR <- loaddf[CaseEnum, Conditional_index]
-
-                Conditional_index <- grep("Capacity", colnames(Absdf))
-                CapacityR <-Absdf[CaseEnum, Conditional_index]
-
-                Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
-                Conditions[Conditional_index] <- FlowR/CapacityR
-              }
-
-
-
-
-              CaseModeldf <- data.frame(as.list(Conditions))
-
-
-
-              #CALL iLinear
-              AbstractionPercent <- iLinear(OutModel, CaseModeldf)  #Pass model and prediction terms here
-
-              loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
 
             }
 
@@ -632,60 +640,64 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
 
               zz<-textConnection('tempConnection', 'wb')
-              TEXT <- Absdf[CaseEnum, LoadEnum]
-              OutModel <- readRDS(textConnection(TEXT))
+              TEXT <- ""
+              TEXT <- Absdf[NBSDeviceIndex, LoadEnum]  # Absdf[CaseEnum, LoadEnum]
+              if(TEXT != ""){
+
+                OutModel <- readRDS(textConnection(TEXT))
 
 
-              #DEFAULT ConditionsDF
-              #PercentExtN <- c(0)
-              #PercentExtP <- c(0)
-              #PercentExtColoid <- c(0)
-              #FlowCapacityRatio <- c(0.8)
-              #Temperature <- c(10)
+                #DEFAULT ConditionsDF
+                #PercentExtN <- c(0)
+                #PercentExtP <- c(0)
+                #PercentExtColoid <- c(0)
+                #FlowCapacityRatio <- c(0.8)
+                #Temperature <- c(10)
 
 
 
 
-              #Read required conditions from the lm model
-              Conditions <- OutModel$coefficients
-              names(Conditions) <- names(OutModel$coefficients)
-              #Set the fist column to the dependent variable (the loading)
-              names(Conditions)[1] <- loadingName
-              Conditions[1] <- 0
+                #Read required conditions from the lm model
+                Conditions <- OutModel$coefficients
+                names(Conditions) <- names(OutModel$coefficients)
+                #Set the fist column to the dependent variable (the loading)
+                names(Conditions)[1] <- loadingName
+                Conditions[1] <- 0
 
-              #loop over each condition and get its value from the loadings table.
-              Conditional_index <- 0
-              for (i in 1: length(Conditions)) {
+                #loop over each condition and get its value from the loadings table.
+                Conditional_index <- 0
+                for (i in 1: length(Conditions)) {
 
-                ConditionName <- names(Conditions)[i]
-                Conditional_index <- grep(ConditionName, colnames(loaddf))
-                Conditions[i] <- loaddf[CaseEnum, Conditional_index] #NB Error once itruns out of matchable columns.
+                  ConditionName <- names(Conditions)[i]
+                  Conditional_index <- grep(ConditionName, colnames(loaddf))
+                  Conditions[i] <- loaddf[CaseEnum, Conditional_index] #NB Error once itruns out of matchable columns.
+                }
+
+                # HardCoded Conditionals  ##############################################################
+                # A list of special conditions which might be part of a model but must be calculated ###
+                ########################################################################################
+
+                if (ConditionName == "FlowCapacityRatio") {
+                  Conditional_index <- grep("FlowRate", colnames(loaddf))
+                  FlowR <- loaddf[CaseEnum, Conditional_index]
+
+                  Conditional_index <- grep("Capacity", colnames(Absdf))
+                  CapacityR <-Absdf[CaseEnum, Conditional_index]
+
+                  Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+                  Conditions[Conditional_index] <- FlowR/CapacityR
+                }
+
+
+
+                CaseModeldf <- data.frame(as.list(Conditions))
+
+                #CALL iLinear
+                AbstractionPercent <- iGlm(OutModelGlm, CaseModeldf)  #Pass model and prediction terms here
+
+                loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
+
               }
-
-              # HardCoded Conditionals  ##############################################################
-              # A list of special conditions which might be part of a model but must be calculated ###
-              ########################################################################################
-
-              if (ConditionName == "FlowCapacityRatio") {
-                Conditional_index <- grep("FlowRate", colnames(loaddf))
-                FlowR <- loaddf[CaseEnum, Conditional_index]
-
-                Conditional_index <- grep("Capacity", colnames(Absdf))
-                CapacityR <-Absdf[CaseEnum, Conditional_index]
-
-                Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
-                Conditions[Conditional_index] <- FlowR/CapacityR
-              }
-
-
-
-              CaseModeldf <- data.frame(as.list(Conditions))
-
-              #CALL iLinear
-              AbstractionPercent <- iGlm(OutModelGlm, CaseModeldf)  #Pass model and prediction terms here
-
-              loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
-
 
             }
 
@@ -713,13 +725,20 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
             #browser("NBS Applied, about to record result")
             #loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
+            if(exists("loadExtract")){
 
-            if(is.na(loadExtract)){loadExtract <- 0} # Set load Extract to zero if there is no effect of device on that loading
-            if(loadExtract > CaseLoadM[TimeStep, LoadEnum] ) {loadExtract <- CaseLoadM[TimeStep, LoadEnum]} #Cannot have negative loading
+              if(is.na(loadExtract)){loadExtract <- 0} # Set load Extract to zero if there is no effect of device on that loading
+              if(loadExtract > CaseLoadM[TimeStep, LoadEnum] ) {loadExtract <- CaseLoadM[TimeStep, LoadEnum]} #Cannot have negative loading
 
-            CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
+              CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
+
+
+
+            } else {loadExtract <- 0}
             print(loadExtract)
-            loadExtract <- 0
+
+
+            #loadExtract <- 0
 
             ########################################################################
             ##########  UPDATE TANK ARRAY HERE

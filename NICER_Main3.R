@@ -590,13 +590,14 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 names(Conditions)[1] <- loadingName
                 Conditions[1] <- 0
 
-                #loop over each condition and get its value from the loadings table.
+                #loop over each condition and get its value from the SYSTEM TABLE table.
+                # THIS CANNOT BE SET PER CASE AS MUTLIPLE CASES MAY BE COMBINED.
                 Conditional_index <- 0
                 for (i in 2: length(Conditions)) {
 
                   ConditionName <- names(Conditions)[i]
                   Conditional_index <- grep(ConditionName, colnames(loaddf))
-                  Conditions[i] <- loaddf[CaseEnum, Conditional_index]
+                  Conditions[i] <- Systemdf[CaseEnum, Conditional_index]
                 }
 
                 # HardCoded Conditionals  ##############################################################

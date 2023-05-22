@@ -3,7 +3,8 @@
 #Connect to the CASE table in post gress and read each line in order,
 
 #######################################  SOURCES ###################################
-source("NICER_Main3.R")
+#source("System14.R")
+#source("NICER_Main3.R")
 
 
 ##### CLASSES
@@ -45,7 +46,6 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 
 #Function Calls ####################################################################
 
-System14.R.SystemRun()  # For calling function from source. #
 
 
 System14.R.SystemRun <- function() {
@@ -435,6 +435,7 @@ System14.R.SystemRun <- function() {
 
 }######################  Functions #################################################
 
+System14.R.SystemRun()  # For calling function from source. #
 
 iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
 

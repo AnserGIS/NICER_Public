@@ -10,11 +10,11 @@
 
 #################  lIBRARIES ####################################################
 
-# library(tidyverse)
-# library(dplyr)
-# library(textshape)
-# library(tibble)
-# library(readxl)
+library(tidyverse)
+library(dplyr)
+library(textshape)
+library(tibble)
+library(readxl)
 
 ##################  READ EXCEL FILES INTO R STUDIO ##############################
 

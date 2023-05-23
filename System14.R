@@ -4,8 +4,8 @@
 
 #######################################  SOURCES ###################################
 #source("System14.R")
-#source("NICER_Main3.R")
-
+source("NICER_Main3.R")
+source("NICER_SetUp2.R")
 
 ##### CLASSES
 #setClass("NICE.System", list(name="SimpleSUD1", id="numeric", contact="character"))

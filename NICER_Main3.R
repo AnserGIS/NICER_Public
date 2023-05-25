@@ -495,7 +495,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     loadingName <- colnames(CaseLoadM)[LoadEnum]
 
     # Cycle and update CaseLoad until cycles complete, then pass CaseLoad On
-    browser("Check if Case Load Exists before applying to the NBS Device ")
+    #browser("Check if Case Load Exists before applying to the NBS Device ")
     if(is.null(CaseLoadM[TimeStep, LoadEnum]))  {caseloadisnull <- 1} else
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
@@ -507,7 +507,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
             if (NBSDevType == "simple.filter") {
-              browser("Simple Filt")
+              #browser("Simple Filt")
 
               #Check Select if the laod is a simple, range or errormargin.
 

@@ -5,22 +5,23 @@
   # install.packages("textshape")
   # install.packages("tidyverse")
   # install.packages("tibble")
-  #
-  #install.packages("readxl")
+  # install.packages("openxlsx2")
+  # install.packages("readxl")
 
 #################  lIBRARIES ####################################################
 
-library(tidyverse)
-library(dplyr)
-library(textshape)
-library(tibble)
-library(readxl)
+# library(tidyverse)
+# library(dplyr)
+# library(textshape)
+# library(tibble)
+# library(readxl)
+# library(write.xlsx)
 
 ##################  READ EXCEL FILES INTO R STUDIO ##############################
 
 # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
-# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_tbl3")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_AH.xlsx", "system_large")
 # Systemdf <- as.data.frame(SystemTableExcel)
 #
 # NBSDevdf <- as.data.frame(NBSDevExcelDevices)
@@ -35,7 +36,7 @@ library(readxl)
 #
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_Case1_5_hf1to4_97")
 # Systemdf <- as.data.frame(SystemTableExcel)
-# DBI::dbWriteTable(con,'system_Case1_5_hf1to4_97',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_large',Systemdf, row.names=FALSE)
 
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
 
@@ -53,7 +54,7 @@ excelFilePath <- "~/foobar/NICERExcel2.xlsx"
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 
-  Systemdf <- DBI::dbReadTable(con,'system_tbl3', Systemdf, row.names=FALSE)
+  Systemdf <- DBI::dbReadTable(con,'system_small', Systemdf, row.names=FALSE)
   drop <- c('row_names')
   Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 

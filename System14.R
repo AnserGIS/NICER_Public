@@ -13,8 +13,6 @@ source("NICER_SetUp2.R")
 
 #Hard Coded Variables and Switches
 
-#Define afew hard coded variables for now.
-
 FlowRateIn <- 1000
 FlowCapacity <- 1000
 
@@ -129,7 +127,7 @@ System14.R.SystemRun <- function() {
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
     if(sysRowInt == 98) {
-      browser("system table row")
+      #browser("system table row")
     }
 
 
@@ -141,17 +139,24 @@ System14.R.SystemRun <- function() {
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
 
+      PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
       TimeStartIndexSystemdf <- grep("time_start", colnames(Systemdf))
 
       PeriodIndexLoaddf <- grep("Period", colnames(loaddf))
       TimeStart <- as.integer(Systemdf[sysRowIndex, TimeStartIndexSystemdf])
+      #browser("periods")
+      SysP <- length(PeriodIndexSystemdf)
+      if(SysP == 0) {NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])} else {
+          NumberofPeriodsloaddf <-  as.integer(Systemdf[sysRowInt, PeriodIndexSystemdf])
+      }
 
-      NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
+      #NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
       Systemdf[sysRowInt, PeriodIndexSystemdf] <- NumberofPeriodsloaddf
-
+      #### NEIL EDIT TEMP
       TimeStop <- TimeStart + NumberofPeriodsloaddf
-      TimeStep <- 1
+      TimeStep <- TimeStart
+      #TimeStep <- 1
 
       while (TimeStep <= TimeStop - TimeStart) {
 
@@ -309,7 +314,7 @@ System14.R.SystemRun <- function() {
         Load1 <- 0
         Vol1 <- 0
         LoadEnum <- 1
-        browser("Update dfSystanks from NBS")
+        #browser("Update dfSystanks from NBS")
         tankNameIndex <- which(Systemdf$CaseName == Systemdf$Output.to[sysRowInt])
         tankName <- Systemdf$Output.to[tankNameIndex]
 
@@ -377,7 +382,7 @@ System14.R.SystemRun <- function() {
       }
       ############################# TEMP REPORT ##############################
       ########################################################################
-      browser("report")
+      #browser("report")
       ReportNameStart <- "System_Discharge_"
       ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 
@@ -385,7 +390,7 @@ System14.R.SystemRun <- function() {
       tabName <- ReportNameAll
 
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-        browser("to Excel")
+        #browser("to Excel")
         iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
       }
 
@@ -444,7 +449,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
 
   tempPath <- readline("Enter Excel File Path (or type 'd' for default:")
 
-  if(tempPath == "d"){} else {execlFilePath <- tempPath}
+  if(tempPath == "d"){} else {excelFilePath <- tempPath}
 
   fullPathName <- paste0(excelFileName, excelFilePath)
   #fullSheetName <- paste0("Report_", tabName)
@@ -455,8 +460,8 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
 
 
   tank1CaseLoadM <- sourceTank[[1]]
-
-  write.xlsx(tank1CaseLoadM, fullPathName, sheetName= tabName, append=TRUE)
+  writedf <- as.data.frame(tank1CaseLoadM)
+  write.xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE)
 
   browser("END")
 }

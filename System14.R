@@ -70,11 +70,81 @@ System14.R.SystemRun <- function() {
   CaseNames <- append(CaseNames,"loadings")
 
   loadRows <- length(rownames(loaddf))
-  loadP <- rep("P", 11)   #  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Hard Coded, needs to take this value from loadings table  ALSO for mydf 94
-  loadN <- c(1:11)
+
+  #Look at the System table to determine the maximum number of time periods
+
+  #loop Systemdf
+  systemdflooper <- 1
+  systemEndTime <- 0
+  longestRetentionTime <- 0
+
+  browser("calculate system end time")
+  while (systemdflooper < length(Systemdf)) {
+
+  #If the row is a case
+
+    if(grepl("Case", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {
+      #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
+      PeriodIndexSystemdf <- 0
+      PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
+      SysP <- length(PeriodIndexSystemdf)
+      if(SysP == 0) {
+        #There is no periods field in the System so look for the highest value in the used Cases
+        PeriodIndexLoaddf <- grep("Period", colnames(loaddf))
+        CaseIndex <- which(rownames(loaddf) == Systemdf$CaseName[systemdflooper])
+        NumberofPeriodsloaddf <-  as.integer(loaddf[CaseIndex, PeriodIndexLoaddf])
+        if ((as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf) > systemEndTime) {systemEndTime <- (as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf)}
+
+      } else {
+        #There is a periods field in the System so look for the highest value once this is added tp start time
+        rowEndTime <- (as.integer(Systemdf[systemdflooper, PeriodIndexSystemdf])) + Systemdf$time_start[systemdflooper]
+        if (rowEndTime > systemEndTime){systemEndTime <- rowEndTime}
+      }
+
+    } else {
+
+
+
+
+    # Check of the row is an NBS and what its retentioan timxe is
+
+    #if(grepl("Case", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {} else {
+
+      if(grepl("Tank", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {} else {
+
+        if(grepl("Report", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {
+
+          #browser("Report")
+        } else {
+          #The ron must be an NBS, so get its retention time
+          NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf))
+          NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$NBSDeviceID[systemdflooper])
+          if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
+
+        }
+
+
+      }
+
+    }
+
+
+  systemdflooper <- systemdflooper + 1
+  }
+  systemEndTime <- systemEndTime + as.integer(longestRetentionTime)
+  systemEndTime <- systemEndTime + 1
+
+
+
+  browser("End of Systemdflooper")
+  #loadP <- rep("P", 11)   #  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Hard Coded, needs to take this value from loadings table  ALSO for mydf 88
+  #loadN <- c(1:11)
+
+  loadP <- rep("P", systemEndTime)
+  loadN <- c(1:systemEndTime)
 
   rowPnames <- c(t(outer(loadP, loadN, paste, sep = "")))
-  rowPnames <- rowPnames[1:loadRows]
+  rowPnames <- rowPnames[1:systemEndTime]
 
   loadCols <- length(CaseNames)
   rnames <-rownames(loaddf)
@@ -85,7 +155,10 @@ System14.R.SystemRun <- function() {
 
   #Create a dataframe with a matrix in on column
   myDF <- data.frame(i=integer(), loadArray=I(list()))
-  myDF[1:11, 'i'] <- 1
+  #myDF[1:11, 'i'] <- 1
+
+
+  myDF[1:(length(CaseOutPutB)), 'i'] <- 1
   myDF[[1, 'loadArray']] <- matrix(1:myDFSize, nrow =  length(rowPnames), ncol = length(loadNames))
   colnames(myDF[[1,2]]) <- loadNames
   rownames(myDF[[1,2]]) <- rowPnames
@@ -151,7 +224,6 @@ System14.R.SystemRun <- function() {
           NumberofPeriodsloaddf <-  as.integer(Systemdf[sysRowInt, PeriodIndexSystemdf])
       }
 
-      #### NEIL EDIT TEMP2
       #NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
       Systemdf[sysRowInt, PeriodIndexSystemdf] <- NumberofPeriodsloaddf
 

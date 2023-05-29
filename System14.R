@@ -151,9 +151,12 @@ System14.R.SystemRun <- function() {
           NumberofPeriodsloaddf <-  as.integer(Systemdf[sysRowInt, PeriodIndexSystemdf])
       }
 
+      #### NEIL EDIT TEMP2
       #NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
       Systemdf[sysRowInt, PeriodIndexSystemdf] <- NumberofPeriodsloaddf
-      #### NEIL EDIT TEMP
+
+
+      #### NEIL EDIT TEMP2
       TimeStop <- TimeStart + NumberofPeriodsloaddf
       TimeStep <- TimeStart
       #TimeStep <- 1

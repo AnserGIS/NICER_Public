@@ -48,7 +48,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     }
 
 
-  if(IOSwitch == 0){
+  if(IOSwitch == 0){  #legacy !!!!!!!!!REMOVE!!!!!!!!!!!
 
 
     #Vol 1 from Loadings
@@ -502,6 +502,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
+
+
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
 
     loadingName <- colnames(CaseLoadM)[LoadEnum]
@@ -681,9 +683,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 Conditional_index <- 0
                 for (i in 1: length(Conditions)) {
 
+                  # ConditionName <- names(Conditions)[i]
+                  # Conditional_index <- grep(ConditionName, colnames(loaddf))
+                  # Conditions[i] <- loaddf[CaseEnum, Conditional_index] #NB Error once itruns out of matchable columns.
                   ConditionName <- names(Conditions)[i]
                   Conditional_index <- grep(ConditionName, colnames(loaddf))
-                  Conditions[i] <- loaddf[CaseEnum, Conditional_index] #NB Error once itruns out of matchable columns.
+                  Conditions[i] <- Systemdf[CaseEnum, Conditional_index]
                 }
 
                 # HardCoded Conditionals  ##############################################################

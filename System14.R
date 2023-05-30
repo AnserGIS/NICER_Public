@@ -1,5 +1,15 @@
+###########################################################################
+###########################################################################
+###                                                                     ###
+### System14.R: Reads the NBS Sytem Table and directs code flow         ###
+###                                                                     ###
+###########################################################################
+###########################################################################
 
-#This  code will read the NBS System table row by row and run the NBS System in order.
+
+#This  code will read the NBS System table row by row and run the NBS System in the order
+#specified by the CaseName and Outout.to columns.
+
 #Connect to the CASE table in post gress and read each line in order,
 
 #######################################  SOURCES ###################################
@@ -42,9 +52,7 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 #dfSystanksOld <- dfSysTanks
 
 
-#Function Calls ####################################################################
-
-
+#############################Functions Calls ######################################
 
 System14.R.SystemRun <- function() {
   #Define Case Output Table
@@ -71,6 +79,12 @@ System14.R.SystemRun <- function() {
 
   loadRows <- length(rownames(loaddf))
 
+  tryCatch({  #Try Catch Code Section 1
+
+  ##############################################################################
+  ##### CodeSection1  START Get the maximum number of time steps #############
+  ##############################################################################
+
   #Look at the System table to determine the maximum number of time periods
 
   #loop Systemdf
@@ -78,7 +92,8 @@ System14.R.SystemRun <- function() {
   systemEndTime <- 0
   longestRetentionTime <- 0
 
-  browser("calculate system end time")
+
+  #browser("calculate system end time")
   while (systemdflooper < length(Systemdf)) {
 
   #If the row is a case
@@ -136,8 +151,34 @@ System14.R.SystemRun <- function() {
 
 
 
-  browser("End of Systemdflooper")
-  #loadP <- rep("P", 11)   #  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Hard Coded, needs to take this value from loadings table  ALSO for mydf 88
+  #browser("End of Systemdflooper")
+
+
+  ##############################################################################
+  ######################## END - Get the maximum number of time steps ##########
+  ##############################################################################
+
+  }, error = function(e) {
+    # Custom error handling
+    message("NICER was unable to determine System End Time. Check that the System Table has a field called 'Periods', if not the field 'Period' in the case table is used. All Cases must have values one of these. Also check that any NBS in the system have a retention time", conditionMessage(e))
+    message("Developer's Details: System14.R.SystemRun, CodeSection1")
+    stop()
+    # Add any additional error handling code as needed
+  })
+
+  #End Try Catch Code Section 1 ##################################################
+
+
+  tryCatch({  #Try Catch Code Section 2
+
+  ##############################################################################
+  ##### CodeSection2  START Build the Case Output Table Template ###############
+  ##############################################################################
+
+
+
+
+  #loadP <- rep("P", 11)   #OLD, Hard Coded to fix number of time steps at 11.
   #loadN <- c(1:11)
 
   loadP <- rep("P", systemEndTime)
@@ -187,7 +228,27 @@ System14.R.SystemRun <- function() {
 
   #browser(text = "SystemSetup")
 
-  #########################  FOR EACH ROW IN SYSTEM  ###########################
+  ##############################################################################
+  ##### CodeSection2  END Build the Case Output Table Template #################
+  ##############################################################################
+
+
+  }, error = function(e2) {
+    # Custom error handling
+    message("NICER was unable to build the case output table. Check all loading names in loadings table are valid", conditionMessage(e2))
+    message("Developer's Details: System14.R.SystemRun, CodeSection2")
+    stop()
+    # Add any additional error handling code as needed
+  })
+
+  #End tryCatch codesection2
+
+  ##############################################################################
+  ##### CodeSection3  START For  each Row in the System Table  #################
+  ##############################################################################
+
+  #NB NO TRY CATCH HERE, Each if esle directs to NICER_Main3 so catch errors there.
+
   sysRowIndex <- 1
 
   for (sysRowIndex in rownames(Systemdf)) {
@@ -199,9 +260,9 @@ System14.R.SystemRun <- function() {
     systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
-    if(sysRowInt == 98) {
-      #browser("system table row")
-    }
+    # if(sysRowInt == 98) {
+    #   #browser("system table row")
+    # }
 
 
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
@@ -487,33 +548,14 @@ System14.R.SystemRun <- function() {
 
 
 
-  # END FOR EACH ROW #############################################################
-
-  #Trigger report
-
-  #print("loadings")
-  # print(loadings)
-
-  #print("loadTracker")
-  #print(loadTracker)
+  ##############################################################################
+  ##### CodeSection3  END For  each Row in the System Table  #################
+  ##############################################################################
 
 
-  #print("BiPTable")
-  #print(BiPTable)
+}   #riggered by source on save. Runs NICER.
 
-
-  #print("CaseOutPut")
-  #print(CaseOutPut)
-
-
-  #print("dfSysTanks")
-  #print(dfSysTanks)
-
-  #Report from Discharge Tank
-  #Report from final tank
-
-
-}######################  Functions #################################################
+######################  Functions #################################################
 
 System14.R.SystemRun()  # For calling function from source. #
 

@@ -1,3 +1,15 @@
+###########################################################################
+###########################################################################
+###                                                                     ###
+### ICE.Main3.R: Recieves the Case/Tank/NBS from System and applies it  ###
+###                                                                     ###
+###########################################################################
+###########################################################################
+
+
+#This  code will recieve the Case/Tank/NBS from the system and either mix the tanks together
+#or extract some of the pollutants accroding to which type of NBS selected..
+
 NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf, sysRowInt) {
 
   #Reset  #Parameters

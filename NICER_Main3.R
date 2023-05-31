@@ -713,8 +713,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 #CALL iLinear
                 AbstractionPercent <- iGlm(OutModelGlm, CaseModeldf)  #Pass model and prediction terms here
 
-                loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
-
+                #loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbstractionPercent)
               }
 
             }
@@ -1059,8 +1059,368 @@ iMix <- function(Vol1, Load1, Vol2, Load2) {
   return(MixedLoadingList)
 }
 
+################################################################################
+###                NBS Templates                                            ####
+################################################################################
 
-#Get the case load for teach tank
+
+iLinear <- function(OutModel, CaesModeldf) {
+
+
+  #Function parameters > either the dataframe of the data to regress, or the fitted model, a xalue for X representing
+  #a vector with a value for each coefficient using the sakme names as the original model.
+
+
+  #CALLED ONCE PER LOADING PER CASE
+
+  #If from data fit here
+
+  PredictediLmDevN <- predict(OutModel, newdata = CaseModeldf)
+
+  return(PredictediLmDevN)
+
+
+}
+
+iGlm <- function(OutModel, CaesModeldf) {
+
+
+  #Function parameters > either the dataframe of the data to regress, or the fitted model, a xalue for X representing
+  #a vector with a value for each coefficient using the sakme names as the original model.
+
+
+  #CALLED ONCE PER LOADING PER CASE
+
+  #If from data fit here
+
+
+  PredictediGlmDevCol <- predict(OutModel, newdata = CaseModeldf)
+
+  return(PredictediGlmDev)
+
+
+}
+
+iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd) {
+
+
+  #retrieve the model
+  browser('SegCaller')
+  #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
+  if (OutModel <- 0) {
+   zz<-textConnection('tempConnection', 'wb')
+   TEXT <- Absdf[CaseEnum, LoadEnum]
+   OutModel <- readRDS(textConnection(TEXT))
+
+  }
+
+
+
+  #DEFAULT ConditionsDF
+  #PercentExtN <- c(0)
+  #PercentExtP <- c(0)
+  #PercentExtColoid <- c(0)
+  #FlowCapacityRatio <- c(0.8)
+  #Temperature <- c(10)
+  #XPL <- c(70)
+
+
+
+  #Read required conditions from the lm model
+  Conditions <- OutModel$coefficients
+  names(Conditions) <- names(OutModel$coefficients)
+  #Set the fist column to the dependent variable (the loading)
+  names(Conditions)[1] <- loadingName
+  Conditions[1] <- 0
+
+  #loop over each condition and get its value from the loadings table.
+  Conditional_index <- 0
+  lastCondition_index <- (grep("^U1", names(Conditions))) - 1
+
+  for (i in 2: lastCondition_index) {
+
+    ConditionName <- names(Conditions)[i]
+    Conditional_index <- grep(ConditionName, colnames(loaddf))
+    if (length(Conditional_index) > 0) {
+      Conditions[i] <- loaddf[CaseEnum, Conditional_index]}
+
+    # HardCoded Conditionals  ##############################################################
+    # A list of special conditions which might be part of a model but must be calculated ###
+    ########################################################################################
+
+    if (ConditionName == "FlowCapacityRatio") {
+      Conditional_index <- grep("FlowRate", colnames(loaddf))
+      FlowR <- loaddf[CaseEnum, Conditional_index]
+
+      Conditional_index <- grep("Capacity", colnames(Absdf))
+      CapacityR <-Absdf[CaseEnum, Conditional_index]
+
+      Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+      Conditions[Conditional_index] <- FlowR/CapacityR ################ HardCoded toby dynamically calculated
+    }
+    #if (ConditionName == "XPL") {
+    #  XPL <- 70
+    #  Conditional_index <- grep("XPL", names(Conditions))
+    #  Conditions[Conditional_index] <- XPL
+    #  }
+  }
+
+
+  if (segConstantPercent == TRUE) { #Y return from isecgmented treated as a constant percent extraction
+
+    Conditional_index <- grep("^XPL$", names(Conditions))
+    Conditions[Conditional_index] <- XPL
+    CaseModeldf <- data.frame(as.list(Conditions))
+
+    #data.frame(Nitrates, Temperature, Coloids, FlowCapacityRatio, XPL)
+
+    #CALL iSegmented
+    segConstantY <- iSegmented(OutModel, CaseModeldf)
+    segTotal <- (segConstantY[1] * (XPLEnd - XPLStart)) #Convert Percent to Total here   Seems to havebecome a list, bug in segmented??
+
+
+
+  } else {# Y Returned treated as a cumulative weight
+
+    #Build List of XPL and PSI
+
+    XPLBreakPoints <- rep(0, (as.integer((length(OutModel$psi)/2))+1))
+
+
+
+
+    i <- 1
+    while ((i <= (length(OutModel$psi)/3))) {
+
+      if ( c(OutModel$psi[i,2])  > XPLStart) {
+        if ( c(OutModel$psi[i,2])  > XPLEnd) {
+          XPLBreakPoints[i] <- c(OutModel$psi[i,2])
+
+        }
+      }
+      i <- i + 1
+    }
+
+
+    XPLBreakPoints[i] <- XPLStart
+    XPLBreakPoints[i+1] <- XPLEnd
+    XPLBreakPointsSorted <- XPLBreakPoints
+    i <- 0
+    XPLBreakPointsOrder <- sort.list(XPLBreakPoints)
+    for (i in  XPLBreakPointsOrder) {
+      XPLBreakPointsSorted[i] <-  XPLBreakPoints[XPLBreakPointsOrder[i]]
+    }
+
+
+    #CALCULATE THE AREA UNDER THE Segmented graph#####################
+    i <- 1
+    segTotal <- 0
+    while (i < (length(XPLBreakPointsSorted))) {
+
+      #caclular segStart by passing XLBreakPointsSorted[i] as XPL
+
+      Conditional_index <- grep("XPL", names(Conditions))
+      Conditions[Conditional_index] <- XPLBreakPointsSorted[i]
+      CaseModeldf <- data.frame(as.list(Conditions))
+
+      segStartY <- iSegmented(OutModel, CaseModeldf)
+      i = i+1
+      #caclulate segEnd by passing XLBreakPointsSorted[i] as XPL
+      Conditional_index <- grep("XPL", names(Conditions))
+      Conditions[Conditional_index] <- XPLBreakPointsSorted[i]
+      CaseModeldf <- data.frame(as.list(Conditions))
+      segEndY <- iSegmented(OutModel, CaseModeldf)
+
+      segSquare <- segStartY * (XPLBreakPointsSorted[i] - XPLBreakPointsSorted[i-1])  #y times X diff
+      segYdiff <- segEndY - segStartY
+      segTriangle <- segYdiff * (XPLBreakPointsSorted[i] - XPLBreakPointsSorted[i-1]) #y diff / 2 times X diff
+      segTotal <- segTotal + (segSquare + (segTriangle/2))
+
+
+    }
+  }
+
+  #!!!!!!!!!! UNLIKE LM AND GLM, WHICH RETURN THE RAW RESULT OFTHE MODEL (A PERCENTAGE) WHICH IS THEN CONVERTED TO A TOTAL
+  #!!!!!!!!!! iSegmented RETURNS THE TOTAL DIRECTLY AS IT MUST BE CALCULATED FROM MULTIPLE CALLS TO THE MODEL.
+
+
+
+  loadExtract <- segTotal / (XPLEnd - XPLStart)
+  ##################################################################
+
+  #AbstractionTotal > Assumed thatthe the returned values is the cumulative volume of extracted pollutant in the same units as the laoding.
+  return (loadExtract)
+}
+
+iSegmented <- function(OutModel, CaesModeldf) {
+
+  #This class implements abstraction via one or more linear trends,where X is the state of saturation and Y the abstraction efficiency.
+
+  # https://CRAN.R-project.org/package=segmented
+  #the package will find the correct model type from the Obj
+
+
+
+  PredictedSegDev <- predict(OutModel,newdata = CaseModeldf)
+
+
+  return(PredictedSegDev)
+
+}
+
+iCWetland.BiModal.Caller  <- function(CaseEnum, LoadEnum, loadingName, FlowIn, XPLStart) {
+
+
+  # The first phase must be Cleaning, with each cleaning phase interrupted by on recover phase. Each period may end with either type of phase.
+  # Each cycle will start with the device in the state at which the previous cycle,or period, ended. If the Case is following a previous
+  # Case on the same device, whether the state caries between cases will depend on the setting of the Case Independence parameter..
+
+  # Determine if there will be WITHIN Case recycling??   FOR NOT ASSUME NOTE ???????????????????????????????????????????????????????????????????
+  #If Recyling then the inflow is devided by the number of cleaning phases and the output from one wet phase is input to the next.
+  #If no recyling then then the inflow is divided by the number of cleaning phases, with output from each wet phase accumulated and mixed each time.
+
+
+
+  loadExtractAccumulator <- 0
+  # Get the pattern of wetting and drying
+
+  loadingCase <- loaddf[CaseEnum,]
+  loadingPatternlist <- as.list(as.numeric(scan(text = loadingCase$pulsePattern, what = "", sep = ":")))
+
+
+  #Get the bimodal models
+
+  zz<-textConnection('tempConnection', 'wb')
+  TEXT <- Absdf[CaseEnum, LoadEnum]
+  biModalList <- as.list(scan(text = TEXT, what = "", sep = ":"))
+  biModalVector<- strsplit(TEXT, split = ":")
+  biModalList <- c("","","","","")
+
+  OutModel <- 0
+  RecoveryModel <- 0
+
+
+  i <- 1
+  for (i in biModalVector) {
+
+    biModalList[i] <- i
+
+  }
+
+
+
+  OutModel <- 0
+  RecoveryModel <- 0
+
+
+  i <- 1
+  for (i in biModalVector) {
+
+    biModalList[i] <- i
+
+  }
+
+  i <- 2
+  while (i <= length(biModalList)) {
+
+    if (biModalList[i-1] == "Clean") {
+      OutModel <- readRDS(textConnection(biModalList[i]))
+
+
+
+
+
+
+    }
+
+    if(biModalList[i-1] == "Recover") {
+      RecoveryModel <- readRDS(textConnection(biModalList[i]))
+
+    }
+    i <- i+1
+  }
+
+
+
+  #CaseModel
+
+
+
+  p <-1
+
+  browser("peven")
+  while (p <= length(loadingPatternlist)) {
+
+
+    #Create Logical to check if the loadPattern index is even or odd
+    p_logical <- p %% 2 == 0
+    #p <- 5
+    p_even <- p[p_logical]
+    p_even
+
+    if (isTRUE(p_even != 0)) { #recovery phase
+
+      #RECOVER PRECONDITIONS - only enter recover if conditions are met
+
+      #Recovery period - given conditions calcutae what proportion of the phase the device is in recovery.
+
+      #Calculate device state at and of recovery period.
+
+
+      XPLRecovered <- 0
+
+      XPLRecovered <- iSegmentedCaller(RecoveryModel, CaseEnum, LoadEnum, loadingName, 0, as.numeric(loadingPatternlist[[p+1]]))
+
+      XPLStart <- XPLEnd - XPLRecovered
+      if (XPLStart < 0) {XPLStart <- 0}
+
+
+
+      #Calculate BiProducts???????????????
+
+      #Return
+
+    } else {#Filter phase
+
+
+      browser(text= 'BiModalCaller')
+      XPLEnd <- XPLStart + ((FlowIn/ 100) * as.numeric(loadingPatternlist[[p+1]])) #adust XPLEnd based on the % of the maximum inflow to be processed
+      loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd)
+
+      loadExtractAccumulator <- loadExtractAccumulator + loadExtract
+
+    }
+
+
+    p <- p + 1
+
+  }
+
+
+
+  return (loadExtractAccumulator)
+}
+
+iCWetland.BiModal.Filter <- function(OutModel, CaseModeldf, XPLStart, p) {
+
+  loadExtract <- iSegmented(OutModel, CaseModeldf)
+
+  return(loadExtract)
+
+}
+
+iCWetland.BiModal.Recover <- function(RecoveryModel, CaseModeldf, XPLStart, p) {
+
+  recoveredXLP <- iSegmented(RecoveryModel, CaseModeldf)
+
+  return(recoveredXLP)
+
+
+}
+
+#iConditionals() #This class will adjust abstraction based on If/Then conditions
+
+#Filt.Simple(DevName, Loadings, FlowRateIn, FlowCapacity, Absdf, tankName)  # For calling function from source. #
 
 
 

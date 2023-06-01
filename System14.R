@@ -273,6 +273,11 @@ System14.R.SystemRun <- function() {
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
 
+      if(length(CaseEnum)< 1){
+        CaseEnum <- 0
+        browser("CaseEnum")
+      }
+
       PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
       TimeStartIndexSystemdf <- grep("time_start", colnames(Systemdf))
@@ -422,7 +427,7 @@ System14.R.SystemRun <- function() {
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
            #browser("Impact")
-          NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex)
+          NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
           #browser('NBS Calculation Returned')

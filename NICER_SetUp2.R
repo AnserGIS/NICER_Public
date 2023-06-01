@@ -9,7 +9,7 @@
   # install.packages("readxl")
 
 #################  lIBRARIES ####################################################
-#
+# #
 # library(tidyverse)
 # library(dplyr)
 # library(textshape)
@@ -19,9 +19,9 @@
 
 ##################  READ EXCEL FILES INTO R STUDIO ##############################
 
-# NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel.xlsx", "nbs_units_tbl")
+# NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
-# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_small")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_lm")
 # Systemdf <- as.data.frame(SystemTableExcel)
 #
 # NBSDevdf <- as.data.frame(NBSDevExcelDevices)
@@ -41,7 +41,7 @@
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
 
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
-# DBI::dbWriteTable(con,'system_tbl3',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_lm',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 

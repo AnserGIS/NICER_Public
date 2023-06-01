@@ -21,7 +21,7 @@
 
 # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
-# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_glm")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_seg")
 # Systemdf <- as.data.frame(SystemTableExcel)
 #
 # NBSDevdf <- as.data.frame(NBSDevExcelDevices)
@@ -41,7 +41,7 @@
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
 
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
-# DBI::dbWriteTable(con,'system_glm',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_seg',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 

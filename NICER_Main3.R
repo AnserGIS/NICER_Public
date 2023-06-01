@@ -756,7 +756,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
             }
 
-            if (NBSDevType == "Segmented.Filter") {
+            if (NBSDevType == "segmented.filter") {
 
               OutModel <- 0
               loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd)
@@ -1183,10 +1183,12 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
   if (OutModel <- 0) {
    zz<-textConnection('tempConnection', 'wb')
-   TEXT <- Absdf[CaseEnum, LoadEnum]
-   OutModel <- readRDS(textConnection(TEXT))
 
-  }
+   TEXT <- Absdf[CaseEnum, LoadEnum]
+
+   if(is.na(TEXT)){} else {
+     OutModel <- readRDS(textConnection(TEXT))}
+   }
 
 
 
@@ -1207,36 +1209,47 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   names(Conditions)[1] <- loadingName
   Conditions[1] <- 0
 
-  #loop over each condition and get its value from the loadings table.
+  #loop over each condition and get its value from the SYSTEM TABLE table.
+  # THIS CANNOT BE SET PER CASE AS MUTLIPLE CASES MAY BE COMBINED.
   Conditional_index <- 0
   lastCondition_index <- (grep("^U1", names(Conditions))) - 1
 
-  for (i in 2: lastCondition_index) {
+  for (i in 2: length(Conditions)) {
 
     ConditionName <- names(Conditions)[i]
-    Conditional_index <- grep(ConditionName, colnames(loaddf))
-    if (length(Conditional_index) > 0) {
-      Conditions[i] <- loaddf[CaseEnum, Conditional_index]}
+    #Conditional_index <- grep(ConditionName, colnames(loaddf))
+    Conditional_index <- grep(ConditionName, colnames(dfSysTanks))
 
-    # HardCoded Conditionals  ##############################################################
-    # A list of special conditions which might be part of a model but must be calculated ###
-    ########################################################################################
+    #If the name is found in dfSystanks main use that
+    if(length(Conditional_index) > 0) {
+      Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
+    } else {#else search the loadings matrix
+      Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]))
+      if(length(Conditional_index) > 0) {
+        Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
+      } else {message("Equation Parameter Not Found. Please Check the loadings Table")}
 
-    if (ConditionName == "FlowCapacityRatio") {
-      Conditional_index <- grep("FlowRate", colnames(loaddf))
-      FlowR <- loaddf[CaseEnum, Conditional_index]
-
-      Conditional_index <- grep("Capacity", colnames(Absdf))
-      CapacityR <-Absdf[CaseEnum, Conditional_index]
-
-      Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
-      Conditions[Conditional_index] <- FlowR/CapacityR ################ HardCoded toby dynamically calculated
     }
-    #if (ConditionName == "XPL") {
-    #  XPL <- 70
-    #  Conditional_index <- grep("XPL", names(Conditions))
-    #  Conditions[Conditional_index] <- XPL
-    #  }
+
+
+
+    Conditional_index <- 0
+  }
+
+  # HardCoded Conditionals  ##############################################################
+  # A list of special conditions which might be part of a model but must be calculated ###
+  ########################################################################################
+
+  if (ConditionName == "FlowCapacityRatio") {
+    Conditional_index <- grep("FlowRate", colnames(loaddf))
+    FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+
+    Conditional_index <- grep("CAPACITY", colnames(Absdf))
+    CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
+    CapacityR <- as.numeric(CapacityR)
+    Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+    browser("Conditions Check")
+    Conditions[Conditional_index] <- FlowR/CapacityR
   }
 
 
@@ -1244,7 +1257,8 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
 
     Conditional_index <- grep("^XPL$", names(Conditions))
     Conditions[Conditional_index] <- XPL
-    CaseModeldf <- data.frame(as.list(Conditions))
+    CaseModeldf <<- data.frame(as.list(Conditions))
+    OutModel <<- OutModel
 
     #data.frame(Nitrates, Temperature, Coloids, FlowCapacityRatio, XPL)
 

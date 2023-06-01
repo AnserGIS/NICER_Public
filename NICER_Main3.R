@@ -574,7 +574,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
             if (NBSDevType == "lm.filter") {
-
+              browser("linear filter")
               #retrieve the model
 
               #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
@@ -610,8 +610,22 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 for (i in 2: length(Conditions)) {
 
                   ConditionName <- names(Conditions)[i]
-                  Conditional_index <- grep(ConditionName, colnames(loaddf))
-                  Conditions[i] <- Systemdf[CaseEnum, Conditional_index]
+                  #Conditional_index <- grep(ConditionName, colnames(loaddf))
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks))
+                  ## NEIL
+                  #If the name is found in dfSystanks main use that
+                  if(Conditional_index > 0) {
+                    Conditions[i] <- dfSysTanks[dfSysTanksIndex, Conditional_index]
+                  } else {#else search the loadings matrix
+                    Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]))
+                    Conditions[i] <- dfSysTanks[dfSysTanksIndex, Conditional_index]
+                  }
+
+                  if(Conditional_index == 0){
+                    message("Equation Parameter Not Found. Please Check the loadings Table")
+                  }
+
+                  Conditional_index <- 0
                 }
 
                 # HardCoded Conditionals  ##############################################################
@@ -960,7 +974,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
   # Load  1 the new loading
   # Vol2 The total volume of water in the tank
   # Load2 the current amount of pollutant in the tank
-
+  newTank <- 0
 
   if (is.na(aTank[1,TankColIndex])) { #add the caseoutput as a new tank)
     #dfSysTanks[1, 6] <- "test"
@@ -969,6 +983,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
     dfSysTanks[sysTankRLen, TankColIndex] <- tankName
     #dfSysTanks[sysTankRLen, TankColIndex+1] <- subTank
+    newTank <- 1
 
   } else {# MIX the influent with existing contents of the target aTank
 
@@ -1029,6 +1044,31 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
     }
   }
 
+  #copy the non loading Case data into the Tank
+  browser("Update Tank with non loading case parameters")
+  loadColFRI <- grep("^FlowRate$", colnames(loaddf))
+
+  loadColIndex <- loadColFRI + 1
+  while(loadColIndex <= (length(loaddf))) {
+    loadColName <- colnames(loaddf[loadColIndex])
+    dfSysTanksColIndex <- grep(loadColName, colnames(dfSysTanks))
+
+    #Check for inconsistent case parameters
+
+    if(newTank == 1) {
+      SysTIndex <- sysTankRLen
+    } else {SysTIndex <- dfSysTanksIndex}
+
+    if(is.na(dfSysTanks[SysTIndex,  dfSysTanksColIndex])){} else {
+    if(dfSysTanks[SysTIndex,  dfSysTanksColIndex] > 0) {
+      if(dfSysTanks[SysTIndex,  dfSysTanksColIndex] != loaddf[CaseEnum, loadColIndex]){
+        message("WARNING: Attempting to mix Cases with different non-loading parameters to the same tank. Existing values will be overwritten. To maintain different values supply the NBS from seperate tanks")
+      }
+    }
+    }
+    dfSysTanks[SysTIndex,  dfSysTanksColIndex] <- loaddf[CaseEnum, loadColIndex]
+    loadColIndex <- loadColIndex + 1
+    }
 
   return(dfSysTanks)
 }

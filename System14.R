@@ -383,7 +383,7 @@ System14.R.SystemRun <- function() {
       else { #ASSUME OUITPUT TO TO AN NBS
 
         #Find the NBS Device ID from the DeviceName
-
+        #browser("to NBS")
 
         SystemdfDeviceNameIndex <-  which(Systemdf$CaseName == NBSDeviceName)
         NBSDeviceName <- Systemdf$NBSDeviceID[SystemdfDeviceNameIndex]

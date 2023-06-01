@@ -15,7 +15,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   #Reset  #Parameters
 
 
-  browser(text = "MainCase")
+ # browser(text = "MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
@@ -616,7 +616,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                   ConditionName <- names(Conditions)[i]
                   #Conditional_index <- grep(ConditionName, colnames(loaddf))
                   Conditional_index <- grep(ConditionName, colnames(dfSysTanks))
-                  ## NEIL
+
                   #If the name is found in dfSystanks main use that
                   if(length(Conditional_index) > 0) {
                     Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
@@ -668,9 +668,9 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
             }
 
-            if (NBSDevType == "glm.Filter") {
+            if (NBSDevType == "glm.filter") {
 
-
+              #browser("glm")
               #retrieve the model
 
               #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
@@ -678,7 +678,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               zz<-textConnection('tempConnection', 'wb')
               TEXT <- ""
               TEXT <- Absdf[NBSDeviceIndex, LoadEnum]  # Absdf[CaseEnum, LoadEnum]
-              if(TEXT != ""){
+
+              if(is.na(TEXT)){} else {
 
                 OutModel <- readRDS(textConnection(TEXT))
 
@@ -690,9 +691,6 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 #FlowCapacityRatio <- c(0.8)
                 #Temperature <- c(10)
 
-
-
-
                 #Read required conditions from the lm model
                 Conditions <- OutModel$coefficients
                 names(Conditions) <- names(OutModel$coefficients)
@@ -700,16 +698,29 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 names(Conditions)[1] <- loadingName
                 Conditions[1] <- 0
 
-                #loop over each condition and get its value from the loadings table.
+                #loop over each condition and get its value from the SYSTEM TABLE table.
+                # THIS CANNOT BE SET PER CASE AS MUTLIPLE CASES MAY BE COMBINED.
                 Conditional_index <- 0
-                for (i in 1: length(Conditions)) {
+                for (i in 2: length(Conditions)) {
 
-                  # ConditionName <- names(Conditions)[i]
-                  # Conditional_index <- grep(ConditionName, colnames(loaddf))
-                  # Conditions[i] <- loaddf[CaseEnum, Conditional_index] #NB Error once itruns out of matchable columns.
                   ConditionName <- names(Conditions)[i]
-                  Conditional_index <- grep(ConditionName, colnames(loaddf))
-                  Conditions[i] <- Systemdf[CaseEnum, Conditional_index]
+                  #Conditional_index <- grep(ConditionName, colnames(loaddf))
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks))
+
+                  #If the name is found in dfSystanks main use that
+                  if(length(Conditional_index) > 0) {
+                    Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
+                  } else {#else search the loadings matrix
+                    Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]))
+                    if(length(Conditional_index) > 0) {
+                      Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
+                    } else {message("Equation Parameter Not Found. Please Check the loadings Table")}
+
+                  }
+
+
+
+                  Conditional_index <- 0
                 }
 
                 # HardCoded Conditionals  ##############################################################
@@ -718,21 +729,26 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                 if (ConditionName == "FlowCapacityRatio") {
                   Conditional_index <- grep("FlowRate", colnames(loaddf))
-                  FlowR <- loaddf[CaseEnum, Conditional_index]
+                  FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
 
-                  Conditional_index <- grep("Capacity", colnames(Absdf))
-                  CapacityR <-Absdf[CaseEnum, Conditional_index]
-
+                  Conditional_index <- grep("CAPACITY", colnames(Absdf))
+                  CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
+                  CapacityR <- as.numeric(CapacityR)
                   Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+                  browser("Conditions Check")
                   Conditions[Conditional_index] <- FlowR/CapacityR
                 }
 
 
 
-                CaseModeldf <- data.frame(as.list(Conditions))
+
+                CaseModeldf <<- data.frame(as.list(Conditions))
+                OutModel <<- OutModel
+
+
 
                 #CALL iLinear
-                AbstractionPercent <- iGlm(OutModelGlm, CaseModeldf)  #Pass model and prediction terms here
+                AbstractionPercent <- iGlm(OutModel, CaseModeldf)  #Pass model and prediction terms here
 
                 #loadExtract <- ((loadTracker [CaseEnum, LoadEnum] / 100) * AbstractionPercent)
                 loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbstractionPercent)
@@ -887,7 +903,9 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
 
             Load1 <- tank1CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
             Vol1 <-  tank1CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
-
+            if(exists("CaseEnum") == FALSE) {
+              CaseEnum <- -1
+            }
             dfSysTanksPlusmixedTankOut <- iTank(targetTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
 
             #Test if a new tank waqs added
@@ -1070,9 +1088,12 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
     if(is.na(dfSysTanks[SysTIndex,  dfSysTanksColIndex])){} else {
     if(dfSysTanks[SysTIndex,  dfSysTanksColIndex] > 0) {
-      if(dfSysTanks[SysTIndex,  dfSysTanksColIndex] != loaddf[CaseEnum, loadColIndex]){
-        message("WARNING: Attempting to mix Cases with different non-loading parameters to the same tank. Existing values will be overwritten. To maintain different values supply the NBS from seperate tanks")
+      if(CaseEnum > 0) {
+        if(dfSysTanks[SysTIndex,  dfSysTanksColIndex] != loaddf[CaseEnum, loadColIndex]){
+          message("WARNING: Attempting to mix Cases with different non-loading parameters to the same tank. Existing values will be overwritten. To maintain different values supply the NBS from seperate tanks")
+        }
       }
+
     }
     }
     #browser("CaseEnum")
@@ -1147,7 +1168,7 @@ iGlm <- function(OutModel, CaesModeldf) {
   #If from data fit here
 
 
-  PredictediGlmDevCol <- predict(OutModel, newdata = CaseModeldf)
+  PredictediGlmDev <- predict(OutModel, newdata = CaseModeldf)
 
   return(PredictediGlmDev)
 

@@ -1,7 +1,7 @@
 ###########################################################################
 ###########################################################################
 ###                                                                     ###
-### ICE.Main3.R: Recieves the Case/Tank/NBS from System and applies it  ###
+### ICE.Main3.R: Receives the Case/Tank/NBS from System and applies it  ###
 ###                                                                     ###
 ###########################################################################
 ###########################################################################
@@ -25,14 +25,15 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   TimeStepMax <- 3
   Remainder <- -1
   Overflow <- -1
-  #returnflow <- FALSE
   Mixer <- 0
-  XPL <- 0
 
   #XPL is whatever the base x axis is on a segmented model,
   #which has the break points. In this code it is assumed to be ProcessedLiters
-  XPLStart <- 0
-  XPLEnd <- 0
+  #returnflow <- FALSE
+
+  XPL <<- 0
+  XPLStart <<- 0
+  XPLEnd <<- 0
 
 
 
@@ -286,6 +287,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   Absdf <- Absdf1
   Systedf1 <- Systemdf
   CaseOutPut1 <- CaseOutPut
+
+
   NBSDeviceOutputTo1 <- NBSDeviceOutputTo
 
   #Temporary Hard Code for ReCycles
@@ -345,7 +348,10 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
       overflowvol <- CaseLoadMTotalVolume - NBSCapacity
-      CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity # !!!! VIP VIP VIP !!! Reduce the loading to Capacity
+      if(overflowvol > 0) {
+        CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity # !!!!  Reduce the loading to Capacity
+      }
+
 
       if(overflowvol < 0) overflowvol <- 0
 
@@ -507,6 +513,11 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
 
+  # #--------------------------- XPL ----------------------------------------------
+  # #  For use with Segmented Models
+  # CaseLoadMVol <- CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
+  # XPLEnd <<- XPLStart + CaseLoadMVol
+  # #------------------------------------------------------------------------------
 
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
 
@@ -757,9 +768,17 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             }
 
             if (NBSDevType == "segmented.filter") {
-
+              browser("segmeted filter selected")
               OutModel <- 0
-              loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd)
+
+              #--------------------------- XPL ----------------------------------------------
+              #  Get the current inflow volume and add it to prior processed water
+              CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+              XPLStart <<- XPLEnd
+              XPLEnd <<- XPLStart + CaseLoadMVol
+              #------------------------------------------------------------------------------
+
+              loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep)
 
             }
 
@@ -1175,20 +1194,20 @@ iGlm <- function(OutModel, CaesModeldf) {
 
 }
 
-iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd) {
+iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep) {
 
-
+  TimeStep <- TimeStep
   #retrieve the model
   browser('SegCaller')
   #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
-  if (OutModel <- 0) {
+  #if (OutModel <- 0) {
    zz<-textConnection('tempConnection', 'wb')
 
-   TEXT <- Absdf[CaseEnum, LoadEnum]
+   TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
 
-   if(is.na(TEXT)){} else {
-     OutModel <- readRDS(textConnection(TEXT))}
-   }
+   if(is.na(TEXT)){loadExtract <- 1} else {
+     OutModel <- readRDS(textConnection(TEXT))
+   #}
 
 
 
@@ -1202,7 +1221,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
 
 
 
-  #Read required conditions from the lm model
+  #Read required conditions from the model
   Conditions <- OutModel$coefficients
   names(Conditions) <- names(OutModel$coefficients)
   #Set the fist column to the dependent variable (the loading)
@@ -1213,7 +1232,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   # THIS CANNOT BE SET PER CASE AS MUTLIPLE CASES MAY BE COMBINED.
   Conditional_index <- 0
   lastCondition_index <- (grep("^U1", names(Conditions))) - 1
-
+  browser("segmented")
   for (i in 2: length(Conditions)) {
 
     ConditionName <- names(Conditions)[i]
@@ -1226,7 +1245,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
     } else {#else search the loadings matrix
       Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]))
       if(length(Conditional_index) > 0) {
-        Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
+        Conditions[i] <- dfSysTanks[[SysTankCaseIndex,2]][TimeStep,Conditional_index]
       } else {message("Equation Parameter Not Found. Please Check the loadings Table")}
 
     }
@@ -1234,9 +1253,15 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
 
 
     Conditional_index <- 0
+    if(is.na(Conditions[i])) {
+      Warning1 <- paste("WARNING:", loadingName, "Is NA, replacing with 0")
+      message(Warning1)
+      Conditions[i] <- 0
+      }
   }
 
-  # HardCoded Conditionals  ##############################################################
+  # ######################################################################################
+  #                               Hard Coded Conditionals                              ###
   # A list of special conditions which might be part of a model but must be calculated ###
   ########################################################################################
 
@@ -1252,6 +1277,9 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
     Conditions[Conditional_index] <- FlowR/CapacityR
   }
 
+  ########################################################################################
+  #                                END hard coded Conditionals                         ###
+  ########################################################################################
 
   if (segConstantPercent == TRUE) { #Y return from isecgmented treated as a constant percent extraction
 
@@ -1263,6 +1291,10 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
     #data.frame(Nitrates, Temperature, Coloids, FlowCapacityRatio, XPL)
 
     #CALL iSegmented
+    browser("segmented")
+
+
+
     segConstantY <- iSegmented(OutModel, CaseModeldf)
     segTotal <- (segConstantY[1] * (XPLEnd - XPLStart)) #Convert Percent to Total here   Seems to havebecome a list, bug in segmented??
 
@@ -1328,15 +1360,16 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
     }
   }
 
-  #!!!!!!!!!! UNLIKE LM AND GLM, WHICH RETURN THE RAW RESULT OFTHE MODEL (A PERCENTAGE) WHICH IS THEN CONVERTED TO A TOTAL
-  #!!!!!!!!!! iSegmented RETURNS THE TOTAL DIRECTLY AS IT MUST BE CALCULATED FROM MULTIPLE CALLS TO THE MODEL.
+  #!!!!!!!!!! UNLIKE LM AND GLM, WHICH RETURN THE RAW RESULT OFTHE MODEL (A PERCENTAGE) WHICH IS THEN CONVERTED TO A TOTAL !!!
+  #!!!!!!!!!! iSegmented RETURNS THE TOTAL DIRECTLY AS IT MUST BE CALCULATED FROM MULTIPLE CALLS TO THE MODEL !!!!!!!!!!!!!!!!
 
 
 
-  loadExtract <- segTotal / (XPLEnd - XPLStart)
+  loadExtract <- segTotal / (XPLEnd - XPLStart)  #XPL difference gives the total volume of water thus loadExtract per litre
   ##################################################################
 
   #AbstractionTotal > Assumed thatthe the returned values is the cumulative volume of extracted pollutant in the same units as the laoding.
+   }
   return (loadExtract)
 }
 

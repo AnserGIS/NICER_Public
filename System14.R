@@ -264,6 +264,15 @@ System14.R.SystemRun <- function() {
     #   #browser("system table row")
     # }
 
+    ############################################################################
+    #                   XPL - RESET BETWEEN NBS                                #
+    #               NB : NBS Conditions cannot be preserved between uses       #
+    #       Apply all Cases to one tank in order to model re-use               #
+    ############################################################################
+
+    XPLStart <- 0
+    XPLEnd <- 0
+
 
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
@@ -321,7 +330,7 @@ System14.R.SystemRun <- function() {
 
         FirstPass <- 1
         TimeStep = TimeStep + 1
-        #XLP Within on CASE the XLP cannot be independent, the device always starts from the state of the previous period.
+        #XPL Within one CASE: the XPL cannot be independent, the device always starts from the state of the previous period.
         #To reset device state use a new CASE.
 
       }

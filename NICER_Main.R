@@ -354,77 +354,82 @@ dfSysTanks <- dfSysTanks[NULL,]
 # # Test Data iGlm End ############################################################################################
 #
 #
-# # TEST DATA for iSegmented ######################################################################################################
-#
-# #Generate a ramdom segmented dist
-# set.seed(12)
-# xx <- 1:100
-# zz <- runif(100)
-# yy <- 2 + 1.5*pmax(xx - 35, 0) - 1.5*pmax(xx - 70, 0) + 15*pmax(zz - .5, 0) +
-#   rnorm(100,0,2)
-# dati <- data.frame(x = xx, y = yy, z = zz)
-#
-#
-# COD <- yy
-#
-# #PercentExtN  <- c(1,3,4,5,7, 8,  9, 7, 8,6,5,4,3,2,21,2, 3, 4, 5, 6,8,15,20,25,30,25,20,15,10,5,1)
-#
-#
-# COD  <-     sample(0:30, size = 100, replace = TRUE)
-# Temperature <-     sample(0:30, size = 100, replace = TRUE)
-# Ecoli <-     sample(0:30, size = 100, replace = TRUE)
-# FlowCapacityRatio <-  sample(0:30, size = 100, replace = TRUE)
-# XPL <- 1:100
-#
-# TestModeldf<-data.frame(COD, Temperature, Ecoli, FlowCapacityRatio, XPL)
-# iLmDevN <- lm(COD ~ Temperature+Ecoli+FlowCapacityRatio+XPL, data = TestModeldf)
-#
-# #Use normal as predictor is as %..   #
-# iSegDev <-segmented(iLmDevN, seg.Z=~XPL, psi = list(XPL = c(30,60)))
-# dat2 = data.frame(XPL = TestModeldf$XPL, Extracted = broken.line(iSegDev)$fit)
-# library(ggplot2)
-# ggplot(dat2, aes(x = XPL , y = Extracted)) +
-#   geom_point() +
-#   geom_line(data = dat2, color = 'blue')
-#
-#
-# COD <- c(0)
-# BOD <- c(0)
-# Ecoli <- c(0)
-# FlowCapacityRatio <- c(0.8)
-# Temperature <- c(10)
-# XPL <- c(70)
-# segConstantPercent <- TRUE   #HARD CODED ??????????????????????????????????????????
-#
-# CaseModeldf <- data.frame(COD, Temperature, Ecoli, FlowCapacityRatio, XPL)
-#
-# #parcel the model as binary
-#
-# #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
-#
-# Segz <-textConnection('tempConnectionSegLm', 'wb')
-# saveRDS(iSegDev, Segz, ascii = T)
-# serialisedModelSegmented <-paste(textConnectionValue(Segz), collapse='\n')
-#
-# #2. recover the object
-# #recoveredData <- readRDS(textConnection(serialisedModel))
-#
-# # List of elements
-# JList <- as.list(c("Seglm.Filter", serialisedModelSegmented))
-# #JList <- as.list(c("lm.Filter",3))
-# #names(JList) <- c("NBSType","C")
-# names(JList) <- c("NBSType","Serialised")   ##### Servialised must be the last column
-# testJIO <- toJSON(JList)
-# JListOut <- as.list(fromJSON(testJIO))
-#
-# Absdf$COD[16] <- JListOut$Serialised
-# TEXTSeg <- Absdf$COD[16]
-# OutModel <- readRDS(textConnection(TEXTSeg))
-#
-#
-#
-# # Test Data iSegmented End ############################################################################################
-#
+# TEST DATA for iSegmented ######################################################################################################
+
+#Generate a ramdom segmented dist
+set.seed(12)
+xx <- 1:100
+zz <- runif(100)
+yy <- 2 + 1.5*pmax(xx - 35, 0) - 1.5*pmax(xx - 70, 0) + 15*pmax(zz - .5, 0) +
+  rnorm(100,0,2)
+dati <- data.frame(x = xx, y = yy, z = zz)
+
+
+COD <- yy
+
+#PercentExtN  <- c(1,3,4,5,7, 8,  9, 7, 8,6,5,4,3,2,21,2, 3, 4, 5, 6,8,15,20,25,30,25,20,15,10,5,1)
+
+
+COD  <-     sample(0:30, size = 100, replace = TRUE)
+Temperature <-     sample(0:30, size = 100, replace = TRUE)
+Ecoli <-     sample(0:30, size = 100, replace = TRUE)
+FlowCapacityRatio <-  sample(0:30, size = 100, replace = TRUE)
+XPL <- 1:100
+
+TestModeldf<-data.frame(COD, Temperature, Ecoli, FlowCapacityRatio, XPL)
+iLmDevN <- lm(COD ~ Temperature+Ecoli+FlowCapacityRatio+XPL, data = TestModeldf)
+
+#Use normal as predictor is as %..   #
+iSegDev <-segmented(iLmDevN, seg.Z=~XPL, psi = list(XPL = c(30,60)))
+dat2 = data.frame(XPL = TestModeldf$XPL, Extracted = broken.line(iSegDev)$fit)
+library(ggplot2)
+ggplot(dat2, aes(x = XPL , y = Extracted)) +
+  geom_point() +
+  geom_line(data = dat2, color = 'blue')
+
+
+COD <- c(0)
+BOD <- c(0)
+Ecoli <- c(0)
+FlowCapacityRatio <- c(0.8)
+Temperature <- c(10)
+XPL <- c(70)
+segConstantPercent <- TRUE   #HARD CODED ??????????????????????????????????????????
+
+CaseModeldf <- data.frame(COD, Temperature, Ecoli, FlowCapacityRatio, XPL)
+
+#parcel the model as binary
+
+#https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
+
+Segz <-textConnection('tempConnectionSegLm', 'wb')
+saveRDS(iSegDev, Segz, ascii = T)
+serialisedModelSegmented <-paste(textConnectionValue(Segz), collapse='\n')
+
+#2. recover the object
+#recoveredData <- readRDS(textConnection(serialisedModel))
+
+# List of elements
+JList <- as.list(c("Seglm.Filter", serialisedModelSegmented))
+#JList <- as.list(c("lm.Filter",3))
+#names(JList) <- c("NBSType","C")
+names(JList) <- c("NBSType","Serialised")   ##### Servialised must be the last column
+testJIO <- toJSON(JList)
+JListOut <- as.list(fromJSON(testJIO))
+
+Absdf$COD[16] <- JListOut$Serialised
+TEXTSeg <- Absdf$COD[16]
+OutModel <- readRDS(textConnection(TEXTSeg))
+
+
+
+Absdf$COD[16] <- JListOut$Serialised
+TEXTSeg <- Absdf[16,1]
+OutModel <- readRDS(textConnection(TEXTSeg))
+OutModel
+
+# Test Data iSegmented End ############################################################################################
+
 # # Test Data CW  ##############################################################
 #
 # #Make Fliter model ###########################################################
@@ -659,9 +664,9 @@ aTank <- NULL
 
 
 
-#######################################################################################################################################
-############################################# NBSDEVICES ##############################################################################
-#######################################################################################################################################
+##################################################################################
+############################################# NBSDEVICES #########################
+##################################################################################
 
 
 ## FOR NOW EACH DEVICE TYPE WILL BE SELF CONTAINED WITH ITS OWN HANDLING OF CASE DATA ETC. EVENTUALLY CASE DATA WILL BE HANDLED BY THE NBSSYSTEM

@@ -64,6 +64,8 @@ System14.R.SystemRun <- function() {
   #browser(text = "User Enters System Table Break")
   Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
   Systemdf <<- Systemdf[,!(names(Systemdf) %in% drop)]
+  Systemdf <- Systemdf %>% drop_na(CaseName)
+  Systemdf <<- Systemdf
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)
@@ -94,7 +96,7 @@ System14.R.SystemRun <- function() {
 
 
   #browser("calculate system end time")
-  while (systemdflooper < length(Systemdf)) {
+  while (systemdflooper < length(Systemdf[,1])) {
 
   #If the row is a case
 

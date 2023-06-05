@@ -589,7 +589,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
             if (NBSDevType == "lm.filter") {
-              browser("linear filter")
+              #browser("linear filter")
               #retrieve the model
 
               #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
@@ -768,7 +768,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             }
 
             if (NBSDevType == "segmented.filter") {
-              browser("segmeted filter selected")
+              #browser("segmeted filter selected")
               OutModel <- 0
 
               #--------------------------- XPL ----------------------------------------------
@@ -783,10 +783,10 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             }
 
             # WORKING DRAFT
-            if (NBSDevType == "CWBiModel.Filter") {
+            if (NBSDevType == "CWBiModel.filter") {
 
-
-              loadExtract <- iCWetland.BiModal.Caller(CaseEnum, LoadEnum, loadingName, FlowIn, XPLStart)
+              browser("bimodal")
+              loadExtract <- iCWetland.BiModal.Caller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep) ###CaseEnum, LoadEnum, loadingName, FlowIn, XPLStart)
 
 
             }
@@ -1205,7 +1205,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
 
    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
 
-   if(is.na(TEXT)){loadExtract <- 1} else {
+   if(is.na(TEXT)){loadExtract <- 0} else {
      OutModel <- readRDS(textConnection(TEXT))
    #}
 
@@ -1232,7 +1232,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   # THIS CANNOT BE SET PER CASE AS MUTLIPLE CASES MAY BE COMBINED.
   Conditional_index <- 0
   lastCondition_index <- (grep("^U1", names(Conditions))) - 1
-  browser("segmented")
+  #browser("segmented")
   for (i in 2: length(Conditions)) {
 
     ConditionName <- names(Conditions)[i]
@@ -1389,10 +1389,10 @@ iSegmented <- function(OutModel, CaesModeldf) {
 
 }
 
-iCWetland.BiModal.Caller  <- function(CaseEnum, LoadEnum, loadingName, FlowIn, XPLStart) {
+iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep) { ##CaseEnum, LoadEnum, loadingName, FlowIn, XPLStart
 
 
-  # The first phase must be Cleaning, with each cleaning phase interrupted by on recover phase. Each period may end with either type of phase.
+  # The first phase must be Cleaning, with each cleaning phase interrupted by one recovery phase. Each period may end with either type of phase.
   # Each cycle will start with the device in the state at which the previous cycle,or period, ended. If the Case is following a previous
   # Case on the same device, whether the state caries between cases will depend on the setting of the Case Independence parameter..
 
@@ -1401,18 +1401,23 @@ iCWetland.BiModal.Caller  <- function(CaseEnum, LoadEnum, loadingName, FlowIn, X
   #If no recyling then then the inflow is divided by the number of cleaning phases, with output from each wet phase accumulated and mixed each time.
 
 
-
+  browser("CWBi")
   loadExtractAccumulator <- 0
   # Get the pattern of wetting and drying
 
-  loadingCase <- loaddf[CaseEnum,]
-  loadingPatternlist <- as.list(as.numeric(scan(text = loadingCase$pulsePattern, what = "", sep = ":")))
+  #loadingCase <- loaddf[CaseEnum,]
+  loadingCase <- as.data.frame((dfSysTanks[SysTankCaseIndex,]))
+  loadingPatternlist <- as.list(as.numeric(scan(text = loadingCase$PulsePattern, what = "", sep = ":")))
 
 
   #Get the bimodal models
 
   zz<-textConnection('tempConnection', 'wb')
-  TEXT <- Absdf[CaseEnum, LoadEnum]
+  #TEXT <- Absdf[CaseEnum, LoadEnum]
+  TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+
+  if(is.na(TEXT)){loadExtract <- 0} else {
+
   biModalList <- as.list(scan(text = TEXT, what = "", sep = ":"))
   biModalVector<- strsplit(TEXT, split = ":")
   biModalList <- c("","","","","")
@@ -1518,7 +1523,7 @@ iCWetland.BiModal.Caller  <- function(CaseEnum, LoadEnum, loadingName, FlowIn, X
   }
 
 
-
+  }
   return (loadExtractAccumulator)
 }
 

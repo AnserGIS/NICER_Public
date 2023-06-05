@@ -21,7 +21,7 @@
 
 # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel.xlsx", "loadingsnew_tbl")
-# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_seg")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_CWBi")
 # Systemdf <- as.data.frame(SystemTableExcel)
 #
 # NBSDevdf <- as.data.frame(NBSDevExcelDevices)
@@ -41,7 +41,7 @@
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
 
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
-# DBI::dbWriteTable(con,'system_seg',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_CWBi',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 
@@ -54,7 +54,7 @@ excelFilePath <- "~/foobar/NICERExcel2.xlsx"
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 
-  Systemdf <- DBI::dbReadTable(con,'system_small', Systemdf, row.names=FALSE)
+  Systemdf <- DBI::dbReadTable(con,'system_CWBi', Systemdf, row.names=FALSE)
   drop <- c('row_names')
   Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 

@@ -64,6 +64,7 @@ con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db"
   loaddf <- loaddf[order(row.names(loaddf)), ]
 
   AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FALSE)
+  #AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)
   Absdf = AbdsfPG[,!(names(AbdsfPG) %in% drop)]
   Absdf <<- Absdf
 

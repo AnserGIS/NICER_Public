@@ -529,7 +529,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
-          browser("Cycle Loop Start")
+          #browser("Cycle Loop Start")
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
             #browser("Case Load Exists and Cycle > 0")
 
@@ -826,7 +826,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             Cycle <- Cycle - 1
           } # End Cycle Loop
           print(CaseLoadM)
-          browser("Cycle Done")
+          #browser("Cycle Done")
         } #End of Case Lood if
       }
 
@@ -873,11 +873,13 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
 
   #for each time step in tank1, for lead lcading in tank 1, call iTank with tanke name <- tank 2
   #Apply lag
-
+  #browser("TankMix Start")
   sourceTankIndex <- which(dfSysTanks$TankCol == sourceTankName)
   targetTankIndex <- which(dfSysTanks$TankCol == targetTankName)
 
-  # TANK 2 IS THE TARGET
+  if( (length(sourceTankIndex))+(length(targetTankIndex)) < 2) {} else {
+
+    # TANK 2 IS THE TARGET
 
   #
   # CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
@@ -995,6 +997,7 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
     #browser("CaseLoadIndex1 Loop Time Steps")
     CaseLoadMIndex1 <- CaseLoadMIndex1 + 1}
   #browser("End of TankMixer")
+  } # end of if both tanks exist
   return(dfSysTanks)
 
 }

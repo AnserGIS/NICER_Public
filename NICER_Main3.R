@@ -1425,32 +1425,32 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
   OutModel <- 0
   RecoveryModel <- 0
 
-
-  i <- 1
-  for (i in biModalVector) {
-
-    biModalList[i] <- i
-
-  }
-
-
-
-  OutModel <- 0
-  RecoveryModel <- 0
+#
+#   i <- 1
+#   for (i in biModalVector) {
+#
+#     biModalList[i] <- i
+#
+#   }
 
 
-  i <- 1
-  for (i in biModalVector) {
-
-    biModalList[i] <- i
-
-  }
+#
+#   OutModel <- 0
+#   RecoveryModel <- 0
+#
+#
+#   i <- 1
+#   for (i in biModalVector) {
+#
+#     biModalList[i] <- i
+#
+#   }
 
   i <- 2
-  while (i <= length(biModalList)) {
+  while (i <= length(biModalVector[[1]][])) {
 
-    if (biModalList[i-1] == "Clean") {
-      OutModel <- readRDS(textConnection(biModalList[i]))
+    if (biModalVector[[1]][i-1] == "Clean") {
+      OutModel <- readRDS(textConnection(biModalVector[[1]][i]))
 
 
 
@@ -1459,8 +1459,8 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
 
     }
 
-    if(biModalList[i-1] == "Recover") {
-      RecoveryModel <- readRDS(textConnection(biModalList[i]))
+    if(biModalVector[[1]][i-1] == "Recover") {
+      RecoveryModel <- readRDS(textConnection(biModalVector[[1]][i]))
 
     }
     i <- i+1

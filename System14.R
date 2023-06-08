@@ -365,7 +365,7 @@ System14.R.SystemRun <- function() {
 
 
       if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
-
+        browser("tank mix")
         sourceTankName <- sysRowName
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
 

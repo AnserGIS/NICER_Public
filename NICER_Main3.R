@@ -529,7 +529,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
-          #browser("Cycle Loop Start")
+          browser("Cycle Loop Start")
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
             #browser("Case Load Exists and Cycle > 0")
 
@@ -785,7 +785,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             # WORKING DRAFT
             if (NBSDevType == "CWBiModel.filter") {
 
-              browser("bimodal")
+              #browser("bimodal")
               loadExtract <- iCWetland.BiModal.Caller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep) ###CaseEnum, LoadEnum, loadingName, FlowIn, XPLStart)
 
 
@@ -826,7 +826,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             Cycle <- Cycle - 1
           } # End Cycle Loop
           print(CaseLoadM)
-          #browser("Cycle Done")
+          browser("Cycle Done")
         } #End of Case Lood if
       }
 
@@ -1197,7 +1197,7 @@ iGlm <- function(OutModel, CaesModeldf) {
 iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep) {
   TimeStep <- TimeStep
   #retrieve the model
-  browser('SegCaller')
+  #browser('SegCaller')
   #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
   #
    zz<-textConnection('tempConnection', 'wb')
@@ -1292,7 +1292,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
     #data.frame(Nitrates, Temperature, Coloids, FlowCapacityRatio, XPL)
 
     #CALL iSegmented
-    browser("segmented")
+    #browser("segmented")
 
 
 
@@ -1475,7 +1475,7 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
 
   p <-1
 
-  browser("peven")
+  #browser("peven")
   while (p <= length(loadingPatternlist)) {
 
 
@@ -1496,9 +1496,11 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
 
 
       XPLRecovered <- 0
-      browser("call seg from Bi")
+      #browser("call seg from Bi")
       ##### NB XPL Start is passed by value as 0, XPLEnd is passed by value from the pattern list.
-      XPLRecovered <- iSegmentedCaller(RecoveryModel, CaseEnum, LoadEnum, loadingName, 0, as.numeric(loadingPatternlist[[p+1]]), NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep)
+      #as.numeric(loadingPatternlist[[p+1]])) is the % of the total timestep that is this for part of the dry phase.
+
+      XPLRecovered <- iSegmentedCaller(RecoveryModel, CaseEnum, LoadEnum, loadingName, 0, as.numeric(loadingPatternlist[[p]]), NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep)
 
       XPLStart <- XPLEnd - XPLRecovered
       if (XPLStart < 0) {XPLStart <- 0}
@@ -1512,12 +1514,13 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
     } else {#Filter phase
 
 
-      browser(text= 'BiModalCaller')
+      #browser(text= 'BiModalCaller')
       tempSys <- 0
       tempSys <- dfSysTanks[SysTankCaseIndex,2]
       totVolInd <- length(tempSys[[1]][1,])
       totVol <- tempSys[[1]][TimeStep,totVolInd]
-      XPLEnd <- XPLStart + ((totVol/ 100) * as.numeric(loadingPatternlist[[p+1]])) #adust XPLEnd based on the % of the maximum inflow to be processed
+      XPLEnd <- XPLStart + ((totVol/ 100) * as.numeric(loadingPatternlist[[p]])) #adust XPLEnd based on the % of the maximum inflow to be processed
+      ##as.numeric(loadingPatternlist[[p+1]])) is the % of the total timestep that is this for part of the wet phase.
       #loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, SysTankCaseIndex, TimeStep)
       loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep)
 

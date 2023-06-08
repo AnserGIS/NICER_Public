@@ -34,7 +34,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   XPL <<- 0
   XPLStart <<- 0
   XPLEnd <<- 0
-
+  segConstantPercent <- TRUE  #!!!!!!!!!!!!!!!!!!!! HARD CODED MUST COME FROM NBS UNIT TABLE !!!!!!!!!!!!!!
 
 
   ################################### TANK SET UP ################################
@@ -1195,18 +1195,18 @@ iGlm <- function(OutModel, CaesModeldf) {
 }
 
 iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep) {
-
   TimeStep <- TimeStep
   #retrieve the model
   browser('SegCaller')
   #https://stackoverflow.com/questions/1395115/storing-r-objects-in-a-relational-database
-  #if (OutModel <- 0) {
+  #
    zz<-textConnection('tempConnection', 'wb')
 
    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
 
    if(is.na(TEXT)){loadExtract <- 0} else {
-     OutModel <- readRDS(textConnection(TEXT))
+
+     if (is.list(OutModel)) {} else { OutModel <- readRDS(textConnection(TEXT)) }
    #}
 
 
@@ -1281,6 +1281,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   #                                END hard coded Conditionals                         ###
   ########################################################################################
 
+  segConstantPercent <- TRUE #HARD CODE, NEEDS TO COME FROM NBS UNIT TABLE
   if (segConstantPercent == TRUE) { #Y return from isecgmented treated as a constant percent extraction
 
     Conditional_index <- grep("^XPL$", names(Conditions))
@@ -1401,7 +1402,7 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
   #If no recyling then then the inflow is divided by the number of cleaning phases, with output from each wet phase accumulated and mixed each time.
 
 
-  browser("CWBi")
+  #browser("CWBi")
   loadExtractAccumulator <- 0
   # Get the pattern of wetting and drying
 
@@ -1484,6 +1485,7 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
     p_even <- p[p_logical]
     p_even
 
+    # NOTE : OUTMODEL OVER RIDES SEGMENTED CALLER'S OWN MODEL GENERATION
     if (isTRUE(p_even != 0)) { #recovery phase
 
       #RECOVER PRECONDITIONS - only enter recover if conditions are met
@@ -1494,8 +1496,9 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
 
 
       XPLRecovered <- 0
-
-      XPLRecovered <- iSegmentedCaller(RecoveryModel, CaseEnum, LoadEnum, loadingName, 0, as.numeric(loadingPatternlist[[p+1]]))
+      browser("call seg from Bi")
+      ##### NB XPL Start is passed by value as 0, XPLEnd is passed by value from the pattern list.
+      XPLRecovered <- iSegmentedCaller(RecoveryModel, CaseEnum, LoadEnum, loadingName, 0, as.numeric(loadingPatternlist[[p+1]]), NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep)
 
       XPLStart <- XPLEnd - XPLRecovered
       if (XPLStart < 0) {XPLStart <- 0}
@@ -1510,8 +1513,13 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
 
 
       browser(text= 'BiModalCaller')
-      XPLEnd <- XPLStart + ((FlowIn/ 100) * as.numeric(loadingPatternlist[[p+1]])) #adust XPLEnd based on the % of the maximum inflow to be processed
-      loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd)
+      tempSys <- 0
+      tempSys <- dfSysTanks[SysTankCaseIndex,2]
+      totVolInd <- length(tempSys[[1]][1,])
+      totVol <- tempSys[[1]][TimeStep,totVolInd]
+      XPLEnd <- XPLStart + ((totVol/ 100) * as.numeric(loadingPatternlist[[p+1]])) #adust XPLEnd based on the % of the maximum inflow to be processed
+      #loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, SysTankCaseIndex, TimeStep)
+      loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, TimeStep)
 
       loadExtractAccumulator <- loadExtractAccumulator + loadExtract
 

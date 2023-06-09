@@ -59,13 +59,25 @@ System14.R.SystemRun <- function() {
   # Get the index range for loadings up to FlowRate
   #debug(System14.R.SystemRun)
 
-  #Get User Input on the loadings table
-  usrSystemTbl <- readline("Enter  System table name")
-  #browser(text = "User Enters System Table Break")
-  Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
-  Systemdf <<- Systemdf[,!(names(Systemdf) %in% drop)]
-  Systemdf <- Systemdf %>% drop_na(CaseName)
-  Systemdf <<- Systemdf
+  tryCatch({
+    #CodeSection1a
+    #Get User Input on the loadings table
+    usrSystemTbl <- readline("Enter  System table name")
+    #browser(text = "User Enters System Table Break")
+    Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
+    Systemdf <<- Systemdf[,!(names(Systemdf) %in% drop)]
+    Systemdf <- Systemdf %>% drop_na(CaseName)
+    Systemdf <<- Systemdf
+  }, error = function(e) {
+    # Custom error handling
+    message("The system table entered was not found. ", conditionMessage(e))
+    message("Developer's Details: System14.R.SystemRun, CodeSection1a")
+    stop()
+    # Add any additional error handling code as needed
+  })
+
+
+
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)

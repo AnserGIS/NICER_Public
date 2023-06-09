@@ -57,7 +57,7 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 System14.R.SystemRun <- function() {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
-  #debug(System14.R.SystemRun)
+  debug(System14.R.SystemRun)
 
   tryCatch({
     #CodeSection1a
@@ -77,7 +77,7 @@ System14.R.SystemRun <- function() {
   })
 
 
-
+#browser("loaddf")
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
   loadNames <- colnames(loaddf)
@@ -89,7 +89,7 @@ System14.R.SystemRun <- function() {
   CaseNames <- colnames(loaddf)
   CaseNames <- append(CaseNames, "TotalVolume")
   CaseNames <- CaseNames[FlowRateColIndex: (length(CaseNames))]
-  CaseNames <- append(CaseNames,"loadings")
+  #CaseNames <- append(CaseNames,"loadings")
 
   loadRows <- length(rownames(loaddf))
 
@@ -114,6 +114,7 @@ System14.R.SystemRun <- function() {
 
     if(grepl("Case", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {
       #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
+      #browser("CASE")
       PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
       SysP <- length(PeriodIndexSystemdf)
@@ -159,8 +160,13 @@ System14.R.SystemRun <- function() {
 
 
   systemdflooper <- systemdflooper + 1
+
+  if (systemdflooper > 196) {
+    browser("temp")
+  }
   }
   systemEndTime <- systemEndTime + as.integer(longestRetentionTime)
+
   systemEndTime <- systemEndTime + 1
 
 
@@ -219,6 +225,7 @@ System14.R.SystemRun <- function() {
   rownames(myDF[[1,2]]) <- rowPnames
 
   #Cbind CaseOutPut to myDF
+  browser("1")
   CaseOutPut <- cbind(myDF, CaseOutPutB)
   CaseOutPut[[1,2]][] <- NA #Format to read CaseOutPut CaseOutPut[[1,2]][CaseEnum,loadEnum]
 

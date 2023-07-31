@@ -1,14 +1,14 @@
-
 ############  DEPENDENCIES ######################################################
-  # install.packages("tidyverse")
-  # install.packages("dplyr")
-  # install.packages("textshape")
-  # install.packages("tidyverse")
-  # install.packages("tibble")
-  # install.packages("openxlsx2")
-  # install.packages("segmented")
-  # install.packages("Lm")
-  # install.packages("readxl")
+# install.packages("tidyverse")
+# install.packages("dplyr")
+# install.packages("textshape")
+# install.packages("tidyverse")
+# install.packages("tibble")
+# install.packages("openxlsx2")
+# install.packages("segmented")
+# install.packages("Lm")
+# install.packages("readxl")
+#install.packages("plumber")
 
 #################  lIBRARIES ####################################################
 # # #
@@ -82,29 +82,33 @@
 
 
 #### DEFAULT EXCEL FILE PATH #####################################################
-excelFilePath <- "~/foobar/NICERExcel2.xlsx"
+excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
 
 
 ####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
 
-  Systemdf <- DBI::dbReadTable(con,'system_CWBi', Systemdf, row.names=FALSE)
-  drop <- c('row_names')
-  Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 
-  loadingsPG <- DBI::dbReadTable(con,'loadingsnew_tbl', loadings_tbl, row.names=FALSE)
-  loaddf = loadingsPG[,!(names(loadingsPG) %in% drop)]
-  loaddf <- loaddf %>% drop_na(...1)
-  loaddf <- loaddf %>% remove_rownames %>% column_to_rownames("...1")
-  loaddf <- loaddf[order(row.names(loaddf)), ]
+Systemdf <- DBI::dbReadTable(con,'system_CWBi', Systemdf, row.names=FALSE)
+drop <- c('row_names')
+Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 
-  AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FALSE)
-  #AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)
-  Absdf = AbdsfPG[,!(names(AbdsfPG) %in% drop)]
-  Absdf <<- Absdf
+loadingsPG <- DBI::dbReadTable(con,'loadingsnew_tbl', loadings_tbl, row.names=FALSE)
 
-  BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
-  BiPRatioTable <- as.data.frame(BiPRatioTable)
+#browser("set up")
+loaddf = loadingsPG[,!(names(loadingsPG) %in% drop)]
+loaddf <- loaddf %>% drop_na(...1)
+loaddf <- loaddf %>% remove_rownames %>% column_to_rownames("...1")
+loaddf <- loaddf[order(row.names(loaddf)), ]
+
+AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FALSE)
+#AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)
+Absdf = AbdsfPG[,!(names(AbdsfPG) %in% drop)]
+Absdf <<- Absdf
+
+#BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
+#BiPRatioTable <- as.data.frame(BiPRatioTable)
+
 
 

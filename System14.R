@@ -54,15 +54,25 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 
 #############################Functions Calls ######################################
 
-System14.R.SystemRun <- function() {
+System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
   debug(System14.R.SystemRun)
 
   tryCatch({
-    #CodeSection1a
-    #Get User Input on the loadings table
-    usrSystemTbl <- readline("Enter  System table name")
+
+    if(is.null(usrSystemTbl)) {
+      #CodeSection1a
+      #Get User Input on the loadings table
+      usrSystemTbl <- readline("Enter  System table name")
+    }
+      else
+    {
+      usrSystemTbl <- usrSystemTbl
+      #browser("name supplied")
+      #stop()
+    }
+
     #browser(text = "User Enters System Table Break")
     Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
     Systemdf <<- Systemdf[,!(names(Systemdf) %in% drop)]

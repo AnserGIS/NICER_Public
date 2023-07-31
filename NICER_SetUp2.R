@@ -6,11 +6,14 @@
   # install.packages("tidyverse")
   # install.packages("tibble")
   # install.packages("openxlsx2")
+  # install.packages("segmented")
+  # install.packages("Lm")
   # install.packages("readxl")
 
 #################  lIBRARIES ####################################################
 # # #
 # library(tidyverse)
+# library(segmented)
 # library(dplyr)
 # library(textshape)
 # library(tibble)

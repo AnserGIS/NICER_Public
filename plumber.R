@@ -18,7 +18,7 @@ function(msg=""){
   list(msg = paste0("The message is: '", msg, "'"))
   print(msg)
   #browser("test")
-  System14.R.SystemRun(msg)
-  list(msg = paste0("NICER: Run Complete '", msg, "'"))
+  retmsg <- System14.R.SystemRun(msg)
+  list(msg = paste0("NICER: Run Complete on'",msg, retmsg, "'"))
 }
 

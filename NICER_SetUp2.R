@@ -178,8 +178,8 @@ if(pckgTest == ""){
 
 
 #### DEFAULT EXCEL FILE PATH #####################################################
-excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
-
+#excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
+excelFilePath <- "~/foobar/C_NICER/NICER_Output.xlsx"
 
 ####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 

@@ -555,7 +555,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEMP TEST!!!!!
 
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
-    browser("ReportAll")
+    #browser("ReportAll")
     warning(paste("If ReportAll..."))
     if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
@@ -588,7 +588,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
         browser("to Excel")
-        iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
+        msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }
 
@@ -614,7 +614,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   ##### CodeSection3  END For  each Row in the System Table  #################
   ##############################################################################
 
-
+ return(msg)
 }   #riggered by source on save. Runs NICER.
 
 ######################  Functions #################################################
@@ -644,6 +644,36 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #Write Excel file
 
   #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
+  browser("Excel")
+
+  workbookExists <- tryCatch({
+    wb <- loadWorkbook(fullPathName)
+    #cat("Workbook loaded successfully.\n")
+    1  # Set x to 0 if there's no error
+  }, error = function(err) {
+    #cat("Error occurred while loading the workbook:\n")
+    #cat(err$message, "\n")
+    0  # Set x to 1 if an error occurs
+  })
+
+  cat("Value of workbookExists:", workbookExists, "\n")
+
+
+  if(workbookExists == 0){
+    #Create Workbook
+
+    wb <- createWorkbook()
+    new_workbook_path <- "~/foobar/C_NICER/NICER_Output.xlsx"
+    saveWorkbook(wb, new_workbook_path)
+    warning(paste("Created New Workbook", excelFilePath, excelFileName))
+  }else{
+
+    workbookExists == 0
+  }
+
+
+  browser("Exce2")
+
 
   wb <- loadWorkbook(fullPathName)
   addWorksheet(wb, sheetName = tabName)
@@ -653,7 +683,9 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   close(wb)
 
 
-  browser("END")
+  #browser("END")
+  msg <- "Output Exported to Excel"
+  return(msg)
 }
 
 

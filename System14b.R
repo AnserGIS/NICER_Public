@@ -646,6 +646,13 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
 
   wb <- loadWorkbook(fullPathName)
+
+  if(is.null(wb)){
+  #create a workbook
+    wb <- createWorkbook()
+    new_workbook_path <- "c/NICER/NICER_Output.xlsx"
+    saveWorkbook(wb, new_workbook_path)
+  }
   addWorksheet(wb, sheetName = tabName)
   saveWorkbook(wb, fullPathName, overwrite = TRUE)
   writeData(wb, tabName, writedf)

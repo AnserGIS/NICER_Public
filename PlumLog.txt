@@ -1,6 +1,13 @@
 
 > pr$run("interactive", port=8004, host='0.0.0.0', docs = FALSE)
 [1] "system_small2"
+Called from: (function(msg=""){
+  list(msg = paste0("The message is: '", msg, "'"))
+  print(msg)
+  browser("test")
+  System14.R.SystemRun(msg)
+  list(msg = paste0("NICER: Run Complete '", msg, "'"))
+})(msg = "system_small2")
 [1] 0
 [1] 0
 [1] NA
@@ -10,7 +17,6 @@
 [1] 0
 [1] NA
 [1] NA
-Called from: System14.R.SystemRun(msg)
 [1] 0
 [1] 0
 [1] NA
@@ -29,8 +35,6 @@ Called from: System14.R.SystemRun(msg)
 [1] 116
 [1] 0
 [1] 0
-Called from: System14.R.SystemRun(msg)
-Called from: System14.R.SystemRun(msg)
 [1] 314.28
        COD BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
 P1   73.72 298  NA NA 10.5 NA 116 NA    NA       NA          80
@@ -135,14 +139,8 @@ P8     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
 P9     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
 P10    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
 P11    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
-Called from: System14.R.SystemRun(msg)
-Called from: System14.R.SystemRun(msg)
-Called from: System14.R.SystemRun(msg)
-Called from: System14.R.SystemRun(msg)
-  i    loadArray FlowRate Periods PulsePattern TimeUnit Temperature     Name Country Northing Easting
-1 1 262.288,....        0       1            0        0           1 Required    None       NA      NA
-  Projection TotalVolume        TankCol
-1         NA           0 Tank_Discharge
+  i    loadArray FlowRate Periods PulsePattern TimeUnit Temperature     Name Country Northing Easting Projection TotalVolume        TankCol
+1 1 262.288,....        0       1            0        0           1 Required    None       NA      NA         NA           0 Tank_Discharge
 [[1]]
         COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
 P1  262.288 126.65  NA NA 10.5 NA 116 NA    NA       NA         200
@@ -157,8 +155,6 @@ P9       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
 P10      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
 P11      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
 
-Called from: System14.R.SystemRun(msg)
-Called from: System14.R.SystemRun(msg)
 [1] "NICER Complete on System:  system_small2"
 [1] "Tank_Discharge"
 [[1]]
@@ -242,4 +238,9 @@ NULL
 
 Called from: System14.R.SystemRun(msg)
 Called from: System14.R.SystemRun(msg)
+Called from: iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, 
+    excelFilePath)
+Value of workbookExists: 0 
+Called from: iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, 
+    excelFilePath)
 <simpleError in UseMethod("close"): no applicable method for 'close' applied to an object of class "c('Workbook', 'envRefClass', '.environment', 'refClass', 'environment', 'refObject')">

@@ -8,7 +8,7 @@
 
 
 #This  code will read the NBS System table row by row and run the NBS System in the order
-#specified by the CaseName and Outout.to columns.
+#specified by the casename and Outout.to columns.
 
 #Connect to the CASE table in post gress and read each line in order,
 
@@ -22,7 +22,7 @@ source("NICER_SetUp2.R")
 
 
 #Hard Coded Variables and Switches
-
+#browser("API Test")
 FlowRateIn <- 1000
 FlowCapacity <- 1000
 
@@ -58,7 +58,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
   debug(System14.R.SystemRun)
-
+  testRun <- 0
   tryCatch({
 
     if(is.null(usrSystemTbl)) {
@@ -66,7 +66,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       #Get User Input on the loadings table
       usrSystemTbl <- readline("Enter  System table name")
     }
-      else
+    else
     {
       usrSystemTbl <- usrSystemTbl
       #browser("name supplied")
@@ -76,7 +76,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     #browser(text = "User Enters System Table Break")
     Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
     Systemdf <<- Systemdf[,!(names(Systemdf) %in% drop)]
-    Systemdf <- Systemdf %>% drop_na(CaseName)
+    Systemdf <- Systemdf %>% drop_na(casename)
     Systemdf <<- Systemdf
   }, error = function(e) {
     # Custom error handling
@@ -86,24 +86,25 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     # Add any additional error handling code as needed
   })
 
+  warning(paste("Proceeding with system", usrSystemTbl))
 
-#browser("loaddf")
+  #browser("loaddf")
 
-  FlowRateColIndex <- grep("FlowRate", colnames(loaddf))
+  FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
   loadNames <- loadNames[1:FlowRateColIndex-1]
   loadNames <- append(loadNames, "FlowRate")
   loadNames <- append(loadNames, "TotalVolume")
   loadNameLength <- length(loadNames)
 
-  CaseNames <- colnames(loaddf)
-  CaseNames <- append(CaseNames, "TotalVolume")
-  CaseNames <- CaseNames[FlowRateColIndex: (length(CaseNames))]
-  #CaseNames <- append(CaseNames,"loadings")
+  casenames <- colnames(loaddf)
+  casenames <- append(casenames, "TotalVolume")
+  casenames <- casenames[FlowRateColIndex: (length(casenames))]
+  #casenames <- append(casenames,"loadings")
 
   loadRows <- length(rownames(loaddf))
 
-  tryCatch({  #Try Catch Code Section 1
+  # tryCatch({  #Try Catch Code Section 1
 
   ##############################################################################
   ##### CodeSection1  START Get the maximum number of time steps #############
@@ -119,19 +120,19 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   #browser("calculate system end time")
   while (systemdflooper < length(Systemdf[,1])) {
+    #browser("while systemdf")
+    #If the row is a case
 
-  #If the row is a case
-
-    if(grepl("Case", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {
+    if(grepl("Case", Systemdf$casename[systemdflooper], ignore.case = TRUE)) { # fixed=TRUE,
       #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
       #browser("CASE")
       PeriodIndexSystemdf <- 0
-      PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
+      PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf), ignore.case = TRUE)
       SysP <- length(PeriodIndexSystemdf)
       if(SysP == 0) {
         #There is no periods field in the System so look for the highest value in the used Cases
-        PeriodIndexLoaddf <- grep("Period", colnames(loaddf))
-        CaseIndex <- which(rownames(loaddf) == Systemdf$CaseName[systemdflooper])
+        PeriodIndexLoaddf <- grep("Period", colnames(loaddf), ignore.case = TRUE)
+        CaseIndex <- which(rownames(loaddf) == Systemdf$casename[systemdflooper])
         NumberofPeriodsloaddf <-  as.integer(loaddf[CaseIndex, PeriodIndexLoaddf])
         if ((as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf) > systemEndTime) {systemEndTime <- (as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf)}
 
@@ -146,19 +147,19 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
 
-    # Check of the row is an NBS and what its retentioan timxe is
+      # Check of the row is an NBS and what its retentioan timxe is
 
-    #if(grepl("Case", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {} else {
+      #if(grepl("Case", Systemdf$casename[systemdflooper] , fixed=TRUE)) {} else {
 
-      if(grepl("Tank", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {} else {
+      if(grepl("Tank", Systemdf$casename[systemdflooper] , ignore.case = TRUE)) {} else {#fixed=TRUE,
 
-        if(grepl("Report", Systemdf$CaseName[systemdflooper] , fixed=TRUE)) {
+        if(grepl("Report", Systemdf$casename[systemdflooper], ignore.case = TRUE)) {#fixed=TRUE,
 
           #browser("Report")
         } else {
           #The ron must be an NBS, so get its retention time
-          NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf))
-          NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$NBSDeviceID[systemdflooper])
+          NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
+          NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbsdeviceid[systemdflooper])
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
 
         }
@@ -169,12 +170,13 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     }
 
 
-  systemdflooper <- systemdflooper + 1
+    systemdflooper <- systemdflooper + 1
 
-  if (systemdflooper > 196) {
-    browser("temp")
+    if (systemdflooper > 196) {
+      #browser("temp")
+    }
   }
-  }
+  #browser("set end time")
   systemEndTime <- systemEndTime + as.integer(longestRetentionTime)
 
   systemEndTime <- systemEndTime + 1
@@ -188,18 +190,18 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   ######################## END - Get the maximum number of time steps ##########
   ##############################################################################
 
-  }, error = function(e) {
-    # Custom error handling
-    message("NICER was unable to determine System End Time. Check that the System Table has a field called 'Periods', if not the field 'Period' in the case table is used. All Cases must have values one of these. Also check that any NBS in the system have a retention time", conditionMessage(e))
-    message("Developer's Details: System14.R.SystemRun, CodeSection1")
-    stop()
-    # Add any additional error handling code as needed
-  })
+  # }, error = function(e) {
+  #   # Custom error handling
+  #   message("NICER was unable to determine System End Time. Check that the System Table has a field called 'Periods', if not the field 'Period' in the case table is used. All Cases must have values one of these. Also check that any NBS in the system have a retention time", conditionMessage(e))
+  #   message("Developer's Details: System14.R.SystemRun, CodeSection1")
+  #   stop()
+  #   # Add any additional error handling code as needed
+  # })
 
   #End Try Catch Code Section 1 ##################################################
 
 
-  tryCatch({  #Try Catch Code Section 2
+  #tryCatch({  #Try Catch Code Section 2
 
   ##############################################################################
   ##### CodeSection2  START Build the Case Output Table Template ###############
@@ -217,9 +219,9 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   rowPnames <- c(t(outer(loadP, loadN, paste, sep = "")))
   rowPnames <- rowPnames[1:systemEndTime]
 
-  loadCols <- length(CaseNames)
+  loadCols <- length(casenames)
   rnames <-rownames(loaddf)
-  CaseOutPutB <- array(c(0),dim=c(loadRows, loadCols),dimnames= list(rnames, CaseNames)) #net loadings after 1 case of X time steps period
+  CaseOutPutB <- array(c(0),dim=c(loadRows, loadCols),dimnames= list(rnames, casenames)) #net loadings after 1 case of X time steps period
   CaseOutPutB <- as.data.frame(CaseOutPutB)
 
   myDFSize <- loadRows * loadNameLength
@@ -235,7 +237,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   rownames(myDF[[1,2]]) <- rowPnames
 
   #Cbind CaseOutPut to myDF
-  browser("1")
+  #browser("1")
   CaseOutPut <- cbind(myDF, CaseOutPutB)
   CaseOutPut[[1,2]][] <- NA #Format to read CaseOutPut CaseOutPut[[1,2]][CaseEnum,loadEnum]
 
@@ -264,13 +266,13 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   ##############################################################################
 
 
-  }, error = function(e2) {
-    # Custom error handling
-    message("NICER was unable to build the case output table. Check all loading names in loadings table are valid", conditionMessage(e2))
-    message("Developer's Details: System14.R.SystemRun, CodeSection2")
-    stop()
-    # Add any additional error handling code as needed
-  })
+  # }, error = function(e2) {
+  #   # Custom error handling
+  #   message("NICER was unable to build the case output table. Check all loading names in loadings table are valid", conditionMessage(e2))
+  #   message("Developer's Details: System14.R.SystemRun, CodeSection2")
+  #   stop()
+  #   # Add any additional error handling code as needed
+  # })
 
   #End tryCatch codesection2
 
@@ -288,9 +290,9 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     reportCheck <- FALSE
 
-    systemTypeIndex <- grep("^CaseName$", colnames(Systemdf), ignore.case = TRUE)
+    systemTypeIndex <- grep("^casename$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
-    testforCase <- grepl("^Case$", iSysRow[systemTypeIndex])
+    testforCase <- grepl("^Case$", iSysRow[systemTypeIndex], ignore.case = TRUE)
     # if(sysRowInt == 98) {
     #   #browser("system table row")
     # }
@@ -311,23 +313,23 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       # IF the  row is a case,
       # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
       sysRowName <- paste("^", sysRowName, "$", sep= "")
-      CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE)
+      CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE, ignore.case = TRUE)
 
       if(length(CaseEnum)< 1){
         CaseEnum <- 0
-        browser("CaseEnum")
+        #browser("CaseEnum")
       }
 
       PeriodIndexSystemdf <- 0
-      PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf))
-      TimeStartIndexSystemdf <- grep("time_start", colnames(Systemdf))
+      PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf), ignore.case = TRUE)
+      TimeStartIndexSystemdf <- grep("time_start", colnames(Systemdf), ignore.case = TRUE)
 
-      PeriodIndexLoaddf <- grep("Period", colnames(loaddf))
+      PeriodIndexLoaddf <- grep("Period", colnames(loaddf), ignore.case = TRUE)
       TimeStart <- as.integer(Systemdf[sysRowIndex, TimeStartIndexSystemdf])
       #browser("periods")
       SysP <- length(PeriodIndexSystemdf)
       if(SysP == 0) {NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])} else {
-          NumberofPeriodsloaddf <-  as.integer(Systemdf[sysRowInt, PeriodIndexSystemdf])
+        NumberofPeriodsloaddf <-  as.integer(Systemdf[sysRowInt, PeriodIndexSystemdf])
       }
 
       #NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
@@ -345,8 +347,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
+
+        warning(paste("Proceeding with Timestep", TimeStep))
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf, sysRowInt)
         dfSysTanks <- CaseOut
+        testRun <- "CaseOut"
 
         #browser(text = "time step done")
 
@@ -387,14 +392,17 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       # IF Output to is another tank
       #Get the NBS Device
       #browser(text = "Get NBS Device for Tank")
-      NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
+
+
+      NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
       NBSDeviceName <- Systemdf[sysRowIndex, NBSDeviceNameIndex] #Get the Name of the NBS which should receive the effluent
       #NBSDevice = subset(Absdf, nbs_device_id == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
       NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
 
       if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
-        browser("tank mix")
+        warning(paste("Proceeding with Tank", NBSDeviceName))
+        #browser("tank mix")
         sourceTankName <- sysRowName
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
 
@@ -413,7 +421,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       } else if (grepl("^Report", NBSDeviceName, ignore.case = TRUE)) {
         #report only the contents of this tank
         #browser("report1")
-
+        warning(paste("Proceeding with report for", NBSDeviceName))
         printRowIndex <- which(dfSysTanks$TankCol == sysRowName)
         print(dfSysTanks[printRowIndex,])
         print(dfSysTanks['loadArray'][printRowIndex,1])
@@ -424,9 +432,9 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
         #Find the NBS Device ID from the DeviceName
         #browser("to NBS")
-
-        SystemdfDeviceNameIndex <-  which(Systemdf$CaseName == NBSDeviceName)
-        NBSDeviceName <- Systemdf$NBSDeviceID[SystemdfDeviceNameIndex]
+        warning(paste("Proceeding with NBS", NBSDeviceName))
+        SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
+        NBSDeviceName <- Systemdf$nbsdeviceid[SystemdfDeviceNameIndex]
         NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
 
@@ -436,7 +444,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         ## PRocess a Tank into the NBS and and overflow tank ########################
         #browser("run Tank")
         #FIND THE TANK IN DF SYSTEM TANKS
-        CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks))
+        CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks), ignore.case = TRUE)
         CaseTank = subset(dfSysTanks, TankCol == sysRowName)
         SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
 
@@ -450,12 +458,12 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
         # #Get the NBS Device
         # #browser(text = "Get NBS Device for Tank")
-        # NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
+        # NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf))
         # NBSDeviceName <- Systemdf[sysRowIndex, NBSDeviceNameIndex] #Get the Name of the NBS which should receive the effluent
         # ##NBSDevice = subset(Absdf, nbs_device_id == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
         # NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
-        NBSDeviceOutputTo <- Systemdf$Overflow[SystemdfDeviceNameIndex ]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
+        NBSDeviceOutputTo <- Systemdf$overflow[SystemdfDeviceNameIndex ]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
         NBSSystemdfIndex <- sysRowInt+1
 
         TimeStop <- TimeStart + NumberofPeriodsloaddf
@@ -466,7 +474,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
           # CALL Main TANK HANDLER
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-           #browser("Impact")
+          #browser("Impact")
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
@@ -496,8 +504,8 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         Vol1 <- 0
         LoadEnum <- 1
         #browser("Update dfSystanks from NBS")
-        tankNameIndex <- which(Systemdf$CaseName == Systemdf$Output.to[sysRowInt])
-        tankName <- Systemdf$Output.to[tankNameIndex]
+        tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
+        tankName <- Systemdf$output_to[tankNameIndex]
 
         dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
         dfSysTanks <- dfSysTanksNBSOUT
@@ -529,7 +537,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         #
 
 
-
+      TestRun <- "NBSOut"
       } # SEND TO NBS
 
 
@@ -540,13 +548,19 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     }
     #browser("temp")
-    NBSDeviceNameIndex <- grep("Output.to", colnames(Systemdf))
-    NBSDeviceName <- Systemdf$Output.to[sysRowIndex]
+    NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
+    NBSDeviceName <- Systemdf$output_to[sysRowIndex]
+
+    #browser("Test1")
+    TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEMP TEST!!!!!
 
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
-    if (grepl("^ReportAll", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE))
-      {
+    browser("ReportAll")
+    warning(paste("If ReportAll..."))
+    if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
+    {
       #browser("temp")
+      warning(paste("Proceeding with ReportAll"))
       messageStr <- "NICER Complete on System: "
       messageStrAll <- paste(messageStr, usrSystemTbl)
       print(messageStrAll)
@@ -561,9 +575,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
       }
+
+
       ############################# TEMP REPORT ##############################
       ########################################################################
-      #browser("report")
+      browser("report")
       ReportNameStart <- "System_Discharge_"
       ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 
@@ -571,8 +587,9 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       tabName <- ReportNameAll
 
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-        #browser("to Excel")
+        browser("to Excel")
         iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
+        warning(paste("Reported to Excel", NBSDeviceName))
       }
 
 
@@ -602,7 +619,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 ######################  Functions #################################################
 
-System14.R.SystemRun()  # For calling function from source. #
+#System14.R.SystemRun()  # For calling function from source. #
 
 iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
 
@@ -610,7 +627,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #write.xlsx(your_dataframe, "test.xlsx", sheetName="New_Sheet", append=TRUE)
 
   tempPath <- readline("Enter Excel File Path (or type 'd' for default:")
-
+  warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
   if(tempPath == "d"){} else {excelFilePath <- tempPath}
 
   fullPathName <- paste0(excelFileName, excelFilePath)
@@ -623,7 +640,18 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
 
   tank1CaseLoadM <- sourceTank[[1]]
   writedf <- as.data.frame(tank1CaseLoadM)
-  write.xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE)
+
+  #Write Excel file
+
+  #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
+
+  wb <- loadWorkbook(fullPathName)
+  addWorksheet(wb, sheetName = tabName)
+  saveWorkbook(wb, fullPathName, overwrite = TRUE)
+  writeData(wb, tabName, writedf)
+  saveWorkbook(wb, fullPathName, overwrite = TRUE)
+  close(wb)
+
 
   browser("END")
 }

@@ -1,0 +1,245 @@
+
+> pr$run("interactive", port=8004, host='0.0.0.0', docs = FALSE)
+[1] "system_small2"
+[1] 0
+[1] 0
+[1] NA
+[1] NA
+[1] 0
+[1] NA
+[1] 0
+[1] NA
+[1] NA
+Called from: System14.R.SystemRun(msg)
+[1] 0
+[1] 0
+[1] NA
+[1] NA
+[1] 0
+[1] NA
+[1] 0
+[1] NA
+[1] NA
+[1] 388
+[1] 298
+[1] 0
+[1] 0
+[1] 10.5
+[1] 0
+[1] 116
+[1] 0
+[1] 0
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+[1] 314.28
+       COD BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1   73.72 298  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  388.00 298   0  0 10.5  0 116  0     0       NA          80
+P3      NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4      NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5      NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6      NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7      NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8      NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9      NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10     NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11     NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+[1] 274.16
+       COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1   73.72  23.84  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  388.00 298.00   0  0 10.5  0 116  0     0       NA          80
+P3      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+[1] 0
+       COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1   73.72  23.84  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  388.00 298.00   0  0 10.5  0 116  0     0       NA          80
+P3      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+[1] 0
+       COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1   73.72  23.84  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  388.00 298.00   0  0 10.5  0 116  0     0       NA          80
+P3      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+[1] 314.28
+      COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  73.72  23.84  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  73.72 298.00   0  0 10.5  0 116  0     0       NA          80
+P3     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9     NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10    NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11    NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+[1] 274.16
+      COD   BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  73.72 23.84  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  73.72 23.84   0  0 10.5  0 116  0     0       NA          80
+P3     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+[1] 0
+      COD   BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  73.72 23.84  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  73.72 23.84   0  0 10.5  0 116  0     0       NA          80
+P3     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+[1] 0
+      COD   BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  73.72 23.84  NA NA 10.5 NA 116 NA    NA       NA          80
+P2  73.72 23.84   0  0 10.5  0 116  0     0       NA          80
+P3     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9     NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11    NA    NA  NA NA   NA NA  NA NA    NA       NA          NA
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+  i    loadArray FlowRate Periods PulsePattern TimeUnit Temperature     Name Country Northing Easting
+1 1 262.288,....        0       1            0        0           1 Required    None       NA      NA
+  Projection TotalVolume        TankCol
+1         NA           0 Tank_Discharge
+[[1]]
+        COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  262.288 126.65  NA NA 10.5 NA 116 NA    NA       NA         200
+P2  262.288 126.65   0  0 10.5  0 116  0     0       NA         200
+P3       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+[1] "NICER Complete on System:  system_small2"
+[1] "Tank_Discharge"
+[[1]]
+        COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  262.288 126.65  NA NA 10.5 NA 116 NA    NA       NA         200
+P2  262.288 126.65   0  0 10.5  0 116  0     0       NA         200
+P3       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+
+[1] "TankC1"
+[[1]]
+    COD BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  388 298  NA NA 10.5 NA 116 NA    NA       NA         200
+P2  388 298   0  0 10.5  0 116  0     0       NA         200
+P3   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10  NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11  NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+
+[1] "TankHF1a_overflow"
+[[1]]
+    COD BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  388 298  NA NA 10.5 NA 116 NA    NA       NA         120
+P2  388 298   0  0 10.5  0 116  0     0       NA         120
+P3   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9   NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10  NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11  NA  NA  NA NA   NA NA  NA NA    NA       NA          NA
+
+[1] "TankHF1a"
+[[1]]
+        COD    BOD NH4 FC   TP AS TSS TN Ecoli FlowRate TotalVolume
+P1  262.288 126.65  NA NA 10.5 NA 116 NA    NA       NA         200
+P2  262.288 126.65   0  0 10.5  0 116  0     0       NA         200
+P3       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P4       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P5       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P6       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P7       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P8       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P9       NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P10      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+P11      NA     NA  NA NA   NA NA  NA NA    NA       NA          NA
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+<simpleError in UseMethod("close"): no applicable method for 'close' applied to an object of class "c('Workbook', 'envRefClass', '.environment', 'refClass', 'environment', 'refObject')">

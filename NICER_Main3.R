@@ -64,7 +64,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     #lastTankSubIndex <- grep("^subTankCol$", colnames(dfSysTanks))
 
     #dfSysTanksIndex <- nrow(dfSysTanks)
-    CaseSysTankNameIndex <- grep("Output.to", colnames(Systemdf))
+    CaseSysTankNameIndex <- grep("Output.to", colnames(Systemdf), ignore.case = TRUE)
     CaseSysTankName <- Systemdf[sysRowInt, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
 
 
@@ -73,14 +73,14 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     lastTank = subset(dfSysTanks, TankCol == CaseSysTankName)
     lastTankRowIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
 
-    aTankTotVolIndex <- grep("^TotalVolume$", colnames(lastTank))
+    aTankTotVolIndex <- grep("^TotalVolume$", colnames(lastTank), ignore.case = TRUE)
 
     aTankVol <- lastTank[1, aTankTotVolIndex]
 
     #Check available volume in lastTank
     AddFromaTank <- 0
 
-    FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker))
+    FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker), ignore.case = TRUE)
     #browser("Case Independence")
 
 
@@ -113,8 +113,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
         dfSysTanks[[lastTankRowIndex,2]][TimeStep, LoadEnum] <- mixedLoading
         templist <-  colnames(dfSysTanks[[1,2]])
-        aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
-        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
+        aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), ignore.case = TRUE)
+        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
 
 
         # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
@@ -157,7 +157,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         dfSysTanks[[CaseOutTankIndex,2]][TimeStep, LoadEnum] <- Load1
         templist <-  colnames(dfSysTanks[[1,2]])
         aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
-        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
+        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
 
 
         # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
@@ -196,17 +196,17 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
 
   #Find ther NBS absraction infor for the NBSDevice for this CASE
-  loadNBSDevIndex <- grep("NBSDeviceID", colnames(Systemdf))
+  loadNBSDevIndex <- grep("NBSDeviceID", colnames(Systemdf), ignore.case = TRUE)
   NBSDeviceID <- Systemdf[sysRowInt,loadNBSDevIndex]
-  NBSDeviceIndex <- grep(NBSDeviceID, rownames(Absdf))
+  NBSDeviceIndex <- grep(NBSDeviceID, rownames(Absdf), ignore.case = TRUE)
 
 
   #Get the flow capacity for the NBSDe
-  NBSDeviceCapacityIndex <- grep("CAPACITY", colnames(Absdf))
+  NBSDeviceCapacityIndex <- grep("CAPACITY", colnames(Absdf), ignore.case = TRUE)
   FlowCapacity <- as.numeric(Absdf[NBSDeviceIndex, NBSDeviceCapacityIndex])
 
   #Get the NBSDeviceType
-  NBSDeviceTypeIndex <- grep("DeviceType", colnames(Absdf))
+  NBSDeviceTypeIndex <- grep("DeviceType", colnames(Absdf), ignore.case = TRUE)
   NBSDevType <- Absdf[NBSDeviceIndex, NBSDeviceTypeIndex]
 
 
@@ -282,7 +282,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
   #browser("FlowRate Grepper")
-  FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM))
+  FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
   Absdf <- Absdf1
   Systedf1 <- Systemdf
@@ -295,7 +295,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   Cycle <- 1 #Take this from System Table  TODO
 
   #GET THE NBSDev
-  AbsdfDevTypeIndex <- grep("^DeviceType$", colnames(Absdf))
+  AbsdfDevTypeIndex <- grep("^DeviceType$", colnames(Absdf), ignore.case = TRUE)
   NBSDevType <- Absdf[NBSDeviceIndex, AbsdfDevTypeIndex]
 
   #Handle Overflow
@@ -304,7 +304,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #Get the capacity of the NBS
   #browser("NBS Capacity")
-  AbsdfCapacityIndex <- grep("^CAPACITY$", colnames(Absdf))
+  AbsdfCapacityIndex <- grep("^CAPACITY$", colnames(Absdf), ignore.case = TRUE)
   NBSCapacity <- Absdf[NBSDeviceIndex, AbsdfCapacityIndex]
   NBSCapacity <- as.numeric(NBSCapacity)
   if(length(NBSCapacity)==0) {NBSCapacity <- 1000000000}
@@ -324,7 +324,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   Load1 <- 0
   Vol1 <- 0
 
-  CaseLoadMTotVolIndex <- grep("^TotalVolume$", colnames(CaseLoadM))
+  CaseLoadMTotVolIndex <- grep("^TotalVolume$", colnames(CaseLoadM), ignore.case = TRUE)
 
 
   CaseLoadMIndex1 <- 1
@@ -410,8 +410,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                   #browser("start Load Loop for overflow tank")
                   dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
                   templist <-  colnames(dfSysTanks[[1,2]])
-                  aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
-                  aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
+                  aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), ignore.case = TRUE)
+                  aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
 
                   Vol2  <- dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1, aTankmyDFTotVolIndex]
                   dfSysTanks <- dfSysTanksPlusoverflow
@@ -540,7 +540,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               #Check Select if the laod is a simple, range or errormargin.
 
-              if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
+              if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #calculate a random number from normal distribution within the range, then randomly add or minus  this
 
                 #Parse the string into mean and max-min
@@ -557,7 +557,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                 loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsValRand)
 
-              } else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
+              } else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a random value in the range.
 
                 testString <- "80:90"
@@ -569,7 +569,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                 loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsValRand)
 
-              } else if(grepl("&", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE)) {
+              } else if(grepl("&", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 # Assume the second term is the actual standard deviation
                 testString <- "80&20.1"
 
@@ -626,13 +626,13 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                   ConditionName <- names(Conditions)[i]
                   #Conditional_index <- grep(ConditionName, colnames(loaddf))
-                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks))
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks), ignore.case = TRUE)
 
                   #If the name is found in dfSystanks main use that
                   if(length(Conditional_index) > 0) {
                     Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
                   } else {#else search the loadings matrix
-                    Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]))
+                    Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]), ignore.case = TRUE)
                     if(length(Conditional_index) > 0) {
                       Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
                     } else {message("Equation Parameter Not Found. Please Check the loadings Table")}
@@ -649,13 +649,13 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 ########################################################################################
 
                 if (ConditionName == "FlowCapacityRatio") {
-                  Conditional_index <- grep("FlowRate", colnames(loaddf))
+                  Conditional_index <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
                   FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
 
-                  Conditional_index <- grep("CAPACITY", colnames(Absdf))
+                  Conditional_index <- grep("CAPACITY", colnames(Absdf), ignore.case = TRUE)
                   CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
                   CapacityR <- as.numeric(CapacityR)
-                  Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+                  Conditional_index <- grep("FlowCapacityRatio", names(Conditions), ignore.case = TRUE)
                   browser("Conditions Check")
                   Conditions[Conditional_index] <- FlowR/CapacityR
                 }
@@ -716,13 +716,13 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                   ConditionName <- names(Conditions)[i]
                   #Conditional_index <- grep(ConditionName, colnames(loaddf))
-                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks))
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks), ignore.case = TRUE)
 
                   #If the name is found in dfSystanks main use that
                   if(length(Conditional_index) > 0) {
                     Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
                   } else {#else search the loadings matrix
-                    Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]))
+                    Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]), ignore.case = TRUE)
                     if(length(Conditional_index) > 0) {
                       Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
                     } else {message("Equation Parameter Not Found. Please Check the loadings Table")}
@@ -739,13 +739,13 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 ########################################################################################
 
                 if (ConditionName == "FlowCapacityRatio") {
-                  Conditional_index <- grep("FlowRate", colnames(loaddf))
+                  Conditional_index <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
                   FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
 
-                  Conditional_index <- grep("CAPACITY", colnames(Absdf))
+                  Conditional_index <- grep("CAPACITY", colnames(Absdf), ignore.case = TRUE)
                   CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
                   CapacityR <- as.numeric(CapacityR)
-                  Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+                  Conditional_index <- grep("FlowCapacityRatio", names(Conditions), ignore.case = TRUE)
                   browser("Conditions Check")
                   Conditions[Conditional_index] <- FlowR/CapacityR
                 }
@@ -897,7 +897,7 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
   tank1CaseLoadM <- sourceTank[[1]]
   #tank2CaseLoadM <- tank2[[1]]
 
-  CaseLoadMTotVolIndex <- grep("^TotalVolume$", colnames(tank1CaseLoadM))
+  CaseLoadMTotVolIndex <- grep("^TotalVolume$", colnames(tank1CaseLoadM), ignore.case = TRUE)
 
   CaseLoadMIndex1 <- 1
   CaseLoadMIndex2 <- 1
@@ -1011,7 +1011,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
   aTank = subset(dfSysTanks, TankCol == tankName)
 
 
-  TankColIndex <- grep("TankCol", colnames(dfSysTanks))
+  TankColIndex <- grep("TankCol", colnames(dfSysTanks), ignore.case = TRUE)
   Load1b <- Load1
   Vol1b <- Vol1
   TimeStepB <- TimeStep
@@ -1048,7 +1048,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
     Vol1 <- Vol1# loadTracker[CaseEnum, FlowRateIndex]
     Load1 <- Load1
 
-    dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks[[1,2]])) #Get Colum Index #
+    dfSysTotVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks[[1,2]]), ignore.case = TRUE) #Get Colum Index #
 
 
 
@@ -1074,8 +1074,8 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
     # Update SysTank
     dfSysTanks[[dfSysTanksIndex,2]][TimeStep, LoadEnum] <- MixedLoad
     templist <-  colnames(dfSysTanks[[1,2]])
-    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
-    aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
+    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), ignore.case = TRUE)
+    aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
 
     # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
     #the flow rate from the new case..
@@ -1095,12 +1095,12 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
   #copy the non loading Case data into the Tank
   #browser("Update Tank with non loading case parameters")
-  loadColFRI <- grep("^FlowRate$", colnames(loaddf))
+  loadColFRI <- grep("^FlowRate$", colnames(loaddf), ignore.case = TRUE)
 
   loadColIndex <- loadColFRI + 1
   while(loadColIndex <= (length(loaddf))) {
     loadColName <- colnames(loaddf[loadColIndex])
-    dfSysTanksColIndex <- grep(loadColName, colnames(dfSysTanks))
+    dfSysTanksColIndex <- grep(loadColName, colnames(dfSysTanks), ignore.case = TRUE)
 
     #Check for inconsistent case parameters
 
@@ -1234,19 +1234,19 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   #loop over each condition and get its value from the SYSTEM TABLE table.
   # THIS CANNOT BE SET PER CASE AS MUTLIPLE CASES MAY BE COMBINED.
   Conditional_index <- 0
-  lastCondition_index <- (grep("^U1", names(Conditions))) - 1
+  lastCondition_index <- (grep("^U1", names(Conditions), ignore.case = TRUE)) - 1
   #browser("segmented")
   for (i in 2: length(Conditions)) {
 
     ConditionName <- names(Conditions)[i]
     #Conditional_index <- grep(ConditionName, colnames(loaddf))
-    Conditional_index <- grep(ConditionName, colnames(dfSysTanks))
+    Conditional_index <- grep(ConditionName, colnames(dfSysTanks), ignore.case = TRUE)
 
     #If the name is found in dfSystanks main use that
     if(length(Conditional_index) > 0) {
       Conditions[i] <- dfSysTanks[SysTankCaseIndex, Conditional_index]
     } else {#else search the loadings matrix
-      Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]))
+      Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1,2]]), ignore.case = TRUE)
       if(length(Conditional_index) > 0) {
         Conditions[i] <- dfSysTanks[[SysTankCaseIndex,2]][TimeStep,Conditional_index]
       } else {message("Equation Parameter Not Found. Please Check the loadings Table")}
@@ -1269,13 +1269,13 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   ########################################################################################
 
   if (ConditionName == "FlowCapacityRatio") {
-    Conditional_index <- grep("FlowRate", colnames(loaddf))
+    Conditional_index <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
     FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
 
-    Conditional_index <- grep("CAPACITY", colnames(Absdf))
+    Conditional_index <- grep("CAPACITY", colnames(Absdf), ignore.case = TRUE)
     CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
     CapacityR <- as.numeric(CapacityR)
-    Conditional_index <- grep("FlowCapacityRatio", names(Conditions))
+    Conditional_index <- grep("FlowCapacityRatio", names(Conditions), ignore.case = TRUE)
     browser("Conditions Check")
     Conditions[Conditional_index] <- FlowR/CapacityR
   }
@@ -1287,7 +1287,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   segConstantPercent <- TRUE #HARD CODE, NEEDS TO COME FROM NBS UNIT TABLE
   if (segConstantPercent == TRUE) { #Y return from isecgmented treated as a constant percent extraction
 
-    Conditional_index <- grep("^XPL$", names(Conditions))
+    Conditional_index <- grep("^XPL$", names(Conditions), ignore.case = TRUE)
     Conditions[Conditional_index] <- XPL
     CaseModeldf <<- data.frame(as.list(Conditions))
     OutModel <<- OutModel
@@ -1343,14 +1343,14 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
 
       #caclular segStart by passing XLBreakPointsSorted[i] as XPL
 
-      Conditional_index <- grep("XPL", names(Conditions))
+      Conditional_index <- grep("XPL", names(Conditions), ignore.case = TRUE)
       Conditions[Conditional_index] <- XPLBreakPointsSorted[i]
       CaseModeldf <- data.frame(as.list(Conditions))
 
       segStartY <- iSegmented(OutModel, CaseModeldf)
       i = i+1
       #caclulate segEnd by passing XLBreakPointsSorted[i] as XPL
-      Conditional_index <- grep("XPL", names(Conditions))
+      Conditional_index <- grep("XPL", names(Conditions), ignore.case = TRUE)
       Conditions[Conditional_index] <- XPLBreakPointsSorted[i]
       CaseModeldf <- data.frame(as.list(Conditions))
       segEndY <- iSegmented(OutModel, CaseModeldf)

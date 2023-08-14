@@ -1,6 +1,14 @@
+############  SET UP NICER #####################################################
+
+#Disable Warnings During Set Up
+
+oldw <- getOption("warn")
+options(warn = -1)
+on.exit(options(warn = oldw))
+
+
 ############  DEPENDENCIES ######################################################
-# install.packages("tidyverse")
-# install.packages("dplyr")
+
 # install.packages("textshape")
 # install.packages("tidyverse")
 # install.packages("tibble")
@@ -11,17 +19,103 @@
 #install.packages("plumber")
 
 #################  lIBRARIES ####################################################
-# # #
-# library(tidyverse)
+# Check if dependencies need to be installed and run library
+## NB Plumber in installed when the image is created.
+#browser("packageTest")
+pckgTest <- system.file(package='tidyverse')
+if(pckgTest == ""){
+  install.packages("tidyverse")
+  library(tidyverse)
+} else {
+  library(tidyverse)
+}
+
+pckgTest <- 0
+pckgTest <- system.file(package='dplyr')
+if(pckgTest == ""){
+  install.packages("dplyr")
+  library(dplyr)
+} else {
+  library(dplyr)
+}
+
+pckgTest <- 0
+pckgTest <- system.file(package='textshape')
+if(pckgTest == ""){
+  install.packages("textshape")
+  library(textshape)
+} else {
+  library(textshape)
+}
+
+pckgTest <- 0
+pckgTest <- system.file(package='tibble')
+if(pckgTest == ""){
+  install.packages("tibble")
+  library(tibble)
+} else {
+  library(tibble)
+}
+
+pckgTest <- 0
+pckgTest <- system.file(package='openxlsx2')
+if(pckgTest == ""){
+  install.packages("openxlsx2")
+  library(openxlsx2)
+} else {
+  library(openxlsx2)
+}
+
+pckgTest <- 0
+pckgTest <- system.file(package='segmented')
+if(pckgTest == ""){
+  install.packages("segmented")
+  library(segmented)
+} else {
+  library(segmented)
+}
+
+#pckgTest <- 0
+#pckgTest <- system.file(package='stats')
+#if(pckgTest == ""){
+#  install.packages("stats")
+#  library(Lm)
+#} else {
+#  library(Lm)
+#}
+
+pckgTest <- 0
+pckgTest <- system.file(package='readxl')
+if(pckgTest == ""){
+  install.packages("readxl")
+  library(readxl)
+} else {
+  library(readxl)
+}
+
+
+pckgTest <- 0
+pckgTest <- system.file(package='openxlsx')
+if(pckgTest == ""){
+  install.packages("openxlsx")
+  library(openxlsx)
+} else {
+  library(openxlsx)
+}
+
+
+
+#
 # library(segmented)
 # library(dplyr)
 # library(textshape)
 # library(tibble)
 # library(readxl)
+# library(plumber)
 # library(write.xlsx)
 
 ##################  READ EXCEL FILES INTO R STUDIO ##############################
-
+#
 # NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "nbs_units_tbl")
 # NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "loadingsnew_tbl")
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_CWBi")
@@ -42,7 +136,7 @@
 # DBI::dbWriteTable(con,'system_small',Systemdf, row.names=FALSE)
 
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
-
+#
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
 # DBI::dbWriteTable(con,'system_CWBi',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
@@ -55,10 +149,10 @@
 # DBI::dbWriteTable(con,'system_small',Systemdf, row.names=FALSE)
 
 # #Upload Systems From Excel
-# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_large")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_small")
 # Systemdf <- as.data.frame(SystemTableExcel)
 # Systemdf <- Systemdf %>% drop_na(CaseName)
-# DBI::dbWriteTable(con,'system_large',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_small',Systemdf, row.names=FALSE)
 #
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_lm")
 # Systemdf <- as.data.frame(SystemTableExcel)
@@ -81,16 +175,18 @@
 # DBI::dbWriteTable(con,'system_CWBi',Systemdf, row.names=FALSE)
 
 
+
+
 #### DEFAULT EXCEL FILE PATH #####################################################
 excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
 
 
 ####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 
-con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "sang", password = "pass", port = 5432)
+con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "nice", password = "pass", port = 5432)
 
 
-Systemdf <- DBI::dbReadTable(con,'system_CWBi', Systemdf, row.names=FALSE)
+Systemdf <- DBI::dbReadTable(con,'system_small', Systemdf, row.names=FALSE)
 drop <- c('row_names')
 Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 
@@ -111,4 +207,8 @@ Absdf <<- Absdf
 #BiPRatioTable <- as.data.frame(BiPRatioTable)
 
 
+########################### PLUMBER SETUP ######################################
+# pr <- plumb("plumber.R")
+# #pr$run(host = "0.0.0.0", port = 8004)
+# pr$run(port=port, host='0.0.0.0', swagger=TRUE)
 

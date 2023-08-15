@@ -579,7 +579,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       ############################# TEMP REPORT ##############################
       ########################################################################
-      browser("report")
+     # browser("report")
       ReportNameStart <- "System_Discharge_"
       ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 
@@ -587,7 +587,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       tabName <- ReportNameAll
 
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-        browser("to Excel")
+        #browser("to Excel")
         msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }
@@ -626,8 +626,12 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #library(xlsx)
   #write.xlsx(your_dataframe, "test.xlsx", sheetName="New_Sheet", append=TRUE)
 
-  tempPath <- readline("Enter Excel File Path (or type 'd' for default:")
+  #Assume Default Output location unless specified here
+  #tempPath <- readline("Enter Excel File Path (or type 'd' for default:")
+  tempPath <- "d"
+
   warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
+
   if(tempPath == "d"){} else {excelFilePath <- tempPath}
 
   fullPathName <- paste0(excelFileName, excelFilePath)
@@ -644,7 +648,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #Write Excel file
 
   #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
-  browser("Excel")
+  #browser("Excel")
 
   workbookExists <- tryCatch({
     wb <- loadWorkbook(fullPathName)
@@ -672,7 +676,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   }
 
 
-  browser("Exce2")
+  #browser("Exce2")
 
 
   wb <- loadWorkbook(fullPathName)
@@ -680,7 +684,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   saveWorkbook(wb, fullPathName, overwrite = TRUE)
   writeData(wb, tabName, writedf)
   saveWorkbook(wb, fullPathName, overwrite = TRUE)
-  close(wb)
+  #close(wb)
 
 
   #browser("END")

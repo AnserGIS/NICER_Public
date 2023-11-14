@@ -10,7 +10,7 @@
 #This  code will read the NBS System table row by row and run the NBS System in the order
 #specified by the casename and Outout.to columns.
 
-#Connect to the CASE table in post gress and read each line in order,
+#Connect to the CASE table in postgress and read each line in order,
 
 #######################################  SOURCES ###################################
 #source("System14.R")
@@ -88,7 +88,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   warning(paste("Proceeding with system", usrSystemTbl))
 
-  #browser("loaddf")
+  browser("loaddf")
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
@@ -555,7 +555,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEMP TEST!!!!!
 
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
-    #browser("ReportAll")
+    browser("ReportAll")
     warning(paste("If ReportAll..."))
     if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
@@ -565,7 +565,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       messageStrAll <- paste(messageStr, usrSystemTbl)
       print(messageStrAll)
       for (sysRowIndexPrint in rownames(Systemdf)) {
-        #browser("report3")
+        browser("report3")
         sysRowPrintInt <- as.integer(sysRowIndexPrint)
 
         print(dfSysTanks$TankCol[sysRowPrintInt])
@@ -577,23 +577,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       }
 
 
-      ############################# TEMP REPORT ##############################
-      ########################################################################
-     # browser("report")
-      ReportNameStart <- "System_Discharge_"
-      ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
-
-      excelFileName <- ""
-      tabName <- ReportNameAll
-
-      if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-        #browser("to Excel")
-        msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
-        warning(paste("Reported to Excel", NBSDeviceName))
-      }
+      #######################################################################
+      ###################### EXPORT REPORT ##################################
+      #######################################################################
 
 
-    }
 
 
 
@@ -617,9 +605,12 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
  return(msg)
 }   #riggered by source on save. Runs NICER.
 
+
+
+
 ######################  Functions #################################################
 
-#System14.R.SystemRun()  # For calling function from source. #
+System14.R.SystemRun()  # For calling function from source. #
 
 iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
 
@@ -689,7 +680,11 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
 
   #browser("END")
   msg <- "Output Exported to Excel"
-  return(msg)
+  return(msg)} #End iReporttoExcel
+
+
+  #END of functions
+
 }
 
 

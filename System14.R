@@ -1,7 +1,7 @@
 ###########################################################################
 ###########################################################################
 ###                                                                     ###
-### System14.R: Reads the NBS Sytem Table and directs code flow         ###
+### System14.R: Reads the NBS System Table and directs code flow        ###
 ###                                                                     ###
 ###########################################################################
 ###########################################################################
@@ -554,6 +554,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     #browser("Test1")
     TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEMP TEST!!!!!
 
+
+    #############################################################################
+    ###################### Print Results to Console #############################
+    #############################################################################
+
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
     browser("ReportAll")
     warning(paste("If ReportAll..."))
@@ -601,19 +606,62 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
 
+
     #print(iSysRow)
-  }
+    }
+
+    #############################################################################
+    ########################### FULL SYSTEM CSV (GIS) EXPORT ####################
+    #############################################################################
+
+    if (grepl("ExportToGIS", Systemdf[sysRowIndex,1], ignore.case = TRUE))
+    {
+      #browser("temp")
+      warning(paste("Proceeding with Export of Full System CSV for GIS"))
+      messageStr <- "NICER Complete on System: "
+      messageStrAll <- paste(messageStr, usrSystemTbl)
+      print(messageStrAll)
+
+
+
+      for (sysRowIndexPrint in rownames(Systemdf)) {
+        browser("report3")
+
+        if (sysRowIndexPrint < 2) {
+          #Append
+          #Create a new data frame for export
+          dfCSV <- as.data.frame(Systemdf[sysRowIndex,1])
+          dfCSV <- cbind(TankID = 0, dfCSV)
+
+        }
+        else {
+          dftemp <- as.data.frame(Systemdf[sysRowIndexPrint,1])
+          dftemp <- cbind(TankID = 0, dfCSV)
+
+          dfCSV <- rbind(dfCSV, as.data.frame(Systemdf[sysRowIndexPrint,1]))
+        }
+
+      }
+
+
+
+      #print(iSysRow)
+    }
+
+    #############################################################################
+    ########################### END FULL SYSTEM CSV EXPORT ######################
+    #############################################################################
 
   SysRowIndex <- 0
 
 
 
-  ##############################################################################
-  ##### CodeSection3  END For  each Row in the System Table  #################
-  ##############################################################################
+  ###############################################################################
+  ##### CodeSection3  END For  each Row in the System Table  ####################
+  ###############################################################################
 
  return(msg)
-}   #triggered by source on save. Runs NICER.
+}
 
 
 
@@ -695,7 +743,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
 
   #END of functions
 
-}
+}#triggered by source on save. Runs NICER.
 
 
 

@@ -149,10 +149,10 @@ if(pckgTest == ""){
 # DBI::dbWriteTable(con,'system_small',Systemdf, row.names=FALSE)
 
 # #Upload Systems From Excel
-# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_small")
+# SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_DemoOLD.xlsx", "system_small4")
 # Systemdf <- as.data.frame(SystemTableExcel)
-# Systemdf <- Systemdf %>% drop_na(CaseName)
-# DBI::dbWriteTable(con,'system_small',Systemdf, row.names=FALSE)
+# Systemdf <- Systemdf %>% drop_na(casename)
+# DBI::dbWriteTable(con,'system_small4',Systemdf, row.names=FALSE)
 #
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_lm")
 # Systemdf <- as.data.frame(SystemTableExcel)

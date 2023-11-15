@@ -582,7 +582,17 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       #######################################################################
 
 
+      # browser("report")
+      ReportNameStart <- "System_Discharge_"
+      ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 
+      excelFileName <- ""
+      tabName <- ReportNameAll
+      if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
+        #browser("to Excel")
+        msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
+        warning(paste("Reported to Excel", NBSDeviceName))
+      }
 
 
 
@@ -603,7 +613,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   ##############################################################################
 
  return(msg)
-}   #riggered by source on save. Runs NICER.
+}   #triggered by source on save. Runs NICER.
 
 
 

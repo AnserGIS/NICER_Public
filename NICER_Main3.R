@@ -15,7 +15,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   #Reset  #Parameters
 
 
- # browser(text = "MainCase")
+ #browser(text = "MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
@@ -64,7 +64,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     #lastTankSubIndex <- grep("^subTankCol$", colnames(dfSysTanks))
 
     #dfSysTanksIndex <- nrow(dfSysTanks)
-    CaseSysTankNameIndex <- grep("Output.to", colnames(Systemdf), ignore.case = TRUE)
+    CaseSysTankNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
     CaseSysTankName <- Systemdf[sysRowInt, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
 
 
@@ -196,17 +196,17 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
 
   #Find ther NBS absraction infor for the NBSDevice for this CASE
-  loadNBSDevIndex <- grep("NBSDeviceID", colnames(Systemdf), ignore.case = TRUE)
+  loadNBSDevIndex <- grep("nbs_device_id", colnames(Systemdf), ignore.case = TRUE)
   NBSDeviceID <- Systemdf[sysRowInt,loadNBSDevIndex]
   NBSDeviceIndex <- grep(NBSDeviceID, rownames(Absdf), ignore.case = TRUE)
 
 
   #Get the flow capacity for the NBSDe
-  NBSDeviceCapacityIndex <- grep("CAPACITY", colnames(Absdf), ignore.case = TRUE)
+  NBSDeviceCapacityIndex <- grep("capacity", colnames(Absdf), ignore.case = TRUE)
   FlowCapacity <- as.numeric(Absdf[NBSDeviceIndex, NBSDeviceCapacityIndex])
 
   #Get the NBSDeviceType
-  NBSDeviceTypeIndex <- grep("DeviceType", colnames(Absdf), ignore.case = TRUE)
+  NBSDeviceTypeIndex <- grep("device_type", colnames(Absdf), ignore.case = TRUE)
   NBSDevType <- Absdf[NBSDeviceIndex, NBSDeviceTypeIndex]
 
 
@@ -531,7 +531,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
           #browser("Cycle Loop Start")
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
-            #browser("Case Load Exists and Cycle > 0")
+            browser("Case Load Exists and Cycle > 0")
 
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES

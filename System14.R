@@ -138,8 +138,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       } else {
         #There is a periods field in the System so look for the highest value once this is added tp start time
-        rowEndTime <- (as.integer(Systemdf[systemdflooper, PeriodIndexSystemdf])) + Systemdf$time_start[systemdflooper]
-        if (rowEndTime > systemEndTime){systemEndTime <- rowEndTime}
+        if (! Systemdf$time_start[systemdflooper] == "NA") {
+          rowEndTime <- (as.integer(Systemdf[systemdflooper, PeriodIndexSystemdf])) + as.integer(Systemdf$time_start[systemdflooper])
+          if (rowEndTime > systemEndTime){systemEndTime <- rowEndTime}
+        }
+
       }
 
     } else {
@@ -159,7 +162,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         } else {
           #The ron must be an NBS, so get its retention time
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
-          NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbsdeviceid[systemdflooper])
+          NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
 
         }
@@ -431,10 +434,10 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       else { #ASSUME OUITPUT TO TO AN NBS
 
         #Find the NBS Device ID from the DeviceName
-        #browser("to NBS")
+        browser("to NBS")
         warning(paste("Proceeding with NBS", NBSDeviceName))
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
-        NBSDeviceName <- Systemdf$nbsdeviceid[SystemdfDeviceNameIndex]
+        NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
         NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
 
@@ -587,7 +590,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       #######################################################################
 
 
-      # browser("report")
+      browser("report")
       ReportNameStart <- "System_Discharge_"
       ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 
@@ -630,15 +633,29 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         if (sysRowIndexPrint < 2) {
           #Append
           #Create a new data frame for export
-          dfCSV <- as.data.frame(Systemdf[sysRowIndex,1])
-          dfCSV <- cbind(TankID = 0, dfCSV)
+
+          tankName <- Systemdf$output_to[1]
+          sourceTankIndex <- which(dfSysTanks$TankCol == tankName)
+          sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
+          tank1CaseLoadM <- sourceTank[[1]]
+
+
+          dfCSV <- as.data.frame(tank1CaseLoadM)
+          dfCSV <- cbind(TankID = Systemdf$output_to, dfCSV)
 
         }
         else {
-          dftemp <- as.data.frame(Systemdf[sysRowIndexPrint,1])
-          dftemp <- cbind(TankID = 0, dfCSV)
 
-          dfCSV <- rbind(dfCSV, as.data.frame(Systemdf[sysRowIndexPrint,1]))
+
+          tankName <- Systemdf$output_to[sysRowIndexPrint ]
+          sourceTankIndex <- which(dfSysTanks$TankCol == tankName)
+          sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
+          tank1CaseLoadM <- sourceTank[[1]]
+
+          dftemp <- as.data.frame(tank1CaseLoadM)
+          dftemp <- cbind(TankID = Systemdf$output_to, dfCSV)
+
+          dfCSV <- rbind(dfCSV, dftemp)
         }
 
       }
@@ -660,9 +677,9 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   ##### CodeSection3  END For  each Row in the System Table  ####################
   ###############################################################################
 
- return(msg)
-}
 
+}
+return(msg)
 
 
 

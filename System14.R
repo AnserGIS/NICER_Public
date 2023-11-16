@@ -88,7 +88,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   warning(paste("Proceeding with system", usrSystemTbl))
 
-  browser("loaddf")
+  #browser("loaddf")
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
@@ -434,7 +434,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       else { #ASSUME OUITPUT TO TO AN NBS
 
         #Find the NBS Device ID from the DeviceName
-        browser("to NBS")
+        #browser("to NBS")
         warning(paste("Proceeding with NBS", NBSDeviceName))
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
@@ -641,19 +641,19 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
           dfCSV <- as.data.frame(tank1CaseLoadM)
-          dfCSV <- cbind(TankID = Systemdf$output_to, dfCSV)
+          dfCSV <- cbind(TankID = tankName, dfCSV)
 
         }
         else {
 
 
-          tankName <- Systemdf$output_to[sysRowIndexPrint ]
+          tankName <- Systemdf$output_to[(as.integer(sysRowIndexPrint))]
           sourceTankIndex <- which(dfSysTanks$TankCol == tankName)
           sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
           tank1CaseLoadM <- sourceTank[[1]]
 
           dftemp <- as.data.frame(tank1CaseLoadM)
-          dftemp <- cbind(TankID = Systemdf$output_to, dfCSV)
+          dftemp <- cbind(TankID = tankName, dftemp)
 
           dfCSV <- rbind(dfCSV, dftemp)
         }

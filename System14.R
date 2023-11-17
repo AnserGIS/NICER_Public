@@ -661,6 +661,19 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       }
 
 
+      library(data.table)
+
+      #Assume Default Output location unless specified here
+      csvFileName <- "NICER.csv"
+      #tempPath <- readline("Enter CSV File Path including ".csv" (or type 'd' for default:")
+      tempPath <- "d"
+
+      warning(paste("Proceeding with export to", csvFilePath, csvFileName, tabName))
+      browswer("CSV Export")
+      if(tempPath == "d"){} else {excelFilePath <- tempPath}
+
+      fullPathName <- paste0(csvFileName, csvFilePath)
+      fwrite(dfCSV, fullPathName)
 
       #print(iSysRow)
     }

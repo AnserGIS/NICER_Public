@@ -103,6 +103,16 @@ if(pckgTest == ""){
   library(openxlsx)
 }
 
+pckgTest <- 0
+pckgTest <- system.file(package='data.table')
+if(pckgTest == ""){
+  install.packages("data.table")
+  library(data.table)
+} else {
+  library(data.table)
+}
+
+
 
 
 #
@@ -145,14 +155,14 @@ if(pckgTest == ""){
 #Upload Systems From Excel
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_small")
 # Systemdf <- as.data.frame(SystemTableExcel)
-# Systemdf <- Systemdf %>% drop_na(CaseName)
-# DBI::dbWriteTable(con,'system_small',Systemdf, row.names=FALSE)
+# Systemdf <- Systemdf %>% drop_na(casename)
+# DBI::dbWriteTable(con,'system_small2',Systemdf, row.names=FALSE)
 
 # #Upload Systems From Excel
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcelNov.xlsx", "system_tbl2")
 # Systemdf <- as.data.frame(SystemTableExcel)
 # Systemdf <- Systemdf %>% drop_na(casename)
-# DBI::dbWriteTable(con,'system_small6',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_small3',Systemdf, row.names=FALSE)
 #
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_lm")
 # Systemdf <- as.data.frame(SystemTableExcel)
@@ -183,6 +193,10 @@ excelFilePath <- "~/foobar/C_NICER/NICER_Output.xlsx"
 
 ####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 
+#Default CSV file path
+csvFilePath <- "~/foobar/C_NICER/NICER_Output.csv"
+
+# Connect to the database
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "nice", password = "pass", port = 5432)
 
 

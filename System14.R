@@ -563,7 +563,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     #############################################################################
 
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
-    browser("ReportAll")
+    #browser("ReportAll")
     warning(paste("If ReportAll..."))
     if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
@@ -573,7 +573,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       messageStrAll <- paste(messageStr, usrSystemTbl)
       print(messageStrAll)
       for (sysRowIndexPrint in rownames(Systemdf)) {
-        browser("report3")
+        #browser("report3")
         sysRowPrintInt <- as.integer(sysRowIndexPrint)
 
         print(dfSysTanks$TankCol[sysRowPrintInt])
@@ -628,9 +628,9 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
       for (sysRowIndexPrint in rownames(Systemdf)) {
-        browser("report3")
+        #browser("report3")
 
-        if (sysRowIndexPrint < 2) {
+        if (as.integer(sysRowIndexPrint) < 2) {
           #Append
           #Create a new data frame for export
 
@@ -646,16 +646,26 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         }
         else {
 
-
+          browser("CSV")
           tankName <- Systemdf$output_to[(as.integer(sysRowIndexPrint))]
-          sourceTankIndex <- which(dfSysTanks$TankCol == tankName)
-          sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
-          tank1CaseLoadM <- sourceTank[[1]]
 
-          dftemp <- as.data.frame(tank1CaseLoadM)
-          dftemp <- cbind(TankID = tankName, dftemp)
+          if (grepl("Tank", tankName, ignore.case = TRUE)){
 
-          dfCSV <- rbind(dfCSV, dftemp)
+            sourceTankIndex <- which(dfSysTanks$TankCol == tankName)
+            sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
+            tank1CaseLoadM <- sourceTank[[1]]
+
+            dftemp <- as.data.frame(tank1CaseLoadM)
+            dftemp <- cbind(TankID = tankName, dftemp)
+
+            dfCSV <- rbind(dfCSV, dftemp)
+
+
+            }
+
+
+
+
         }
 
       }
@@ -664,15 +674,16 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       library(data.table)
 
       #Assume Default Output location unless specified here
-      csvFileName <- "NICER.csv"
+      #csvFileName <- "NICER.csv"
+      csvFileName <- ""
       #tempPath <- readline("Enter CSV File Path including ".csv" (or type 'd' for default:")
       tempPath <- "d"
 
       warning(paste("Proceeding with export to", csvFilePath, csvFileName, tabName))
-      browswer("CSV Export")
+      browser("CSV Export")
       if(tempPath == "d"){} else {excelFilePath <- tempPath}
 
-      fullPathName <- paste0(csvFileName, csvFilePath)
+      fullPathName <- paste0(csvFilePath, csvFileName)
       fwrite(dfCSV, fullPathName)
 
       #print(iSysRow)

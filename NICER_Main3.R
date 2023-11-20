@@ -531,7 +531,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
           #browser("Cycle Loop Start")
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
-            browser("Case Load Exists and Cycle > 0")
+            #browser("Case Load Exists and Cycle > 0")
 
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES

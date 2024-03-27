@@ -1,14 +1,14 @@
 ###########################################################################
 ###########################################################################
 ###                                                                     ###
-### ICE.Main3.R: Receives the Case/Tank/NBS from System and applies it  ###
+### NICE.Main3.R: Receives the Case/Tank/NBS from System and applies it ###
 ###                                                                     ###
 ###########################################################################
 ###########################################################################
 
 
 #This  code will recieve the Case/Tank/NBS from the system and either mix the tanks together
-#or extract some of the pollutants accroding to which type of NBS selected..
+#or extract some of the pollutants according to which type of NBS selected.
 
 NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf, sysRowInt) {
 
@@ -34,7 +34,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   XPL <<- 0
   XPLStart <<- 0
   XPLEnd <<- 0
-  segConstantPercent <- TRUE  #!!!!!!!!!!!!!!!!!!!! HARD CODED MUST COME FROM NBS UNIT TABLE !!!!!!!!!!!!!!
+  segConstantPercent <- TRUE  #!Used in segmented regressions only. HARD CODED MUST COME FROM NBS UNIT TABLE !!!!!!!!!!!!!!
 
 
   ################################### TANK SET UP ################################
@@ -656,7 +656,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                   CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
                   CapacityR <- as.numeric(CapacityR)
                   Conditional_index <- grep("FlowCapacityRatio", names(Conditions), ignore.case = TRUE)
-                  browser("Conditions Check")
+                  #browser("Conditions Check")
                   Conditions[Conditional_index] <- FlowR/CapacityR
                 }
 
@@ -746,7 +746,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                   CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
                   CapacityR <- as.numeric(CapacityR)
                   Conditional_index <- grep("FlowCapacityRatio", names(Conditions), ignore.case = TRUE)
-                  browser("Conditions Check")
+                  #browser("Conditions Check")
                   Conditions[Conditional_index] <- FlowR/CapacityR
                 }
 
@@ -835,22 +835,34 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     ################################################################################
 
 
-    # #Output BiProducts
-    # if(BiPRatSwitch <- TRUE) {
-    #   #Get the Columns in the BIPRatioTable with common Field Name element
-    #   browser(text = "BiP")
-    #   loadingsColNames <- colnames(loadTracker)
-    #   loadingName <- loadingsColNames[LoadEnum]
-    #   loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
-    #
-    #   #Multiple the loadExtract by the ratio in BiPRatioTable and add to BiPTable
-    #   i <- 0
-    #
-    #   for (i in loadingBiPIndex){
-    #     BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
-    #   }
-    #
-    # }
+    #Output BiProducts
+    if(BiPRatSwitch <- TRUE) {
+      #Get the Columns in the BIPRatioTable with common Field Name element
+      browser(text = "BiP")
+      loadingsColNames <- colnames(CaseLoadM)
+      loadingName <- loadingsColNames[LoadEnum]
+      loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+
+      #Get the Name of the BiProduct
+      #BiPName <- BiPRatioTable[]
+
+      #Multiple the loadExtract by the ratio in BiPRatioTable and add to BiPTable
+      i <- 0
+
+      for (i in loadingBiPIndex){
+        BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
+
+        # Check if BiProduct is present in loading table
+
+        loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+
+
+
+      }
+
+
+
+    }
 
     #} close for if reciculate 283
 
@@ -1284,8 +1296,8 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
   #                                END hard coded Conditionals                         ###
   ########################################################################################
 
-  segConstantPercent <- TRUE #HARD CODE, NEEDS TO COME FROM NBS UNIT TABLE
-  if (segConstantPercent == TRUE) { #Y return from isecgmented treated as a constant percent extraction
+  segConstantPercent <- TRUE # Used in Segmented Regression, HARD CODE, NEEDS TO COME FROM NBS UNIT TABLE
+  if (segConstantPercent == TRUE) { #Y return from isegmented treated as a constant percent extraction
 
     Conditional_index <- grep("^XPL$", names(Conditions), ignore.case = TRUE)
     Conditions[Conditional_index] <- XPL

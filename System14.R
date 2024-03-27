@@ -477,8 +477,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
           # CALL Main TANK HANDLER
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-          #browser("Impact")
-          NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex)
+          browser("Impact")
+          tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
+          tankName2 <- Systemdf$output_to[tankNameIndex]
+
+          NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
           #browser('NBS Calculation Returned')

@@ -217,8 +217,8 @@ AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FAL
 Absdf = AbdsfPG[,!(names(AbdsfPG) %in% drop)]
 Absdf <<- Absdf
 
-#BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
-#BiPRatioTable <- as.data.frame(BiPRatioTable)
+BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
+BiPRatioTable <- as.data.frame(BiPRatioTable)
 
 
 ########################### PLUMBER SETUP ######################################

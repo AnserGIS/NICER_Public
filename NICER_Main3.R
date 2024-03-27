@@ -271,7 +271,7 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 }
 
-NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, NBSSystemdfIndex,  SysTankCaseIndex) {
+NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, NBSSystemdfIndex,  SysTankCaseIndex, tankName2) {
 
 
   ####################################################################################
@@ -289,8 +289,10 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   CaseOutPut1 <- CaseOutPut
 
 
-  NBSDeviceOutputTo1 <- NBSDeviceOutputTo
 
+
+  NBSDeviceOutputTo1 <- NBSDeviceOutputTo
+  tankName3 <- tankName2
   #Temporary Hard Code for ReCycles
   Cycle <- 1 #Take this from System Table  TODO
 
@@ -469,6 +471,10 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   ##################### NBS START ##############################################
   ##############################################################################
 
+  #Get the Name of the Tank the NBS Outputs To
+
+  dfSysColLen <- length(dfSysTanks[SysTankCaseIndex,])
+  OutPutTankName <- dfSysTanks[SysTankCaseIndex,][dfSysColLen]
 
   ###################### Accumulation Phase ####################################
 
@@ -808,6 +814,115 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
+              ################################################################################
+              ##################### Bi PRODUCTS   ############################################
+              ################################################################################
+
+              browser("BiP")
+              #Output BiProducts
+              if(BiPRatSwitch <- TRUE) {
+
+
+                #Check if tank is overflow ir discharge tank
+                oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)  ########## NB CHECK TANK NAME CONvENTION TO DO !!!!!!!!!!!!!
+                if (length(oFlowCheck > 0)) {} else { #overflow has no biproduct
+
+                  #Check if BiPTable Exists create it not.
+                  # BiP Table as one colum for each BiP and one row for each Tank
+                  #receiving effluent from an NBS Unit
+                  browser(text = "BiP")
+                  CheckBiPTable <- if (exists("BiPTable")) is.data.frame(get(BiPTable)) else FALSE
+
+                  BiPCheckRank <- 0
+                  if (CheckBiPTable == TRUE) {
+
+                    #Check if BiP has a row for this tank already
+
+                    BiPtankNameIndex <- which(BiPTable$NBSOutTank == tankName2)
+                    if (length(BiPtankIndex) > 0) {  #The Row Exists so move one
+                      BiPCheckRank <- 1
+
+
+                    } else {  #The table exists but needs a new row
+                      new_row <- as.list(setNames(numeric(length(BiPTable)), names(BiPTable)))
+                      new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                      BiPTable<- rbind(BiPTable, new_row_BiP)
+                      BiPTable$NBSOutTank <- c(tankName2)
+                      BiPLastRow <- length(BiPTable[1])
+                      BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                      BiPCheckRank <- 2
+                    }
+
+
+                  }
+                  else { #Create a new BiProducts table and Add a new row
+                    BiPTable <- BiPRatioTable[0,]
+                    new_row <- as.list(setNames(numeric(length(BiPTable)), names(BiPTable)))
+                    new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                    BiPTable<- rbind(BiPTable, new_row_BiP)
+                    NBSOutTank <- c(tankName2)
+                    BiPTable <- cbind(NBSOutTank, BiPTable)
+                    BiPCheckRank <- 3
+                  }
+
+
+
+                  #Get the Columns in the BIPRatioTable with common Field Name element
+                  browser(text = "BiP")
+                  loadingsColNames <- colnames(CaseLoadM)
+                  loadingName <- loadingsColNames[LoadEnum]
+                  loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+
+                  #Get the Name of the BiProduct
+                  #BiPName <- BiPRatioTable[]
+
+                  #Multiple the loadExtract by the ratio in BiPRatioTable and add to BiPTable
+                  i <- 0
+                  BiPLastRow <- length(BiPTable[1])
+
+
+                  for (i in loadingBiPIndex){
+                    if (i > 1) {
+
+
+                    if (BiPCheckRank == 1) {
+                      BiPUpdateRow <- BiPtankNameIndex
+
+                    } else {
+                      BiPUpdateRow <- BiPLastRow
+
+                    }
+
+                    #find which case of BiProduct to Apply
+
+                    BiPRatRowIndex <- which(rownames(BiPRatioTable) == tankName2)
+
+
+
+                    BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow,i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, i])
+
+                    # Check if BiProduct is present in loading table
+
+                    BiPLoadingName <- rownames(BiPTable[i])
+
+                    CaseLoadMFieldIndex <- grep(BiPLoadingName, colnames(CaseLoadM), ignore.case = TRUE)
+                    if (length(CaseLoadMFieldIndex) > 0) {
+                      CaseLoadM[TimeStep, CaseLoadMFieldIndex] <- CaseLoadM[TimeStep, CaseLoadMFieldIndex] + (loadExtract * BiPRatioTable[BiPRatRowIndex, i])
+                    }
+
+
+                    } #if i
+                  } # End  oFlow check
+                }
+
+
+
+
+
+              } #///////////////////// END BIPRODUCTS  /////////////////////////////////
+
+
+
             } else {loadExtract <- 0}
             print(loadExtract)
 
@@ -830,39 +945,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
         } #End of Case Lood if
       }
 
-    ################################################################################
-    ##################### Bi PRODUCTS   ############################################
-    ################################################################################
 
-
-    #Output BiProducts
-    if(BiPRatSwitch <- TRUE) {
-      #Get the Columns in the BIPRatioTable with common Field Name element
-      browser(text = "BiP")
-      loadingsColNames <- colnames(CaseLoadM)
-      loadingName <- loadingsColNames[LoadEnum]
-      loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
-
-      #Get the Name of the BiProduct
-      #BiPName <- BiPRatioTable[]
-
-      #Multiple the loadExtract by the ratio in BiPRatioTable and add to BiPTable
-      i <- 0
-
-      for (i in loadingBiPIndex){
-        BiPTable[CaseEnum, i] <- BiPTable[CaseEnum,i] + (loadExtract * BiPRatioTable[CaseEnum, i])
-
-        # Check if BiProduct is present in loading table
-
-        loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
-
-
-
-      }
-
-
-
-    }
 
     #} close for if reciculate 283
 
@@ -876,7 +959,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #browser('NBS Load Loop Completed')
 
   NBSCalcOutList <- list(dfSysTanks, CaseLoadM)
-
+  browser("NBS End")
   return(NBSCalcOutList)
 
 }

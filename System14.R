@@ -409,7 +409,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         sourceTankName <- sysRowName
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
 
-        timelag <- 0  #!!!!!!!!!!!!!!!!!!!! Hard Coded !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        # factor in link time between tanks
+
+        linkTimeIndex <- grep("^link_time$", colnames(Systemdf), ignore.case = TRUE)
+        timelag <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+
 
         TankMixOut <- Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, timelag)
         dfSysTanks <- TankMixOut

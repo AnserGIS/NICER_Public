@@ -1007,6 +1007,8 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
     #browser('CaseLoadM Loop1')
     TimeStep <- CaseLoadMIndex1  #Temp time stem just to loop through for overflow
 
+
+
     CaseLoadMTotalVolume <- tank1CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
     if(is.na(CaseLoadMTotalVolume)) { } else {
 
@@ -1028,6 +1030,11 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
             if(exists("CaseEnum") == FALSE) {
               CaseEnum <- -1
             }
+
+            #Add the time lag because we are mixing tanks that could have a link time. Time step applies the current loading to the new tank at the
+            #time it arrives.
+
+            TimeStep <- TimeStep + timelag
             dfSysTanksPlusmixedTankOut <- iTank(targetTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
 
             #Test if a new tank waqs added

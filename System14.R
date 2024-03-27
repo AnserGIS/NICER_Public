@@ -477,7 +477,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
           # CALL Main TANK HANDLER
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-          browser("Impact")
+          #browser("Impact")
           tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
           tankName2 <- Systemdf$output_to[tankNameIndex]
 

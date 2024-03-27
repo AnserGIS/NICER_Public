@@ -810,8 +810,13 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               if(is.na(loadExtract)){loadExtract <- 0} # Set load Extract to zero if there is no effect of device on that loading
               if(loadExtract > CaseLoadM[TimeStep, LoadEnum] ) {loadExtract <- CaseLoadM[TimeStep, LoadEnum]} #Cannot have negative loading
 
-              CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
 
+              browser("retention time")
+              NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
+              NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+
+              CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
+              CaseLoadM[TimeStep, LoadEnum] <- 0 #The effluent has moved in the retention time so set the original to 0
 
 
               ################################################################################
@@ -907,7 +912,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                     CaseLoadMFieldIndex <- grep(BiPLoadingName, colnames(CaseLoadM), ignore.case = TRUE)
                     if (length(CaseLoadMFieldIndex) > 0) {
-                      CaseLoadM[TimeStep, CaseLoadMFieldIndex] <- CaseLoadM[TimeStep, CaseLoadMFieldIndex] + (loadExtract * BiPRatioTable[BiPRatRowIndex, i])
+                      CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, CaseLoadMFieldIndex] , CaseLoadMFieldIndex] +  (loadExtract * BiPRatioTable[BiPRatRowIndex, i])
+
                     }
 
 

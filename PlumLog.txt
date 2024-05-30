@@ -167,3 +167,22 @@ NULL
 NULL
 
 <simpleError in sourceTank[[1]]: subscript out of bounds>
+-> What would you like to do? 
+
+1: Abort update with error, and keep the existing credentials
+2: Replace these credentials
+3: See the password / token
+
+-> What would you like to do? 
+
+1: Abort update with error, and keep the existing credentials
+2: Replace these credentials
+3: See the password / token
+
+-> What would you like to do? 
+
+1: Abort update with error, and keep the existing credentials
+2: Delete these credentials
+3: See the password / token
+
+Enter an item from the menu, or 0 to exit

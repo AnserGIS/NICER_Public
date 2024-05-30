@@ -90,8 +90,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
 
-      Load1 <- (loadTracker [CaseEnum, LoadEnum])
-      Vol1 <- loadTracker[CaseEnum, FlowRateIndex]
+      Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])
+      Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
 
       if (length(lastTankRowIndex) > 0) {
         Load2 <- lastTank[[1,2]][[TimeStep, LoadEnum]]
@@ -319,10 +319,11 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #Iterate through CaseLoadM to transfer overflow to overflow tank###################
 
   tankName <- NBSDeviceOutputTo
-  if(tankName == "HF1"){
-    browser("tankName")
-  }
+  #if(tankName == "HF1"){
+  #  browser("tankName")
+  #}
   #debug(iTank)
+
   Load1 <- 0
   Vol1 <- 0
 
@@ -811,7 +812,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               if(loadExtract > CaseLoadM[TimeStep, LoadEnum] ) {loadExtract <- CaseLoadM[TimeStep, LoadEnum]} #Cannot have negative loading
 
 
-              browser("retention time")
+              #browser("retention time")
               NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
               NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
 
@@ -823,20 +824,20 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               ##################### Bi PRODUCTS   ############################################
               ################################################################################
 
-              browser("BiP")
+              #browser("BiP")
               #Output BiProducts
               if(BiPRatSwitch <- TRUE) {
 
 
                 #Check if tank is overflow ir discharge tank
                 oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)  ########## NB CHECK TANK NAME CONvENTION TO DO !!!!!!!!!!!!!
-                if (length(oFlowCheck > 0)) {} else { #overflow has no biproduct
+                if (identical(oFlowCheck, integer(0))) {} else { #overflow has no biproduct
 
                   #Check if BiPTable Exists create it not.
                   # BiP Table as one colum for each BiP and one row for each Tank
                   #receiving effluent from an NBS Unit
-                  browser(text = "BiP")
-                  CheckBiPTable <- if (exists("BiPTable")) is.data.frame(get(BiPTable)) else FALSE
+                  #browser(text = "BiP")
+                  CheckBiPTable <- if (exists("BiPTable")) TRUE else FALSE
 
                   BiPCheckRank <- 0
                   if (CheckBiPTable == TRUE) {
@@ -844,7 +845,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                     #Check if BiP has a row for this tank already
 
                     BiPtankNameIndex <- which(BiPTable$NBSOutTank == tankName2)
-                    if (length(BiPtankIndex) > 0) {  #The Row Exists so move one
+                    if (length(BiPtankNameIndex) > 0) {  #The Row Exists so move one
                       BiPCheckRank <- 1
 
 
@@ -873,7 +874,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
                   #Get the Columns in the BIPRatioTable with common Field Name element
-                  browser(text = "BiP")
+                  #browser(text = "BiP")
                   loadingsColNames <- colnames(CaseLoadM)
                   loadingName <- loadingsColNames[LoadEnum]
                   loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
@@ -965,7 +966,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #browser('NBS Load Loop Completed')
 
   NBSCalcOutList <- list(dfSysTanks, CaseLoadM)
-  browser("NBS End")
+  #browser("NBS End")
   return(NBSCalcOutList)
 
 }
@@ -1208,7 +1209,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
   loadColIndex <- loadColFRI + 1
   while(loadColIndex <= (length(loaddf))) {
     loadColName <- colnames(loaddf[loadColIndex])
-    dfSysTanksColIndex <- grep(loadColName, colnames(dfSysTanks), ignore.case = TRUE)
+    dfSysTanksColIndex <- grep(paste("^", loadColName, sep = ""), colnames(dfSysTanks), ignore.case = TRUE)
 
     #Check for inconsistent case parameters
 
@@ -1233,7 +1234,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
     loadColIndex <- loadColIndex + 1
     }
-
+  #browser("End iTank")
   return(dfSysTanks)
 }
 
@@ -1384,7 +1385,7 @@ iSegmentedCaller <- function(OutModel, CaseEnum, LoadEnum, loadingName, XPLStart
     CapacityR <-Absdf[NBSDeviceIndex, Conditional_index]
     CapacityR <- as.numeric(CapacityR)
     Conditional_index <- grep("FlowCapacityRatio", names(Conditions), ignore.case = TRUE)
-    browser("Conditions Check")
+    #browser("Conditions Check")
     Conditions[Conditional_index] <- FlowR/CapacityR
   }
 

@@ -17,6 +17,82 @@
 source("NICER_Main3.R")
 source("NICER_SetUp2.R")
 
+
+############################## Report to Excel must be sourced first #############
+
+iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
+
+  #library(xlsx)
+  #write.xlsx(your_dataframe, "test.xlsx", sheetName="New_Sheet", append=TRUE)
+
+  #Assume Default Output location unless specified here
+  #tempPath <- readline("Enter Excel File Path (or type 'd' for default:")
+  tempPath <- "d"
+
+  warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
+
+  if(tempPath == "d"){} else {excelFilePath <- tempPath}
+
+  fullPathName <- paste0(excelFileName, excelFilePath)
+  #fullSheetName <- paste0("Report_", tabName)
+
+
+  sourceTankIndex <- which(dfSysTanks$TankCol == tankName)
+  sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
+
+
+  tank1CaseLoadM <- sourceTank[[1]]
+  writedf <- as.data.frame(tank1CaseLoadM)
+
+  #Write Excel file
+
+  #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
+  #browser("Excel")
+
+  workbookExists <- tryCatch({
+    wb <- loadWorkbook(fullPathName)
+    #cat("Workbook loaded successfully.\n")
+    1  # Set x to 0 if there's no error
+  }, error = function(err) {
+    #cat("Error occurred while loading the workbook:\n")
+    #cat(err$message, "\n")
+    0  # Set x to 1 if an error occurs
+  })
+
+  cat("Value of workbookExists:", workbookExists, "\n")
+
+
+  if(workbookExists == 0){
+    #Create Workbook
+
+    wb <- createWorkbook()
+    new_workbook_path <- "~/foobar/Results/NICER_Output.xlsx"
+    saveWorkbook(wb, new_workbook_path)
+    warning(paste("Created New Workbook", excelFilePath, excelFileName))
+  }else{
+
+    workbookExists == 0
+  }
+
+
+  #browser("Exce2")
+
+
+  wb <- loadWorkbook(fullPathName)
+  addWorksheet(wb, sheetName = tabName)
+  saveWorkbook(wb, fullPathName, overwrite = TRUE)
+  writeData(wb, tabName, writedf)
+  saveWorkbook(wb, fullPathName, overwrite = TRUE)
+  #close(wb)
+
+
+  #browser("END")
+  msg <- "Output Exported to Excel"
+  return(msg)} #End iReporttoExcel
+
+############################# END REPORTTO EXCEL #################################
+
+
 ##### CLASSES
 #setClass("NICE.System", list(name="SimpleSUD1", id="numeric", contact="character"))
 
@@ -118,14 +194,14 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   longestRetentionTime <- 0
 
 
-  #browser("calculate system end time")
+  browser("calculate system end time")
   while (systemdflooper < length(Systemdf[,1])) {
-    #browser("while systemdf")
+  #browser("while systemdf")
     #If the row is a case
 
     if(grepl("Case", Systemdf$casename[systemdflooper], ignore.case = TRUE)) { # fixed=TRUE,
       #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
-      #browser("CASE")
+      #browser("CASE ")
       PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf), ignore.case = TRUE)
       SysP <- length(PeriodIndexSystemdf)
@@ -160,6 +236,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           #browser("Report")
         } else {
+          #browser("RetentionTime")
           #The ron must be an NBS, so get its retention time
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
@@ -226,15 +303,19 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   rnames <-rownames(loaddf)
   CaseOutPutB <- array(c(0),dim=c(loadRows, loadCols),dimnames= list(rnames, casenames)) #net loadings after 1 case of X time steps period
   CaseOutPutB <- as.data.frame(CaseOutPutB)
+  #browser("myDF")
+  #Cut Case Output B to the number of rows in the System
+  CaseOutPutB <- CaseOutPutB[1:systemEndTime,]
 
-  myDFSize <- loadRows * loadNameLength
+  myDFSize <- loadNameLength * systemEndTime #loadRows  ONLY NOT META DATA!!!!
 
   #Create a dataframe with a matrix in on column
   myDF <- data.frame(i=integer(), loadArray=I(list()))
   #myDF[1:11, 'i'] <- 1
 
 
-  myDF[1:(length(CaseOutPutB)), 'i'] <- 1
+  #myDF[1:(length(CaseOutPutB)), 'i'] <- 1
+  myDF[1:systemEndTime, 'i'] <- 1
   myDF[[1, 'loadArray']] <- matrix(1:myDFSize, nrow =  length(rowPnames), ncol = length(loadNames))
   colnames(myDF[[1,2]]) <- loadNames
   rownames(myDF[[1,2]]) <- rowPnames
@@ -412,9 +493,9 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         # factor in link time between tanks
 
         linkTimeIndex <- grep("^link_time$", colnames(Systemdf), ignore.case = TRUE)
-        timelag <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+        timelag <- as.numeric(Absdf[NBSDeviceIndex, linkTimeIndex])
 
-
+        timelag <- 0 # !!!!!!!!!!!!!!!!!!!!! Hard Coded Temp Var !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         TankMixOut <- Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, timelag)
         dfSysTanks <- TankMixOut
         # Loopd through tank 1 to provide loadings INTO tank 2
@@ -597,7 +678,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       #######################################################################
 
 
-      browser("report")
+      #browser("report")
       ReportNameStart <- "System_Discharge_"
       ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 
@@ -653,7 +734,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         }
         else {
 
-          browser("CSV")
+          #browser("CSV")
           tankName <- Systemdf$output_to[(as.integer(sysRowIndexPrint))]
 
           if (grepl("Tank", tankName, ignore.case = TRUE)){
@@ -687,7 +768,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       tempPath <- "d"
 
       warning(paste("Proceeding with export to", csvFilePath, csvFileName, tabName))
-      browser("CSV Export")
+      #browser("CSV Export")
       if(tempPath == "d"){} else {excelFilePath <- tempPath}
 
       fullPathName <- paste0(csvFilePath, csvFileName)
@@ -718,75 +799,7 @@ return(msg)
 
 System14.R.SystemRun()  # For calling function from source. #
 
-iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
 
-  #library(xlsx)
-  #write.xlsx(your_dataframe, "test.xlsx", sheetName="New_Sheet", append=TRUE)
-
-  #Assume Default Output location unless specified here
-  #tempPath <- readline("Enter Excel File Path (or type 'd' for default:")
-  tempPath <- "d"
-
-  warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
-
-  if(tempPath == "d"){} else {excelFilePath <- tempPath}
-
-  fullPathName <- paste0(excelFileName, excelFilePath)
-  #fullSheetName <- paste0("Report_", tabName)
-
-
-  sourceTankIndex <- which(dfSysTanks$TankCol == tankName)
-  sourceTank <- dfSysTanks['loadArray'][sourceTankIndex ,1]
-
-
-  tank1CaseLoadM <- sourceTank[[1]]
-  writedf <- as.data.frame(tank1CaseLoadM)
-
-  #Write Excel file
-
-  #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
-  #browser("Excel")
-
-  workbookExists <- tryCatch({
-    wb <- loadWorkbook(fullPathName)
-    #cat("Workbook loaded successfully.\n")
-    1  # Set x to 0 if there's no error
-  }, error = function(err) {
-    #cat("Error occurred while loading the workbook:\n")
-    #cat(err$message, "\n")
-    0  # Set x to 1 if an error occurs
-  })
-
-  cat("Value of workbookExists:", workbookExists, "\n")
-
-
-  if(workbookExists == 0){
-    #Create Workbook
-
-    wb <- createWorkbook()
-    new_workbook_path <- "~/foobar/C_NICER/NICER_Output.xlsx"
-    saveWorkbook(wb, new_workbook_path)
-    warning(paste("Created New Workbook", excelFilePath, excelFileName))
-  }else{
-
-    workbookExists == 0
-  }
-
-
-  #browser("Exce2")
-
-
-  wb <- loadWorkbook(fullPathName)
-  addWorksheet(wb, sheetName = tabName)
-  saveWorkbook(wb, fullPathName, overwrite = TRUE)
-  writeData(wb, tabName, writedf)
-  saveWorkbook(wb, fullPathName, overwrite = TRUE)
-  #close(wb)
-
-
-  #browser("END")
-  msg <- "Output Exported to Excel"
-  return(msg)} #End iReporttoExcel
 
 
   #END of functions

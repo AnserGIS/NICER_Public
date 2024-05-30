@@ -126,8 +126,8 @@ if(pckgTest == ""){
 
 ##################  READ EXCEL FILES INTO R STUDIO ##############################
 #
-# NBSDevExcelDevices <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "nbs_units_tbl")
-# NBSDevExcelloadings <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "loadingsnew_tbl")
+# NBSDevExcelDevices <- read_xlsx("~/foobar/NICERXL.xlsm", "nbs_units_tbl")
+# NBSDevExcelloadings <- read_xlsx("~/foobar/NICERXL.xlsm", "loadingsnew_tbl")
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_CWBi")
 # Systemdf <- as.data.frame(SystemTableExcel)
 #
@@ -147,8 +147,8 @@ if(pckgTest == ""){
 
 ###################### WRITE EXCEL FILES TO DATABASE ###########################
 #
-# DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=FALSE)
-# DBI::dbWriteTable(con,'system_CWBi',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=TRUE)
+# DBI::dbWriteTable(con,'system_small2',Systemdf, row.names=FALSE)
 # DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 
@@ -182,25 +182,25 @@ if(pckgTest == ""){
 # SystemTableExcel <- read_xlsx("~/foobar/NICERExcel_Demo.xlsx", "system_CWBi")
 # Systemdf <- as.data.frame(SystemTableExcel)
 # Systemdf <- Systemdf %>% drop_na(CaseName)
-# DBI::dbWriteTable(con,'system_CWBi',Systemdf, row.names=FALSE)
+# DBI::dbWriteTable(con,'system_small2',Systemdf, row.names=FALSE)
 
 
 
 
 #### DEFAULT EXCEL FILE PATH #####################################################
 #excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
-excelFilePath <- "~/foobar/C_NICER/NICER_Output.xlsx"
+excelFilePath <- "~/foobar/Results/NICER_Output.xlsx"
 
 ####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 
 #Default CSV file path
-csvFilePath <- "~/foobar/C_NICER/NICER_Output.csv"
+csvFilePath <- "~/foobar/Results/NICER_Output.csv"
 
 # Connect to the database
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "nice", password = "pass", port = 5432)
 
 
-Systemdf <- DBI::dbReadTable(con,'system_small', Systemdf, row.names=FALSE)
+Systemdf <- DBI::dbReadTable(con,'system_small2', Systemdf, row.names=FALSE)
 drop <- c('row_names')
 Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]
 
@@ -217,8 +217,8 @@ AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FAL
 Absdf = AbdsfPG[,!(names(AbdsfPG) %in% drop)]
 Absdf <<- Absdf
 
-BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
-BiPRatioTable <- as.data.frame(BiPRatioTable)
+#BiPRatioTable <- DBI::dbReadTable(con,'bip_ratio_tbl', loadings_tbl, row.names=TRUE)
+#BiPRatioTable <- as.data.frame(BiPRatioTable)
 
 
 ########################### PLUMBER SETUP ######################################

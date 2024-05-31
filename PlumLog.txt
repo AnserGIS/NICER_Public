@@ -2,6 +2,7 @@
 > pr$run("interactive", port=8004, host='0.0.0.0', docs = FALSE)
 [1] "gdansk"
 Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
 [1] 0
 [1] NA
 [1] NA
@@ -27,6 +28,7 @@ Called from: System14.R.SystemRun(msg)
 [1] NA
 [1] NA
 [1] NA
+Called from: System14.R.SystemRun(msg)
 [1] 0
 [1] NA
 [1] NA
@@ -52,91 +54,128 @@ Called from: System14.R.SystemRun(msg)
 [1] NA
 [1] NA
 [1] NA
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
 [1] -1.94416
-        COD sCOD tCOD BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N
-P1  0.00000   NA   NA  NA NA  NA 138  NA  NA           NA        NA   NA NA NA  NA    NA
-P2 48.34416   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA
-P3       NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA
-P4       NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA
-     NO3 FC    TP AS TN Ecoli DO Cl. MBAS FlowRate TotalVolume
-P1 0.147 NA 0.354 NA NA    NA NA  NA   NA       NA         3.5
-P2    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
-P3    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
-P4    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
+        COD sCOD tCOD BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS FlowRate
+P1  0.00000   NA   NA  NA NA  NA 138  NA  NA           NA        NA   NA NA NA  NA    NA 0.147 NA 0.354 NA NA    NA NA  NA   NA       NA
+P2 48.34416   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA       NA
+P3       NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA       NA
+P4       NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA       NA
+   TotalVolume
+P1         3.5
+P2          NA
+P3          NA
+P4          NA
 [1] 126.3659
-        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4
-P1  0.00000   NA   NA  NA NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA
-P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA
-P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA
-P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA
-   NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS FlowRate TotalVolume
-P1    NA 0.147 NA 0.354 NA NA    NA NA  NA   NA       NA         3.5
-P2    NA    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
-P3    NA    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
-P4    NA    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
+        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS
+P1  0.00000   NA   NA  NA NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA    NA 0.147 NA 0.354 NA NA    NA NA  NA   NA
+P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+   FlowRate TotalVolume
+P1       NA         3.5
+P2       NA          NA
+P3       NA          NA
+P4       NA          NA
 [1] 0
-        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4
-P1  0.00000   NA   NA  NA NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA
-P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA
-P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA
-P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA
-   NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS FlowRate TotalVolume
-P1    NA 0.000 NA 0.354 NA NA    NA NA  NA   NA       NA         3.5
-P2    NA 0.147 NA    NA NA NA    NA NA  NA   NA       NA          NA
-P3    NA    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
-P4    NA    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
+        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS
+P1  0.00000   NA   NA  NA NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA    NA 0.000 NA 0.354 NA NA    NA NA  NA   NA
+P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA    NA 0.147 NA    NA NA NA    NA NA  NA   NA
+P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+   FlowRate TotalVolume
+P1       NA         3.5
+P2       NA          NA
+P3       NA          NA
+P4       NA          NA
 [1] 0
-        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4
-P1  0.00000   NA   NA  NA NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA
-P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA
-P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA
-P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA
-   NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS FlowRate TotalVolume
-P1    NA 0.000 NA 0.000 NA NA    NA NA  NA   NA       NA         3.5
-P2    NA 0.147 NA 0.354 NA NA    NA NA  NA   NA       NA          NA
-P3    NA    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
-P4    NA    NA NA    NA NA NA    NA NA  NA   NA       NA          NA
-  i    loadArray FlowRate Periods PulsePattern TimeUnit   pH Temperature     Name Country
-1 1 0, NA, N....        0       1            0        0 <NA>           1 Required    None
-  Northing Easting Projection              technology implementation porousmedia
-1       NA      NA         NA Horizontal Flow Wetland           <NA>        <NA>
-  bioaugmentation       location coordinates year gwsource footprint_m2
-1            <NA> Arezzo (Italy)          NA 2003     <NA>          214
-  treated_flow_rate_m3d     hlr opperating_time add_disinfection gw_reuise
-1                    80 110:230             1.5             None      <NA>
-                reference
-1 Masi 2007:Scheuman 2009
-                                                               source orig_paper
-1 https://www.sciencedirect.com/science/article/pii/S0048969719347229       <NA>
-         notes ...56 ...57 Protected.Cells....58 X0...59 Protected.Cells....60 X0...61
-1 From Table 8  <NA>    NA                    NA      NA         Do Not Remove      NA
-  TotalVolume       TankCol
-1           0 TankDischarge
+        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS
+P1  0.00000   NA   NA  NA NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA    NA 0.000 NA 0.000 NA NA    NA NA  NA   NA
+P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA    NA 0.147 NA 0.354 NA NA    NA NA  NA   NA
+P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+   FlowRate TotalVolume
+P1       NA         3.5
+P2       NA          NA
+P3       NA          NA
+P4       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+debug at NICER_Main3.R#962: if (filterApplied == 1) {
+    CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[(TimeStep + 
+        NBSRetentionTime), CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, 
+        CaseLoadMTotVolIndex]
+    if (is.na(CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex])) {
+        CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, 
+            CaseLoadMTotVolIndex]
+    }
+}
+debug at NICER_Main3.R#965: CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[(TimeStep + 
+    NBSRetentionTime), CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, 
+    CaseLoadMTotVolIndex]
+debug at NICER_Main3.R#966: if (is.na(CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex])) {
+    CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, 
+        CaseLoadMTotVolIndex]
+}
+debug at NICER_Main3.R#966: CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, 
+    CaseLoadMTotVolIndex]
+debug at NICER_Main3.R#975: NBSCalcOutList <- list(dfSysTanks, CaseLoadM)
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+Called from: Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, 
+    timelag)
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+Called from: Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, 
+    timelag)
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
+  i    loadArray FlowRate Periods PulsePattern TimeUnit   pH Temperature     Name Country Northing Easting Projection
+1 1 0, 48.34....        0       1            0        0 <NA>           1 Required    None       NA      NA         NA
+               technology implementation porousmedia bioaugmentation       location coordinates year gwsource footprint_m2
+1 Horizontal Flow Wetland           <NA>        <NA>            <NA> Arezzo (Italy)          NA 2003     <NA>          214
+  treated_flow_rate_m3d     hlr opperating_time add_disinfection gw_reuise               reference
+1                    80 110:230             1.5             None      <NA> Masi 2007:Scheuman 2009
+                                                               source orig_paper        notes ...56 ...57 Protected.Cells....58 X0...59
+1 https://www.sciencedirect.com/science/article/pii/S0048969719347229       <NA> From Table 8  <NA>    NA                    NA      NA
+  Protected.Cells....60 X0...61 TotalVolume        TankCol
+1         Do Not Remove      NA           0 Tank_Discharge
 [[1]]
-   COD sCOD tCOD BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3
-P1   0   NA   NA   0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA    NA   0
-P2  NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA
-P3  NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA
-P4  NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA
-   FC TP AS TN Ecoli DO Cl. MBAS FlowRate TotalVolume
-P1 NA  0 NA NA    NA NA  NA   NA       NA         3.5
-P2 NA NA NA NA    NA NA  NA   NA       NA          NA
-P3 NA NA NA NA    NA NA  NA   NA       NA          NA
-P4 NA NA NA NA    NA NA  NA   NA       NA          NA
+        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS
+P1  0.00000   NA   NA   0 NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA    NA 0.000 NA 0.000 NA NA    NA NA  NA   NA
+P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA    NA 0.147 NA 0.354 NA NA    NA NA  NA   NA
+P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+   FlowRate TotalVolume
+P1       NA         3.5
+P2       NA         3.5
+P3       NA          NA
+P4       NA          NA
 
+Called from: System14.R.SystemRun(msg)
+Called from: System14.R.SystemRun(msg)
 [1] "NICER Complete on System:  gdansk"
-[1] "TankDischarge"
+[1] "Tank_Discharge"
 [[1]]
-   COD sCOD tCOD BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3
-P1   0   NA   NA   0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA    NA   0
-P2  NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA
-P3  NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA
-P4  NA   NA   NA  NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA
-   FC TP AS TN Ecoli DO Cl. MBAS FlowRate TotalVolume
-P1 NA  0 NA NA    NA NA  NA   NA       NA         3.5
-P2 NA NA NA NA    NA NA  NA   NA       NA          NA
-P3 NA NA NA NA    NA NA  NA   NA       NA          NA
-P4 NA NA NA NA    NA NA  NA   NA       NA          NA
+        COD sCOD tCOD BOD SS VSS      TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N   NO3 FC    TP AS TN Ecoli DO Cl. MBAS
+P1  0.00000   NA   NA   0 NA  NA  0.00000  NA  NA           NA        NA   NA NA NA  NA    NA 0.000 NA 0.000 NA NA    NA NA  NA   NA
+P2 48.34416   NA   NA  NA NA  NA 11.63409  NA  NA           NA        NA   NA NA NA  NA    NA 0.147 NA 0.354 NA NA    NA NA  NA   NA
+P3       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+P4       NA   NA   NA  NA NA  NA       NA  NA  NA           NA        NA   NA NA NA  NA    NA    NA NA    NA NA NA    NA NA  NA   NA
+   FlowRate TotalVolume
+P1       NA         3.5
+P2       NA         3.5
+P3       NA          NA
+P4       NA          NA
 
 [1] NA
 [[1]]
@@ -166,23 +205,8 @@ NULL
 [[1]]
 NULL
 
-<simpleError in sourceTank[[1]]: subscript out of bounds>
--> What would you like to do? 
-
-1: Abort update with error, and keep the existing credentials
-2: Replace these credentials
-3: See the password / token
-
--> What would you like to do? 
-
-1: Abort update with error, and keep the existing credentials
-2: Replace these credentials
-3: See the password / token
-
--> What would you like to do? 
-
-1: Abort update with error, and keep the existing credentials
-2: Delete these credentials
-3: See the password / token
-
-Enter an item from the menu, or 0 to exit
+Called from: iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, 
+    excelFilePath)
+Called from: iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, 
+    excelFilePath)
+Value of workbookExists: 1 

@@ -30,6 +30,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   tempPath <- "d"
 
   warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
+  browser("SourceTank")
 
   if(tempPath == "d"){} else {excelFilePath <- tempPath}
 
@@ -47,7 +48,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #Write Excel file
 
   #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
-  #browser("Excel")
+  browser("Excel")
 
   workbookExists <- tryCatch({
     wb <- loadWorkbook(fullPathName)
@@ -343,7 +344,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   LoadingsColName <- "NoName"
 
 
-  #browser(text = "SystemSetup")
+  browser(text = "SystemSetup")
 
   ##############################################################################
   ##### CodeSection2  END Build the Case Output Table Template #################
@@ -475,7 +476,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       # IF Output to is another tank
       #Get the NBS Device
-      #browser(text = "Get NBS Device for Tank")
+      browser(text = "Get NBS Device for Tank")
 
 
       NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
@@ -642,7 +643,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
     NBSDeviceName <- Systemdf$output_to[sysRowIndex]
 
-    #browser("Test1")
+    browser("Test1")
     TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEMP TEST!!!!!
 
 

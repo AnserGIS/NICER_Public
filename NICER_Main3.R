@@ -349,7 +349,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
       ##########################################################################
       ##########################################################################
 
-
+      browser("Capacity Check")
       overflowvol <- CaseLoadMTotalVolume - NBSCapacity
       if(overflowvol > 0) {
         CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity # !!!!  Reduce the loading to Capacity
@@ -517,7 +517,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #################### Cleaning Phase ##########################################
 
-  #browser('Start of LoadLoop for NBS Device')
+  browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
 
   # #--------------------------- XPL ----------------------------------------------
@@ -525,6 +525,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   # CaseLoadMVol <- CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
   # XPLEnd <<- XPLStart + CaseLoadMVol
   # #------------------------------------------------------------------------------
+  filterApplied <- 0
 
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
 
@@ -929,7 +930,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               } #///////////////////// END BIPRODUCTS  /////////////////////////////////
 
 
-
+            filterApplied <- 1
             } else {loadExtract <- 0}
             print(loadExtract)
 
@@ -957,7 +958,13 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     #} close for if reciculate 283
 
     LoadEnum <- LoadEnum + 1 }
+     browser("flow water onward")
+    if(filterApplied == 1) {
+      #Move the water by the retention time
 
+      CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+      if (is.na(CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex])) {CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex] }
+    }
 
   ##############################################################################
   ###################### NBS END ###############################################
@@ -975,7 +982,7 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
 
   #for each time step in tank1, for lead lcading in tank 1, call iTank with tanke name <- tank 2
   #Apply lag
-  #browser("TankMix Start")
+  browser("TankMix Start")
   sourceTankIndex <- which(dfSysTanks$TankCol == sourceTankName)
   targetTankIndex <- which(dfSysTanks$TankCol == targetTankName)
 

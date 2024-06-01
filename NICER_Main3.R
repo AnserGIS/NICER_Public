@@ -89,6 +89,41 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     LoadEnum <- 1
     #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
+      #browser("Start Case Load Loop inner")
+
+
+      ############## Check and replace any random vars with values ###
+
+      if (grepl("±", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+        #calculate a random number from normal distribution within the range, then randomly add or minus  this
+        browser("Normal Rand")
+        #Parse the string into mean and max-min
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+
+
+        #Get the SD using the range rule  s = (Maximum – Minimum)/4
+        LoadSD = ((LoadMean+LoadRange)-(LoadMean - LoadRange))/4
+        # Draw a value from the normal distribution
+        LoadValRand <- rnorm(1, LoadMean, LoadSD)
+        Load1 <- LoadValRand
+      } else
+      if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+        #Calculate a random value in the range.
+        browser("Range Rand")
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+
+        LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
+        Load1 <- LoadValRand
+      } else {
+        Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])
+      }
+
 
       Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])
       Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
@@ -281,6 +316,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #browser('Start of NBSImpactCalc')
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
+
+
+
+
+
+
   #browser("FlowRate Grepper")
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
@@ -349,7 +390,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
       ##########################################################################
       ##########################################################################
 
-      browser("Capacity Check")
+      #browser("Capacity Check")
       overflowvol <- CaseLoadMTotalVolume - NBSCapacity
       if(overflowvol > 0) {
         CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity # !!!!  Reduce the loading to Capacity
@@ -517,7 +558,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #################### Cleaning Phase ##########################################
 
-  browser('Start of LoadLoop for NBS Device')
+  #browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
 
   # #--------------------------- XPL ----------------------------------------------
@@ -958,7 +999,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     #} close for if reciculate 283
 
     LoadEnum <- LoadEnum + 1 }
-     browser("flow water onward")
+     #browser("flow water onward")
     if(filterApplied == 1) {
       #Move the water by the retention time
 
@@ -982,7 +1023,7 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
 
   #for each time step in tank1, for lead lcading in tank 1, call iTank with tanke name <- tank 2
   #Apply lag
-  browser("TankMix Start")
+  #browser("TankMix Start")
   sourceTankIndex <- which(dfSysTanks$TankCol == sourceTankName)
   targetTankIndex <- which(dfSysTanks$TankCol == targetTankName)
 

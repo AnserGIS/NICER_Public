@@ -30,7 +30,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   tempPath <- "d"
 
   warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
-  browser("SourceTank")
+  #browser("SourceTank")
 
   if(tempPath == "d"){} else {excelFilePath <- tempPath}
 
@@ -48,7 +48,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #Write Excel file
 
   #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
-  browser("Excel")
+  #browser("Excel")
 
   workbookExists <- tryCatch({
     wb <- loadWorkbook(fullPathName)
@@ -195,20 +195,23 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   longestRetentionTime <- 0
 
 
-  browser("calculate system end time")
+  #browser("calculate system end time")
+  PeriodIndexSystemdf <- 0
   while (systemdflooper < length(Systemdf[,1])) {
   #browser("while systemdf")
     #If the row is a case
+
 
     if(grepl("Case", Systemdf$casename[systemdflooper], ignore.case = TRUE)) { # fixed=TRUE,
       #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
       #browser("CASE ")
       PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf), ignore.case = TRUE)
+
       SysP <- length(PeriodIndexSystemdf)
       if(SysP == 0) {
         #There is no periods field in the System so look for the highest value in the used Cases
-        PeriodIndexLoaddf <- grep("Period", colnames(loaddf), ignore.case = TRUE)
+        PeriodIndexLoaddf <- grep("Periods", colnames(loaddf), ignore.case = TRUE)
         CaseIndex <- which(rownames(loaddf) == Systemdf$casename[systemdflooper])
         NumberofPeriodsloaddf <-  as.integer(loaddf[CaseIndex, PeriodIndexLoaddf])
         if ((as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf) > systemEndTime) {systemEndTime <- (as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf)}
@@ -344,7 +347,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   LoadingsColName <- "NoName"
 
 
-  browser(text = "SystemSetup")
+  #browser(text = "SystemSetup")
 
   ##############################################################################
   ##### CodeSection2  END Build the Case Output Table Template #################
@@ -370,6 +373,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
   sysRowIndex <- 1
 
   for (sysRowIndex in rownames(Systemdf)) {
+    sysRowIndex <- as.numeric(sysRowIndex)
     iSysRow <- Systemdf[sysRowIndex,1]
     sysRowInt <- as.integer(sysRowIndex)
 
@@ -379,7 +383,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex], ignore.case = TRUE)
     # if(sysRowInt == 98) {
-    #   #browser("system table row")
+       browser("system table row")
     # }
 
     ############################################################################
@@ -426,7 +430,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       TimeStep <- TimeStart
       #TimeStep <- 1
 
-      while (TimeStep <= TimeStop - TimeStart) {
+      while (TimeStep <= TimeStop ) { #- TimeStart removed as TimeStep not fixed to 1
 
         #Call CaseHandeler,
         #browser(text = "time step")
@@ -476,7 +480,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       # IF Output to is another tank
       #Get the NBS Device
-      browser(text = "Get NBS Device for Tank")
+      #browser(text = "Get NBS Device for Tank")
 
 
       NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
@@ -643,7 +647,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
     NBSDeviceName <- Systemdf$output_to[sysRowIndex]
 
-    browser("Test1")
+    #browser("Test1")
     TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEMP TEST!!!!!
 
 
@@ -686,7 +690,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       excelFileName <- ""
       tabName <- ReportNameAll
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-        #browser("to Excel")
+        browser("to Excel")
         msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }

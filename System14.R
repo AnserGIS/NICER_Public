@@ -383,7 +383,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex], ignore.case = TRUE)
     # if(sysRowInt == 98) {
-       browser("system table row")
+       #browser("system table row")
     # }
 
     ############################################################################

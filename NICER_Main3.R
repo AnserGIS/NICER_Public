@@ -96,7 +96,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
       if (grepl("±", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
         #calculate a random number from normal distribution within the range, then randomly add or minus  this
-        browser("Normal Rand")
+        #browser("Normal Rand")
         #Parse the string into mean and max-min
         testString <- "87.2±3"
         LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
@@ -112,7 +112,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
       } else
       if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
         #Calculate a random value in the range.
-        browser("Range Rand")
+        #browser("Range Rand")
         testString <- "80:90"
         LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
         LoadMin <- as.numeric(LoadStr[[1]][1])
@@ -125,7 +125,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
       }
 
 
-      Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])
+
       Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
 
       if (length(lastTankRowIndex) > 0) {

@@ -214,7 +214,15 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         PeriodIndexLoaddf <- grep("Periods", colnames(loaddf), ignore.case = TRUE)
         CaseIndex <- which(rownames(loaddf) == Systemdf$casename[systemdflooper])
         NumberofPeriodsloaddf <-  as.integer(loaddf[CaseIndex, PeriodIndexLoaddf])
+
+        #replace default with time range
+        pStart <- as.numeric(Systemdf$time_start[systemdflooper])
+        pStop <- as.numeric(Systemdf$end_time[systemdflooper])
+        if(NumberofPeriodsloaddf < (pStop-pStart)){NumberofPeriodsloaddf <- (pStop-pStart) }
+
         if ((as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf) > systemEndTime) {systemEndTime <- (as.integer(Systemdf$time_start[systemdflooper]) + NumberofPeriodsloaddf)}
+
+
 
       } else {
         #There is a periods field in the System so look for the highest value once this is added tp start time
@@ -415,10 +423,14 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       PeriodIndexLoaddf <- grep("Period", colnames(loaddf), ignore.case = TRUE)
       TimeStart <- as.integer(Systemdf[sysRowIndex, TimeStartIndexSystemdf])
+      SystemdfTimeStop <- as.integer(Systemdf$end_time[sysRowIndex])
       #browser("periods")
       SysP <- length(PeriodIndexSystemdf)
-      if(SysP == 0) {NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])} else {
+      if(SysP == 0) {NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
+        if (NumberofPeriodsloaddf < (SystemdfTimeStop - TimeStart)){NumberofPeriodsloaddf <- (SystemdfTimeStop - TimeStart)}
+      } else {
         NumberofPeriodsloaddf <-  as.integer(Systemdf[sysRowInt, PeriodIndexSystemdf])
+
       }
 
       #NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
@@ -690,7 +702,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       excelFileName <- ""
       tabName <- ReportNameAll
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-        browser("to Excel")
+       # browser("to Excel")
         msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }

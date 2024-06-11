@@ -165,7 +165,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   warning(paste("Proceeding with system", usrSystemTbl))
 
-  browser("loaddf")
+  #browser("loaddf")
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
@@ -549,7 +549,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
         ## PRocess a Tank into the NBS and and overflow tank ########################
-        #browser("run Tank")
+        browser("run Tank")
         #FIND THE TANK IN DF SYSTEM TANKS
         CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks), ignore.case = TRUE)
         CaseTank = subset(dfSysTanks, TankCol == sysRowName)

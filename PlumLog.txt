@@ -2,776 +2,3555 @@
 > pr$run("interactive", port=8004, host='0.0.0.0', docs = FALSE)
 [1] "torino1"
 Called from: doTryCatch(return(expr), name, parentenv, handler)
+[1] 0
+[1] NA
+[1] NA
+[1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] 0
+[1] NA
+[1] NA
+[1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] 230.4
+[1] 0
+[1] 0
+[1] 75.7
+[1] 0
+[1] 0
+[1] 105
+[1] 0
+[1] 0
+[1] 0
+[1] 0
+[1] 0
+[1] 0
+[1] 0
+[1] 0
+[1] 0.16
+[1] 0.3
+[1] 0
+[1] 10.6
+[1] 0
+[1] 2.6
+[1] 0
+[1] 0
+[1] 75.6
+[1] 58.1
 Called from: System14.R.SystemRun(msg)
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] 0
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] 0
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] 0
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] 0
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-[1] NaN
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-[1] 0
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
-    CaseOutPut, loadsf, Absdf, sysRowInt)
-debug at NICER_Main3.R#91: while (LoadEnum <= (FlowRateIndex - 1)) {
-    if (grepl("_worst", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-            ignore.case = TRUE)) {
-            testString <- "87.2±3"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                "±", n = Inf, simplify = FALSE)
-            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-            LoadWorst <- LoadMean + LoadRange
-            Load1 <- LoadWorst
-        }
-        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
-            fixed = TRUE, ignore.case = TRUE)) {
-            testString <- "80:90"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                ":", n = Inf, simplify = FALSE)
-            LoadMin <- as.numeric(LoadStr[[1]][1])
-            LoadMax <- as.numeric(LoadStr[[1]][2])
-            LoadWorst <- LoadMax
-            Load1 <- LoadWorst
-        }
-        else {
-            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-        }
-    }
-    else if (grepl("_avrg", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-            ignore.case = TRUE)) {
-            testString <- "87.2±3"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                "±", n = Inf, simplify = FALSE)
-            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-            LoadAvrg <- LoadMean
-            Load1 <- LoadAvrg
-        }
-        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
-            fixed = TRUE, ignore.case = TRUE)) {
-            testString <- "80:90"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                ":", n = Inf, simplify = FALSE)
-            LoadMin <- as.numeric(LoadStr[[1]][1])
-            LoadMax <- as.numeric(LoadStr[[1]][2])
-            LoadMedian <- (LoadMin + LoadMax)/2
-            Load1 <- LoadMedian
-        }
-        else {
-            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-        }
-    }
-    else if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-            ignore.case = TRUE)) {
-            testString <- "87.2±3"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                "±", n = Inf, simplify = FALSE)
-            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-            LoadBest <- LoadMean - LoadRange
-            Load1 <- LoadBest
-        }
-        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
-            fixed = TRUE, ignore.case = TRUE)) {
-            testString <- "80:90"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                ":", n = Inf, simplify = FALSE)
-            LoadMin <- as.numeric(LoadStr[[1]][1])
-            LoadMax <- as.numeric(LoadStr[[1]][2])
-            LoadBest <- LoadMin
-            Load1 <- LoadBest
-        }
-        else {
-            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-        }
-    }
-    else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-            ignore.case = TRUE)) {
-            testString <- "87.2±3"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                "±", n = Inf, simplify = FALSE)
-            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-            LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
-            LoadValRand <- rnorm(1, LoadMean, LoadSD)
-            Load1 <- LoadValRand
-        }
-        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
-            fixed = TRUE, ignore.case = TRUE)) {
-            testString <- "80:90"
-            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-                ":", n = Inf, simplify = FALSE)
-            LoadMin <- as.numeric(LoadStr[[1]][1])
-            LoadMax <- as.numeric(LoadStr[[1]][2])
-            LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
-            Load1 <- LoadValRand
-        }
-        else {
-            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-        }
+debug at System14.R#554: CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks), ignore.case = TRUE)
+debug at System14.R#555: CaseTank = subset(dfSysTanks, TankCol == sysRowName)
+debug at System14.R#556: SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
+debug at System14.R#559: CaseLoad <- CaseTank["loadArray"][1, 1]
+debug at System14.R#573: NBSDeviceOutputTo <- Systemdf$overflow[SystemdfDeviceNameIndex]
+debug at System14.R#574: NBSSystemdfIndex <- sysRowInt + 1
+debug at System14.R#576: TimeStop <- TimeStart + NumberofPeriodsloaddf
+debug at System14.R#577: TimeStep <- 1
+debug at System14.R#579: while (TimeStep <= TimeStop - TimeStart) {
+    tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
+    tankName2 <- Systemdf$output_to[tankNameIndex]
+    NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, 
+        TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, 
+        CaseOutPut, NBSDeviceOutputTo, NBSSystemdfIndex, SysTankCaseIndex, 
+        tankName2)
+    dfSysOut <- NBSCalcOutList[[1]]
+    dfSysTanks <- dfSysOut
+    CaseOut <- NBSCalcOutList[[2]]
+    if (is.list(CaseOut)) {
+        CaseLoad <- CaseOut[[1]]
     }
     else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+        CaseLoad <- CaseOut
     }
-    Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
-    if (length(lastTankRowIndex) > 0) {
-        Load2 <- lastTank[[1, 2]][[TimeStep, LoadEnum]]
-        if (LoadEnum == 1) {
-            VolIndex <- length(lastTank[[1, 2]][1, ])
-            Vol2 <- lastTank[[1, 2]][[TimeStep, VolIndex]]
-        }
-        else {
-            Vol2 <- 0
-        }
-        mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
-        mixedLoading <- mixedLoadList[[1]]
-        mixedVol <- mixedLoadList[[2]]
-        loadTracker[CaseEnum, LoadEnum] <- mixedLoading
-        loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
-        dfSysTanks[[lastTankRowIndex, 2]][TimeStep, LoadEnum] <- mixedLoading
-        templist <- colnames(dfSysTanks[[1, 2]])
-        aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
-            ignore.case = TRUE)
-        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, 
-            ignore.case = TRUE)
-        if (LoadEnum == 1) {
-            CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
-            if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
-                aTankmyDFTotVolIndex])) {
-                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
-            }
-            else {
-                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
-            }
-        }
-        if (LoadEnum == 1) {
-            dfSysTanks[CaseEnum, aTankVolIndex] <- mixedVol
-        }
-        print(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum])
-    }
-    else {
-        dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, 
-            MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, 
-            LoadEnum)
-        CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
-        loadTracker[CaseEnum, LoadEnum] <- Load1
-        loadTracker[CaseEnum, FlowRateIndex] <- Vol1
-        dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum] <- Load1
-        templist <- colnames(dfSysTanks[[1, 2]])
-        aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
-        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, 
-            ignore.case = TRUE)
-        if (LoadEnum == 1) {
-            CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
-            if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
-                aTankmyDFTotVolIndex])) {
-                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- Vol1
-            }
-            else {
-                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- dfSysTanks[[CaseOutTankIndex, 
-                  2]][TimeStep - 1, aTankmyDFTotVolIndex] + Vol1
-            }
-        }
-        if (LoadEnum == 1) {
-            dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[TimeStep, 
-                aTankVolIndex] + Vol1
-        }
-        print(dfSysTanks[[1, 2]][TimeStep, LoadEnum])
-    }
-    LoadEnum <- LoadEnum + 1
+    FirstPass <- 1
+    TimeStep = TimeStep + 1
 }
-debug at NICER_Main3.R#95: if (grepl("_worst", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadWorst <- LoadMean + LoadRange
-        Load1 <- LoadWorst
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadWorst <- LoadMax
-        Load1 <- LoadWorst
+debug at System14.R#585: tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
+debug at System14.R#586: tankName2 <- Systemdf$output_to[tankNameIndex]
+debug at System14.R#588: NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, 
+    TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, 
+    NBSDeviceOutputTo, NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+debugging in: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+debug at NICER_Main3.R#422: {
+    LoadEnum <- 1
+    if (is.list(CaseLoad)) {
+        CaseLoadM <- CaseLoad[[1]]
     }
     else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+        CaseLoadM <- CaseLoad
     }
-} else if (grepl("_avrg", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadAvrg <- LoadMean
-        Load1 <- LoadAvrg
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadMedian <- (LoadMin + LoadMax)/2
-        Load1 <- LoadMedian
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadBest <- LoadMean - LoadRange
-        Load1 <- LoadBest
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadBest <- LoadMin
-        Load1 <- LoadBest
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
-        LoadValRand <- rnorm(1, LoadMean, LoadSD)
-        Load1 <- LoadValRand
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
-        Load1 <- LoadValRand
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else {
-    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-}
-debug at NICER_Main3.R#95: if (grepl("_avrg", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadAvrg <- LoadMean
-        Load1 <- LoadAvrg
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadMedian <- (LoadMin + LoadMax)/2
-        Load1 <- LoadMedian
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadBest <- LoadMean - LoadRange
-        Load1 <- LoadBest
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadBest <- LoadMin
-        Load1 <- LoadBest
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
-        LoadValRand <- rnorm(1, LoadMean, LoadSD)
-        Load1 <- LoadValRand
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
-        Load1 <- LoadValRand
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else {
-    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-}
-debug at NICER_Main3.R#95: if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadBest <- LoadMean - LoadRange
-        Load1 <- LoadBest
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadBest <- LoadMin
-        Load1 <- LoadBest
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
-        LoadValRand <- rnorm(1, LoadMean, LoadSD)
-        Load1 <- LoadValRand
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
-        Load1 <- LoadValRand
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else {
-    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-}
-debug at NICER_Main3.R#95: if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
-    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
-        LoadValRand <- rnorm(1, LoadMean, LoadSD)
-        Load1 <- LoadValRand
-    }
-    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-        ignore.case = TRUE)) {
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
-            ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
-        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
-        Load1 <- LoadValRand
-    }
-    else {
-        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-    }
-} else {
-    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-}
-debug at NICER_Main3.R#207: if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-    ignore.case = TRUE)) {
-    testString <- "87.2±3"
-    LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], "±", 
-        n = Inf, simplify = FALSE)
-    LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-    LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-    LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
-    LoadValRand <- rnorm(1, LoadMean, LoadSD)
-    Load1 <- LoadValRand
-} else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
-    ignore.case = TRUE)) {
-    testString <- "80:90"
-    LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], ":", 
-        n = Inf, simplify = FALSE)
-    LoadMin <- as.numeric(LoadStr[[1]][1])
-    LoadMax <- as.numeric(LoadStr[[1]][2])
-    LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
-    Load1 <- LoadValRand
-} else {
-    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
-}
-debug at NICER_Main3.R#211: testString <- "87.2±3"
-debug at NICER_Main3.R#212: LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], "±", n = Inf, 
-    simplify = FALSE)
-debug at NICER_Main3.R#213: LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-debug at NICER_Main3.R#214: LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
-debug at NICER_Main3.R#218: LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
-debug at NICER_Main3.R#220: LoadValRand <- rnorm(1, LoadMean, LoadSD)
-debug at NICER_Main3.R#221: Load1 <- LoadValRand
-debug at NICER_Main3.R#242: Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
-debug at NICER_Main3.R#244: if (length(lastTankRowIndex) > 0) {
-    Load2 <- lastTank[[1, 2]][[TimeStep, LoadEnum]]
-    if (LoadEnum == 1) {
-        VolIndex <- length(lastTank[[1, 2]][1, ])
-        Vol2 <- lastTank[[1, 2]][[TimeStep, VolIndex]]
-    }
-    else {
-        Vol2 <- 0
-    }
-    mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
-    mixedLoading <- mixedLoadList[[1]]
-    mixedVol <- mixedLoadList[[2]]
-    loadTracker[CaseEnum, LoadEnum] <- mixedLoading
-    loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
-    dfSysTanks[[lastTankRowIndex, 2]][TimeStep, LoadEnum] <- mixedLoading
-    templist <- colnames(dfSysTanks[[1, 2]])
-    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
+    browser("FlowRate Grepper")
+    FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), 
         ignore.case = TRUE)
-    aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
-    if (LoadEnum == 1) {
-        CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
-        if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
-            aTankmyDFTotVolIndex])) {
-            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
+    Absdf1 <- Absdf
+    Absdf <- Absdf1
+    Systedf1 <- Systemdf
+    CaseOutPut1 <- CaseOutPut
+    NBSDeviceOutputTo1 <- NBSDeviceOutputTo
+    tankName3 <- tankName2
+    Cycle <- 1
+    AbsdfDevTypeIndex <- grep("^DeviceType$", colnames(Absdf), 
+        ignore.case = TRUE)
+    NBSDevType <- Absdf[NBSDeviceIndex, AbsdfDevTypeIndex]
+    AbsdfCapacityIndex <- grep("^CAPACITY$", colnames(Absdf), 
+        ignore.case = TRUE)
+    NBSCapacity <- Absdf[NBSDeviceIndex, AbsdfCapacityIndex]
+    NBSCapacity <- as.numeric(NBSCapacity)
+    if (length(NBSCapacity) == 0) {
+        NBSCapacity <- 1e+09
+    }
+    if (is.null(NBSCapacity)) {
+        NBSCapacity <- 1e+09
+    }
+    if (is.na(NBSCapacity)) {
+        NBSCapacity <- 1e+09
+    }
+    tankName <- NBSDeviceOutputTo
+    Load1 <- 0
+    Vol1 <- 0
+    CaseLoadMTotVolIndex <- grep("^TotalVolume$", colnames(CaseLoadM), 
+        ignore.case = TRUE)
+    CaseLoadMIndex1 <- 1
+    CaseLoadMIndex2 <- 1
+    TimeStepHold <- TimeStep
+    CaseLoadMIndex1 <- TimeStep
+    while (CaseLoadMIndex1 <= length(CaseLoadM[, 1])) {
+        TimeStep <- CaseLoadMIndex1
+        CaseLoadMTotalVolume <- CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
+        if (is.na(CaseLoadMTotalVolume)) {
         }
         else {
-            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
+            overflowvol <- CaseLoadMTotalVolume - NBSCapacity
+            if (overflowvol > 0) {
+                CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity
+            }
+            if (overflowvol < 0) 
+                overflowvol <- 0
+            if (overflowvol > 0) {
+                CaseLoadMIndex2 <- 1
+                while (CaseLoadMIndex2 <= length(CaseLoadM[1, 
+                  ])) {
+                  if (is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])) {
+                    NoLoad <- 1
+                  }
+                  else {
+                    LoadEnum <- as.integer(CaseLoadMIndex2)
+                    if (CaseLoadMIndex2 == CaseLoadMTotVolIndex) {
+                      Test <- 1
+                    }
+                    else {
+                      Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+                      Vol1 <- overflowvol
+                      if (exists("CaseEnum") == FALSE) {
+                        CaseEnum <- -1
+                      }
+                      dfSysTanksPlusoverflow <- iTank(tankName, 
+                        CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
+                        dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+                      dfSysTanksLength <- length(dfSysTanks[, 
+                        1])
+                      dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+                        1])
+                      if (is.null(dfSysTanksLength)) {
+                        dfSysTanksLength <- 0
+                        dfSysTanksPlusoverflowlength <- 1
+                      }
+                      dfSysTanks <- dfSysTanksPlusoverflow
+                      if (dfSysTanksLength < dfSysTanksPlusoverflowlength) {
+                        if (LoadEnum == 1) {
+                          dfSysTanksIndex <- which(dfSysTanks$TankCol == 
+                            tankName)
+                          templist <- colnames(dfSysTanks[[1, 
+                            2]])
+                          aTankVolIndex <- grep("^TotalVolume$", 
+                            colnames(dfSysTanks), ignore.case = TRUE)
+                          aTankmyDFTotVolIndex <- grep("^TotalVolume$", 
+                            templist, ignore.case = TRUE)
+                          Vol2 <- dfSysTanks[[dfSysTanksIndex, 
+                            2]][CaseLoadMIndex1, aTankmyDFTotVolIndex]
+                          dfSysTanks <- dfSysTanksPlusoverflow
+                          Load2 <- dfSysTanks[[dfSysTanksIndex, 
+                            2]][CaseLoadMIndex1, LoadEnum]
+                          mixedLoadList <- iMix(Vol1, Load1, 
+                            Vol2, Load2)
+                          mixedLoad <- as.numeric(mixedLoadList[[1]])
+                          mixedVol <- as.numeric(mixedLoadList[[2]])
+                          dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                            LoadEnum] <- mixedLoad
+                          if (is.na(dfSysTanks[[dfSysTanksIndex, 
+                            2]][CaseLoadMIndex1, aTankmyDFTotVolIndex])) {
+                            dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                              aTankmyDFTotVolIndex] <- Vol1
+                          }
+                          else {
+                            dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                              aTankmyDFTotVolIndex] <- dfSysTanks[[1, 
+                              2]][CaseLoadMIndex1, aTankmyDFTotVolIndex] + 
+                              Vol1
+                          }
+                        }
+                      }
+                    }
+                  }
+                  CaseLoadMIndex2 <- CaseLoadMIndex2 + 1
+                }
+            }
+        }
+        CaseLoadMIndex1 <- CaseLoadMIndex1 + 1
+    }
+    TimeStep <- TimeStepHold
+    dfSysColLen <- length(dfSysTanks[SysTankCaseIndex, ])
+    OutPutTankName <- dfSysTanks[SysTankCaseIndex, ][dfSysColLen]
+    if (is.null(Systemdf$StartTime[NBSSystemdfIndex])) {
+        temp <- 1
+    }
+    else {
+        if (is.na(Systemdf$StartTime[NBSSystemdfIndex])) {
+            temp <- 1
+        }
+        else {
+            i <- 1
+            if (Systemdf$StartTime[NBSSystemdfIndex] > 0) {
+                while (i < NBSSystemdfIndex) {
+                  j <- 1
+                  while (j <= (FlowRateIndex - 1)) {
+                    CaseLoadM[i + 1, j] <- CaseLoadM[i, j]
+                    CaseLoadM[i + 1, j] <- 0
+                    CaseLoadM[i + 1, CaseLoadMTotVolIndex] <- CaseLoadM[i, 
+                      CaseLoadMTotVolIndex]
+                    CaseLoadM[i + 1, CaseLoadMTotVolIndex] <- 0
+                    j <- j + 1
+                  }
+                  i <- i + 1
+                }
+            }
         }
     }
-    if (LoadEnum == 1) {
-        dfSysTanks[CaseEnum, aTankVolIndex] <- mixedVol
+    LoadEnum <- 1
+    filterApplied <- 0
+    while (LoadEnum <= (FlowRateIndex - 1)) {
+        loadingName <- colnames(CaseLoadM)[LoadEnum]
+        browser("Check if Case Load Exists before applying to the NBS Device ")
+        if (is.null(CaseLoadM[TimeStep, LoadEnum])) {
+            caseloadisnull <- 1
+        }
+        else if (is.na(CaseLoadM[TimeStep, LoadEnum])) {
+            caseloadisna <- 1
+        }
+        else {
+            if (CaseLoadM[TimeStep, LoadEnum] > 0) {
+                Cycle <- 1
+                while (Cycle > 0) {
+                  if (NBSDevType == "simple.filter") {
+                    browser("Simple Filt")
+                    if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], 
+                      fixed = TRUE, ignore.case = TRUE)) {
+                      testString <- "87.2±3"
+                      AbsStr <- str_split(Absdf[NBSDeviceIndex, 
+                        LoadEnum], "±", n = Inf, simplify = FALSE)
+                      AbsMean <- as.numeric(AbsStr[[1]][1])
+                      AbsRange <- as.numeric(AbsStr[[1]][2])
+                      if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                        ignore.case = TRUE)) {
+                        AbsRate <- AbsMean + AbsRange
+                      }
+                      else if (grepl("_rand", OutPutTankName, 
+                        fixed = TRUE, ignore.case = TRUE)) {
+                        AbsSD = ((AbsMean + AbsRange) - (AbsMean - 
+                          AbsRange))/4
+                        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                        AbsRate <- AbsValRand
+                      }
+                      else if (grepl("_best", OutPutTankName, 
+                        fixed = TRUE, ignore.case = TRUE)) {
+                        AbsRate <- AbsMean - AbsRange
+                      }
+                      else {
+                        AbsRate <- AbsMean
+                      }
+                      loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                        AbsRate)
+                    }
+                    else if (grepl(":", Absdf[NBSDeviceIndex, 
+                      LoadEnum], fixed = TRUE, ignore.case = TRUE)) {
+                      testString <- "80:90"
+                      AbsStr <- str_split(Absdf[NBSDeviceIndex, 
+                        LoadEnum], ":", n = Inf, simplify = FALSE)
+                      AbsMin <- as.numeric(AbsStr[[1]][1])
+                      AbsMax <- as.numeric(AbsStr[[1]][2])
+                      if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                        ignore.case = TRUE)) {
+                        AbsRate <- AbsMin
+                      }
+                      else if (grepl("_rand", OutPutTankName, 
+                        fixed = TRUE, ignore.case = TRUE)) {
+                        AbsValRand <- runif(1, min = AbsMin, 
+                          max = AbsMax)
+                        AbsRate <- AbsValRand
+                      }
+                      else if (grepl("_best", OutPutTankName, 
+                        fixed = TRUE, ignore.case = TRUE)) {
+                        AbsRate <- AbsMax
+                      }
+                      else {
+                        AbsRate <- ((AbsMin - AbsMax)/2)
+                      }
+                      loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                        AbsRate)
+                    }
+                    else if (grepl("&", Absdf[NBSDeviceIndex, 
+                      LoadEnum], fixed = TRUE, ignore.case = TRUE)) {
+                      testString <- "80&20.1"
+                      AbsStr <- str_split(Absdf[NBSDeviceIndex, 
+                        LoadEnum], "&", n = Inf, simplify = FALSE)
+                      AbsMean <- as.numeric(AbsStr[[1]][1])
+                      AbsSD <- as.numeric(AbsStr[[1]][2])
+                      if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                        ignore.case = TRUE)) {
+                        AbsRate <- AbsMean - AbsSD
+                      }
+                      else if (grepl("_rand", OutPutTankName, 
+                        fixed = TRUE, ignore.case = TRUE)) {
+                        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                        AbsRate <- AbsValRand
+                      }
+                      else if (grepl("_best", OutPutTankName, 
+                        fixed = TRUE, ignore.case = TRUE)) {
+                        AbsRate <- AbsMean + AbsSD
+                      }
+                      else {
+                        AbsRate <- ((AbsMin - AbsMax)/2)
+                      }
+                      loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                        AbsRate)
+                    }
+                    else {
+                      loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                        as.numeric(Absdf[NBSDeviceIndex, LoadEnum]))
+                    }
+                  }
+                  if (NBSDevType == "lm.filter") {
+                    zz <- textConnection("tempConnection", "wb")
+                    TEXT <- ""
+                    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+                    if (is.na(TEXT)) {
+                    }
+                    else {
+                      OutModel <- readRDS(textConnection(TEXT))
+                      Conditions <- OutModel$coefficients
+                      names(Conditions) <- names(OutModel$coefficients)
+                      names(Conditions)[1] <- loadingName
+                      Conditions[1] <- 0
+                      Conditional_index <- 0
+                      for (i in 2:length(Conditions)) {
+                        ConditionName <- names(Conditions)[i]
+                        Conditional_index <- grep(ConditionName, 
+                          colnames(dfSysTanks), ignore.case = TRUE)
+                        if (length(Conditional_index) > 0) {
+                          Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                            Conditional_index]
+                        }
+                        else {
+                          Conditional_index <- grep(ConditionName, 
+                            colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                          if (length(Conditional_index) > 0) {
+                            Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                              Conditional_index]
+                          }
+                          else {
+                            message("Equation Parameter Not Found. Please Check the loadings Table")
+                          }
+                        }
+                        Conditional_index <- 0
+                      }
+                      if (ConditionName == "FlowCapacityRatio") {
+                        Conditional_index <- grep("FlowRate", 
+                          colnames(loaddf), ignore.case = TRUE)
+                        FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                        Conditional_index <- grep("CAPACITY", 
+                          colnames(Absdf), ignore.case = TRUE)
+                        CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                        CapacityR <- as.numeric(CapacityR)
+                        Conditional_index <- grep("FlowCapacityRatio", 
+                          names(Conditions), ignore.case = TRUE)
+                        Conditions[Conditional_index] <- FlowR/CapacityR
+                      }
+                      CaseModeldf <<- data.frame(as.list(Conditions))
+                      OutModel <<- OutModel
+                      AbstractionPercent <- iLinear(OutModel, 
+                        CaseModeldf)
+                      loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                        AbstractionPercent)
+                      CaseModeldf <<- 0
+                      OutModeldf <<- 0
+                    }
+                  }
+                  if (NBSDevType == "glm.filter") {
+                    zz <- textConnection("tempConnection", "wb")
+                    TEXT <- ""
+                    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+                    if (is.na(TEXT)) {
+                    }
+                    else {
+                      OutModel <- readRDS(textConnection(TEXT))
+                      Conditions <- OutModel$coefficients
+                      names(Conditions) <- names(OutModel$coefficients)
+                      names(Conditions)[1] <- loadingName
+                      Conditions[1] <- 0
+                      Conditional_index <- 0
+                      for (i in 2:length(Conditions)) {
+                        ConditionName <- names(Conditions)[i]
+                        Conditional_index <- grep(ConditionName, 
+                          colnames(dfSysTanks), ignore.case = TRUE)
+                        if (length(Conditional_index) > 0) {
+                          Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                            Conditional_index]
+                        }
+                        else {
+                          Conditional_index <- grep(ConditionName, 
+                            colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                          if (length(Conditional_index) > 0) {
+                            Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                              Conditional_index]
+                          }
+                          else {
+                            message("Equation Parameter Not Found. Please Check the loadings Table")
+                          }
+                        }
+                        Conditional_index <- 0
+                      }
+                      if (ConditionName == "FlowCapacityRatio") {
+                        Conditional_index <- grep("FlowRate", 
+                          colnames(loaddf), ignore.case = TRUE)
+                        FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                        Conditional_index <- grep("CAPACITY", 
+                          colnames(Absdf), ignore.case = TRUE)
+                        CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                        CapacityR <- as.numeric(CapacityR)
+                        Conditional_index <- grep("FlowCapacityRatio", 
+                          names(Conditions), ignore.case = TRUE)
+                        Conditions[Conditional_index] <- FlowR/CapacityR
+                      }
+                      CaseModeldf <<- data.frame(as.list(Conditions))
+                      OutModel <<- OutModel
+                      AbstractionPercent <- iGlm(OutModel, CaseModeldf)
+                      loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                        AbstractionPercent)
+                    }
+                  }
+                  if (NBSDevType == "segmented.filter") {
+                    OutModel <- 0
+                    CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+                    XPLStart <<- XPLEnd
+                    XPLEnd <<- XPLStart + CaseLoadMVol
+                    loadExtract <- iSegmentedCaller(OutModel, 
+                      CaseEnum, LoadEnum, loadingName, XPLStart, 
+                      XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, 
+                      TimeStep)
+                  }
+                  if (NBSDevType == "CWBiModel.filter") {
+                    loadExtract <- iCWetland.BiModal.Caller(OutModel, 
+                      CaseEnum, LoadEnum, loadingName, XPLStart, 
+                      XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, 
+                      TimeStep)
+                  }
+                  if (NBSDevType == "Bespoke") {
+                  }
+                  if (exists("loadExtract")) {
+                    if (is.na(loadExtract)) {
+                      loadExtract <- 0
+                    }
+                    if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+                      loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+                    }
+                    NBSRetentionFldIndex <- grep("^retention_time$", 
+                      colnames(Absdf), ignore.case = TRUE)
+                    NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, 
+                      NBSRetentionFldIndex])
+                    CaseLoadM[(TimeStep + NBSRetentionTime), 
+                      LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - 
+                      loadExtract
+                    CaseLoadM[TimeStep, LoadEnum] <- 0
+                    if (BiPRatSwitch <- TRUE) {
+                      oFlowCheck <- grep("overflow", tankName2, 
+                        ignore.case = TRUE)
+                      if (identical(oFlowCheck, integer(0))) {
+                      }
+                      else {
+                        CheckBiPTable <- if (exists("BiPTable")) 
+                          TRUE
+                        else FALSE
+                        BiPCheckRank <- 0
+                        if (CheckBiPTable == TRUE) {
+                          BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                            tankName2)
+                          if (length(BiPtankNameIndex) > 0) {
+                            BiPCheckRank <- 1
+                          }
+                          else {
+                            new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                              names(BiPTable)))
+                            new_row_BiP <- as.data.frame(new_row, 
+                              stringsAsFactors = FALSE)
+                            BiPTable <- rbind(BiPTable, new_row_BiP)
+                            BiPTable$NBSOutTank <- c(tankName2)
+                            BiPLastRow <- length(BiPTable[1])
+                            BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                            BiPCheckRank <- 2
+                          }
+                        }
+                        else {
+                          BiPTable <- BiPRatioTable[0, ]
+                          new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                            names(BiPTable)))
+                          new_row_BiP <- as.data.frame(new_row, 
+                            stringsAsFactors = FALSE)
+                          BiPTable <- rbind(BiPTable, new_row_BiP)
+                          NBSOutTank <- c(tankName2)
+                          BiPTable <- cbind(NBSOutTank, BiPTable)
+                          BiPCheckRank <- 3
+                        }
+                        loadingsColNames <- colnames(CaseLoadM)
+                        loadingName <- loadingsColNames[LoadEnum]
+                        loadingBiPIndex <- grep(loadingName, 
+                          colnames(BiPRatioTable))
+                        i <- 0
+                        BiPLastRow <- length(BiPTable[1])
+                        for (i in loadingBiPIndex) {
+                          if (i > 1) {
+                            if (BiPCheckRank == 1) {
+                              BiPUpdateRow <- BiPtankNameIndex
+                            }
+                            else {
+                              BiPUpdateRow <- BiPLastRow
+                            }
+                            BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                              tankName2)
+                            BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                              i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                              i])
+                            BiPLoadingName <- rownames(BiPTable[i])
+                            CaseLoadMFieldIndex <- grep(BiPLoadingName, 
+                              colnames(CaseLoadM), ignore.case = TRUE)
+                            if (length(CaseLoadMFieldIndex) > 
+                              0) {
+                              CaseLoadM[(TimeStep + NBSRetentionTime), 
+                                CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                                CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                                (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                                  i])
+                            }
+                          }
+                        }
+                      }
+                    }
+                    filterApplied <- 1
+                  }
+                  else {
+                    loadExtract <- 0
+                  }
+                  print(loadExtract)
+                  Cycle <- Cycle - 1
+                }
+                print(CaseLoadM)
+            }
+        }
+        LoadEnum <- LoadEnum + 1
     }
-    print(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum])
+    if (filterApplied == 1) {
+        CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[(TimeStep + 
+            NBSRetentionTime), CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, 
+            CaseLoadMTotVolIndex]
+        if (is.na(CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex])) {
+            CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, 
+                CaseLoadMTotVolIndex]
+        }
+    }
+    NBSCalcOutList <- list(dfSysTanks, CaseLoadM)
+    return(NBSCalcOutList)
+}
+debug at NICER_Main3.R#428: LoadEnum <- 1
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+debug at NICER_Main3.R#439: FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
+debug at NICER_Main3.R#440: Absdf1 <- Absdf
+debug at NICER_Main3.R#441: Absdf <- Absdf1
+debug at NICER_Main3.R#442: Systedf1 <- Systemdf
+debug at NICER_Main3.R#443: CaseOutPut1 <- CaseOutPut
+debug at NICER_Main3.R#448: NBSDeviceOutputTo1 <- NBSDeviceOutputTo
+debug at NICER_Main3.R#449: tankName3 <- tankName2
+debug at NICER_Main3.R#451: Cycle <- 1
+debug at NICER_Main3.R#454: AbsdfDevTypeIndex <- grep("^DeviceType$", colnames(Absdf), ignore.case = TRUE)
+debug at NICER_Main3.R#455: NBSDevType <- Absdf[NBSDeviceIndex, AbsdfDevTypeIndex]
+debug at NICER_Main3.R#463: AbsdfCapacityIndex <- grep("^CAPACITY$", colnames(Absdf), ignore.case = TRUE)
+debug at NICER_Main3.R#464: NBSCapacity <- Absdf[NBSDeviceIndex, AbsdfCapacityIndex]
+debug at NICER_Main3.R#465: NBSCapacity <- as.numeric(NBSCapacity)
+debug at NICER_Main3.R#466: if (length(NBSCapacity) == 0) {
+    NBSCapacity <- 1e+09
+}
+debug at NICER_Main3.R#467: if (is.null(NBSCapacity)) {
+    NBSCapacity <- 1e+09
+}
+debug at NICER_Main3.R#468: if (is.na(NBSCapacity)) {
+    NBSCapacity <- 1e+09
+}
+debug at NICER_Main3.R#475: tankName <- NBSDeviceOutputTo
+debug at NICER_Main3.R#481: Load1 <- 0
+debug at NICER_Main3.R#482: Vol1 <- 0
+debug at NICER_Main3.R#484: CaseLoadMTotVolIndex <- grep("^TotalVolume$", colnames(CaseLoadM), 
+    ignore.case = TRUE)
+debug at NICER_Main3.R#487: CaseLoadMIndex1 <- 1
+debug at NICER_Main3.R#488: CaseLoadMIndex2 <- 1
+debug at NICER_Main3.R#490: TimeStepHold <- TimeStep
+debug at NICER_Main3.R#492: CaseLoadMIndex1 <- TimeStep
+debug at NICER_Main3.R#495: while (CaseLoadMIndex1 <= length(CaseLoadM[, 1])) {
+    TimeStep <- CaseLoadMIndex1
+    CaseLoadMTotalVolume <- CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
+    if (is.na(CaseLoadMTotalVolume)) {
+    }
+    else {
+        overflowvol <- CaseLoadMTotalVolume - NBSCapacity
+        if (overflowvol > 0) {
+            CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity
+        }
+        if (overflowvol < 0) 
+            overflowvol <- 0
+        if (overflowvol > 0) {
+            CaseLoadMIndex2 <- 1
+            while (CaseLoadMIndex2 <= length(CaseLoadM[1, ])) {
+                if (is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])) {
+                  NoLoad <- 1
+                }
+                else {
+                  LoadEnum <- as.integer(CaseLoadMIndex2)
+                  if (CaseLoadMIndex2 == CaseLoadMTotVolIndex) {
+                    Test <- 1
+                  }
+                  else {
+                    Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+                    Vol1 <- overflowvol
+                    if (exists("CaseEnum") == FALSE) {
+                      CaseEnum <- -1
+                    }
+                    dfSysTanksPlusoverflow <- iTank(tankName, 
+                      CaseOutPut, CaseEnum, MixSwitch, IOSwitch, 
+                      dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+                    dfSysTanksLength <- length(dfSysTanks[, 1])
+                    dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+                      1])
+                    if (is.null(dfSysTanksLength)) {
+                      dfSysTanksLength <- 0
+                      dfSysTanksPlusoverflowlength <- 1
+                    }
+                    dfSysTanks <- dfSysTanksPlusoverflow
+                    if (dfSysTanksLength < dfSysTanksPlusoverflowlength) {
+                      if (LoadEnum == 1) {
+                        dfSysTanksIndex <- which(dfSysTanks$TankCol == 
+                          tankName)
+                        templist <- colnames(dfSysTanks[[1, 2]])
+                        aTankVolIndex <- grep("^TotalVolume$", 
+                          colnames(dfSysTanks), ignore.case = TRUE)
+                        aTankmyDFTotVolIndex <- grep("^TotalVolume$", 
+                          templist, ignore.case = TRUE)
+                        Vol2 <- dfSysTanks[[dfSysTanksIndex, 
+                          2]][CaseLoadMIndex1, aTankmyDFTotVolIndex]
+                        dfSysTanks <- dfSysTanksPlusoverflow
+                        Load2 <- dfSysTanks[[dfSysTanksIndex, 
+                          2]][CaseLoadMIndex1, LoadEnum]
+                        mixedLoadList <- iMix(Vol1, Load1, Vol2, 
+                          Load2)
+                        mixedLoad <- as.numeric(mixedLoadList[[1]])
+                        mixedVol <- as.numeric(mixedLoadList[[2]])
+                        dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                          LoadEnum] <- mixedLoad
+                        if (is.na(dfSysTanks[[dfSysTanksIndex, 
+                          2]][CaseLoadMIndex1, aTankmyDFTotVolIndex])) {
+                          dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                            aTankmyDFTotVolIndex] <- Vol1
+                        }
+                        else {
+                          dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                            aTankmyDFTotVolIndex] <- dfSysTanks[[1, 
+                            2]][CaseLoadMIndex1, aTankmyDFTotVolIndex] + 
+                            Vol1
+                        }
+                      }
+                    }
+                  }
+                }
+                CaseLoadMIndex2 <- CaseLoadMIndex2 + 1
+            }
+        }
+    }
+    CaseLoadMIndex1 <- CaseLoadMIndex1 + 1
+}
+debug at NICER_Main3.R#497: TimeStep <- CaseLoadMIndex1
+debug at NICER_Main3.R#499: CaseLoadMTotalVolume <- CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
+debug at NICER_Main3.R#500: if (is.na(CaseLoadMTotalVolume)) {
 } else {
-    dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, 
+    overflowvol <- CaseLoadMTotalVolume - NBSCapacity
+    if (overflowvol > 0) {
+        CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity
+    }
+    if (overflowvol < 0) 
+        overflowvol <- 0
+    if (overflowvol > 0) {
+        CaseLoadMIndex2 <- 1
+        while (CaseLoadMIndex2 <= length(CaseLoadM[1, ])) {
+            if (is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])) {
+                NoLoad <- 1
+            }
+            else {
+                LoadEnum <- as.integer(CaseLoadMIndex2)
+                if (CaseLoadMIndex2 == CaseLoadMTotVolIndex) {
+                  Test <- 1
+                }
+                else {
+                  Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+                  Vol1 <- overflowvol
+                  if (exists("CaseEnum") == FALSE) {
+                    CaseEnum <- -1
+                  }
+                  dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, 
+                    CaseEnum, MixSwitch, IOSwitch, dfSysTanks, 
+                    Load1, Vol1, TimeStep, LoadEnum)
+                  dfSysTanksLength <- length(dfSysTanks[, 1])
+                  dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+                    1])
+                  if (is.null(dfSysTanksLength)) {
+                    dfSysTanksLength <- 0
+                    dfSysTanksPlusoverflowlength <- 1
+                  }
+                  dfSysTanks <- dfSysTanksPlusoverflow
+                  if (dfSysTanksLength < dfSysTanksPlusoverflowlength) {
+                    if (LoadEnum == 1) {
+                      dfSysTanksIndex <- which(dfSysTanks$TankCol == 
+                        tankName)
+                      templist <- colnames(dfSysTanks[[1, 2]])
+                      aTankVolIndex <- grep("^TotalVolume$", 
+                        colnames(dfSysTanks), ignore.case = TRUE)
+                      aTankmyDFTotVolIndex <- grep("^TotalVolume$", 
+                        templist, ignore.case = TRUE)
+                      Vol2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                        aTankmyDFTotVolIndex]
+                      dfSysTanks <- dfSysTanksPlusoverflow
+                      Load2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                        LoadEnum]
+                      mixedLoadList <- iMix(Vol1, Load1, Vol2, 
+                        Load2)
+                      mixedLoad <- as.numeric(mixedLoadList[[1]])
+                      mixedVol <- as.numeric(mixedLoadList[[2]])
+                      dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                        LoadEnum] <- mixedLoad
+                      if (is.na(dfSysTanks[[dfSysTanksIndex, 
+                        2]][CaseLoadMIndex1, aTankmyDFTotVolIndex])) {
+                        dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                          aTankmyDFTotVolIndex] <- Vol1
+                      }
+                      else {
+                        dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                          aTankmyDFTotVolIndex] <- dfSysTanks[[1, 
+                          2]][CaseLoadMIndex1, aTankmyDFTotVolIndex] + 
+                          Vol1
+                      }
+                    }
+                  }
+                }
+            }
+            CaseLoadMIndex2 <- CaseLoadMIndex2 + 1
+        }
+    }
+}
+debug at NICER_Main3.R#507: overflowvol <- CaseLoadMTotalVolume - NBSCapacity
+debug at NICER_Main3.R#508: if (overflowvol > 0) {
+    CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity
+}
+debug at NICER_Main3.R#509: CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity
+debug at NICER_Main3.R#513: if (overflowvol < 0) overflowvol <- 0
+debug at NICER_Main3.R#515: if (overflowvol > 0) {
+    CaseLoadMIndex2 <- 1
+    while (CaseLoadMIndex2 <= length(CaseLoadM[1, ])) {
+        if (is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])) {
+            NoLoad <- 1
+        }
+        else {
+            LoadEnum <- as.integer(CaseLoadMIndex2)
+            if (CaseLoadMIndex2 == CaseLoadMTotVolIndex) {
+                Test <- 1
+            }
+            else {
+                Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+                Vol1 <- overflowvol
+                if (exists("CaseEnum") == FALSE) {
+                  CaseEnum <- -1
+                }
+                dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, 
+                  CaseEnum, MixSwitch, IOSwitch, dfSysTanks, 
+                  Load1, Vol1, TimeStep, LoadEnum)
+                dfSysTanksLength <- length(dfSysTanks[, 1])
+                dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+                  1])
+                if (is.null(dfSysTanksLength)) {
+                  dfSysTanksLength <- 0
+                  dfSysTanksPlusoverflowlength <- 1
+                }
+                dfSysTanks <- dfSysTanksPlusoverflow
+                if (dfSysTanksLength < dfSysTanksPlusoverflowlength) {
+                  if (LoadEnum == 1) {
+                    dfSysTanksIndex <- which(dfSysTanks$TankCol == 
+                      tankName)
+                    templist <- colnames(dfSysTanks[[1, 2]])
+                    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
+                      ignore.case = TRUE)
+                    aTankmyDFTotVolIndex <- grep("^TotalVolume$", 
+                      templist, ignore.case = TRUE)
+                    Vol2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                      aTankmyDFTotVolIndex]
+                    dfSysTanks <- dfSysTanksPlusoverflow
+                    Load2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                      LoadEnum]
+                    mixedLoadList <- iMix(Vol1, Load1, Vol2, 
+                      Load2)
+                    mixedLoad <- as.numeric(mixedLoadList[[1]])
+                    mixedVol <- as.numeric(mixedLoadList[[2]])
+                    dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                      LoadEnum] <- mixedLoad
+                    if (is.na(dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                      aTankmyDFTotVolIndex])) {
+                      dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                        aTankmyDFTotVolIndex] <- Vol1
+                    }
+                    else {
+                      dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                        aTankmyDFTotVolIndex] <- dfSysTanks[[1, 
+                        2]][CaseLoadMIndex1, aTankmyDFTotVolIndex] + 
+                        Vol1
+                    }
+                  }
+                }
+            }
+        }
+        CaseLoadMIndex2 <- CaseLoadMIndex2 + 1
+    }
+}
+debug at NICER_Main3.R#517: CaseLoadMIndex2 <- 1
+debug at NICER_Main3.R#518: while (CaseLoadMIndex2 <= length(CaseLoadM[1, ])) {
+    if (is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])) {
+        NoLoad <- 1
+    }
+    else {
+        LoadEnum <- as.integer(CaseLoadMIndex2)
+        if (CaseLoadMIndex2 == CaseLoadMTotVolIndex) {
+            Test <- 1
+        }
+        else {
+            Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+            Vol1 <- overflowvol
+            if (exists("CaseEnum") == FALSE) {
+                CaseEnum <- -1
+            }
+            dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, 
+                CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, 
+                Vol1, TimeStep, LoadEnum)
+            dfSysTanksLength <- length(dfSysTanks[, 1])
+            dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+                1])
+            if (is.null(dfSysTanksLength)) {
+                dfSysTanksLength <- 0
+                dfSysTanksPlusoverflowlength <- 1
+            }
+            dfSysTanks <- dfSysTanksPlusoverflow
+            if (dfSysTanksLength < dfSysTanksPlusoverflowlength) {
+                if (LoadEnum == 1) {
+                  dfSysTanksIndex <- which(dfSysTanks$TankCol == 
+                    tankName)
+                  templist <- colnames(dfSysTanks[[1, 2]])
+                  aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
+                    ignore.case = TRUE)
+                  aTankmyDFTotVolIndex <- grep("^TotalVolume$", 
+                    templist, ignore.case = TRUE)
+                  Vol2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                    aTankmyDFTotVolIndex]
+                  dfSysTanks <- dfSysTanksPlusoverflow
+                  Load2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                    LoadEnum]
+                  mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+                  mixedLoad <- as.numeric(mixedLoadList[[1]])
+                  mixedVol <- as.numeric(mixedLoadList[[2]])
+                  dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                    LoadEnum] <- mixedLoad
+                  if (is.na(dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                    aTankmyDFTotVolIndex])) {
+                    dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                      aTankmyDFTotVolIndex] <- Vol1
+                  }
+                  else {
+                    dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                      aTankmyDFTotVolIndex] <- dfSysTanks[[1, 
+                      2]][CaseLoadMIndex1, aTankmyDFTotVolIndex] + 
+                      Vol1
+                  }
+                }
+            }
+        }
+    }
+    CaseLoadMIndex2 <- CaseLoadMIndex2 + 1
+}
+debug at NICER_Main3.R#520: if (is.na(CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2])) {
+    NoLoad <- 1
+} else {
+    LoadEnum <- as.integer(CaseLoadMIndex2)
+    if (CaseLoadMIndex2 == CaseLoadMTotVolIndex) {
+        Test <- 1
+    }
+    else {
+        Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+        Vol1 <- overflowvol
+        if (exists("CaseEnum") == FALSE) {
+            CaseEnum <- -1
+        }
+        dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, 
+            CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, 
+            Vol1, TimeStep, LoadEnum)
+        dfSysTanksLength <- length(dfSysTanks[, 1])
+        dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+            1])
+        if (is.null(dfSysTanksLength)) {
+            dfSysTanksLength <- 0
+            dfSysTanksPlusoverflowlength <- 1
+        }
+        dfSysTanks <- dfSysTanksPlusoverflow
+        if (dfSysTanksLength < dfSysTanksPlusoverflowlength) {
+            if (LoadEnum == 1) {
+                dfSysTanksIndex <- which(dfSysTanks$TankCol == 
+                  tankName)
+                templist <- colnames(dfSysTanks[[1, 2]])
+                aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
+                  ignore.case = TRUE)
+                aTankmyDFTotVolIndex <- grep("^TotalVolume$", 
+                  templist, ignore.case = TRUE)
+                Vol2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                  aTankmyDFTotVolIndex]
+                dfSysTanks <- dfSysTanksPlusoverflow
+                Load2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                  LoadEnum]
+                mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+                mixedLoad <- as.numeric(mixedLoadList[[1]])
+                mixedVol <- as.numeric(mixedLoadList[[2]])
+                dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                  LoadEnum] <- mixedLoad
+                if (is.na(dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                  aTankmyDFTotVolIndex])) {
+                  dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                    aTankmyDFTotVolIndex] <- Vol1
+                }
+                else {
+                  dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                    aTankmyDFTotVolIndex] <- dfSysTanks[[1, 2]][CaseLoadMIndex1, 
+                    aTankmyDFTotVolIndex] + Vol1
+                }
+            }
+        }
+    }
+}
+debug at NICER_Main3.R#521: LoadEnum <- as.integer(CaseLoadMIndex2)
+debug at NICER_Main3.R#524: if (CaseLoadMIndex2 == CaseLoadMTotVolIndex) {
+    Test <- 1
+} else {
+    Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+    Vol1 <- overflowvol
+    if (exists("CaseEnum") == FALSE) {
+        CaseEnum <- -1
+    }
+    dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, CaseEnum, 
         MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, 
         LoadEnum)
-    CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
-    loadTracker[CaseEnum, LoadEnum] <- Load1
-    loadTracker[CaseEnum, FlowRateIndex] <- Vol1
-    dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum] <- Load1
-    templist <- colnames(dfSysTanks[[1, 2]])
-    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
-    aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
-    if (LoadEnum == 1) {
-        CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
-        if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
-            aTankmyDFTotVolIndex])) {
-            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- Vol1
+    dfSysTanksLength <- length(dfSysTanks[, 1])
+    dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+        1])
+    if (is.null(dfSysTanksLength)) {
+        dfSysTanksLength <- 0
+        dfSysTanksPlusoverflowlength <- 1
+    }
+    dfSysTanks <- dfSysTanksPlusoverflow
+    if (dfSysTanksLength < dfSysTanksPlusoverflowlength) {
+        if (LoadEnum == 1) {
+            dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
+            templist <- colnames(dfSysTanks[[1, 2]])
+            aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
+                ignore.case = TRUE)
+            aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, 
+                ignore.case = TRUE)
+            Vol2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                aTankmyDFTotVolIndex]
+            dfSysTanks <- dfSysTanksPlusoverflow
+            Load2 <- dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                LoadEnum]
+            mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+            mixedLoad <- as.numeric(mixedLoadList[[1]])
+            mixedVol <- as.numeric(mixedLoadList[[2]])
+            dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                LoadEnum] <- mixedLoad
+            if (is.na(dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                aTankmyDFTotVolIndex])) {
+                dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                  aTankmyDFTotVolIndex] <- Vol1
+            }
+            else {
+                dfSysTanks[[dfSysTanksIndex, 2]][CaseLoadMIndex1, 
+                  aTankmyDFTotVolIndex] <- dfSysTanks[[1, 2]][CaseLoadMIndex1, 
+                  aTankmyDFTotVolIndex] + Vol1
+            }
+        }
+    }
+}
+debug at NICER_Main3.R#542: Load1 <- CaseLoadM[CaseLoadMIndex1, CaseLoadMIndex2]
+debug at NICER_Main3.R#543: Vol1 <- overflowvol
+debug at NICER_Main3.R#544: if (exists("CaseEnum") == FALSE) {
+    CaseEnum <- -1
+}
+debug at NICER_Main3.R#545: CaseEnum <- -1
+debug at NICER_Main3.R#548: dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, CaseEnum, 
+    MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
+debug at NICER_Main3.R#552: dfSysTanksLength <- length(dfSysTanks[, 1])
+debug at NICER_Main3.R#553: dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[, 
+    1])
+debug at NICER_Main3.R#614: CaseLoadMIndex1 <- CaseLoadMIndex1 + 1
+debug at NICER_Main3.R#618: TimeStep <- TimeStepHold
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+debug at NICER_Main3.R#690: if (is.null(CaseLoadM[TimeStep, LoadEnum])) {
+    caseloadisnull <- 1
+} else if (is.na(CaseLoadM[TimeStep, LoadEnum])) {
+    caseloadisna <- 1
+} else {
+    if (CaseLoadM[TimeStep, LoadEnum] > 0) {
+        Cycle <- 1
+        while (Cycle > 0) {
+            if (NBSDevType == "simple.filter") {
+                browser("Simple Filt")
+                if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], 
+                  fixed = TRUE, ignore.case = TRUE)) {
+                  testString <- "87.2±3"
+                  AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                    "±", n = Inf, simplify = FALSE)
+                  AbsMean <- as.numeric(AbsStr[[1]][1])
+                  AbsRange <- as.numeric(AbsStr[[1]][2])
+                  if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean + AbsRange
+                  }
+                  else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsSD = ((AbsMean + AbsRange) - (AbsMean - 
+                      AbsRange))/4
+                    AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                    AbsRate <- AbsValRand
+                  }
+                  else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean - AbsRange
+                  }
+                  else {
+                    AbsRate <- AbsMean
+                  }
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbsRate)
+                }
+                else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], 
+                  fixed = TRUE, ignore.case = TRUE)) {
+                  testString <- "80:90"
+                  AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                    ":", n = Inf, simplify = FALSE)
+                  AbsMin <- as.numeric(AbsStr[[1]][1])
+                  AbsMax <- as.numeric(AbsStr[[1]][2])
+                  if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMin
+                  }
+                  else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+                    AbsRate <- AbsValRand
+                  }
+                  else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMax
+                  }
+                  else {
+                    AbsRate <- ((AbsMin - AbsMax)/2)
+                  }
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbsRate)
+                }
+                else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], 
+                  fixed = TRUE, ignore.case = TRUE)) {
+                  testString <- "80&20.1"
+                  AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                    "&", n = Inf, simplify = FALSE)
+                  AbsMean <- as.numeric(AbsStr[[1]][1])
+                  AbsSD <- as.numeric(AbsStr[[1]][2])
+                  if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean - AbsSD
+                  }
+                  else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                    AbsRate <- AbsValRand
+                  }
+                  else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean + AbsSD
+                  }
+                  else {
+                    AbsRate <- ((AbsMin - AbsMax)/2)
+                  }
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbsRate)
+                }
+                else {
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    as.numeric(Absdf[NBSDeviceIndex, LoadEnum]))
+                }
+            }
+            if (NBSDevType == "lm.filter") {
+                zz <- textConnection("tempConnection", "wb")
+                TEXT <- ""
+                TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+                if (is.na(TEXT)) {
+                }
+                else {
+                  OutModel <- readRDS(textConnection(TEXT))
+                  Conditions <- OutModel$coefficients
+                  names(Conditions) <- names(OutModel$coefficients)
+                  names(Conditions)[1] <- loadingName
+                  Conditions[1] <- 0
+                  Conditional_index <- 0
+                  for (i in 2:length(Conditions)) {
+                    ConditionName <- names(Conditions)[i]
+                    Conditional_index <- grep(ConditionName, 
+                      colnames(dfSysTanks), ignore.case = TRUE)
+                    if (length(Conditional_index) > 0) {
+                      Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                        Conditional_index]
+                    }
+                    else {
+                      Conditional_index <- grep(ConditionName, 
+                        colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                      if (length(Conditional_index) > 0) {
+                        Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                          Conditional_index]
+                      }
+                      else {
+                        message("Equation Parameter Not Found. Please Check the loadings Table")
+                      }
+                    }
+                    Conditional_index <- 0
+                  }
+                  if (ConditionName == "FlowCapacityRatio") {
+                    Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                      ignore.case = TRUE)
+                    FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                    Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                      ignore.case = TRUE)
+                    CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                    CapacityR <- as.numeric(CapacityR)
+                    Conditional_index <- grep("FlowCapacityRatio", 
+                      names(Conditions), ignore.case = TRUE)
+                    Conditions[Conditional_index] <- FlowR/CapacityR
+                  }
+                  CaseModeldf <<- data.frame(as.list(Conditions))
+                  OutModel <<- OutModel
+                  AbstractionPercent <- iLinear(OutModel, CaseModeldf)
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbstractionPercent)
+                  CaseModeldf <<- 0
+                  OutModeldf <<- 0
+                }
+            }
+            if (NBSDevType == "glm.filter") {
+                zz <- textConnection("tempConnection", "wb")
+                TEXT <- ""
+                TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+                if (is.na(TEXT)) {
+                }
+                else {
+                  OutModel <- readRDS(textConnection(TEXT))
+                  Conditions <- OutModel$coefficients
+                  names(Conditions) <- names(OutModel$coefficients)
+                  names(Conditions)[1] <- loadingName
+                  Conditions[1] <- 0
+                  Conditional_index <- 0
+                  for (i in 2:length(Conditions)) {
+                    ConditionName <- names(Conditions)[i]
+                    Conditional_index <- grep(ConditionName, 
+                      colnames(dfSysTanks), ignore.case = TRUE)
+                    if (length(Conditional_index) > 0) {
+                      Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                        Conditional_index]
+                    }
+                    else {
+                      Conditional_index <- grep(ConditionName, 
+                        colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                      if (length(Conditional_index) > 0) {
+                        Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                          Conditional_index]
+                      }
+                      else {
+                        message("Equation Parameter Not Found. Please Check the loadings Table")
+                      }
+                    }
+                    Conditional_index <- 0
+                  }
+                  if (ConditionName == "FlowCapacityRatio") {
+                    Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                      ignore.case = TRUE)
+                    FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                    Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                      ignore.case = TRUE)
+                    CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                    CapacityR <- as.numeric(CapacityR)
+                    Conditional_index <- grep("FlowCapacityRatio", 
+                      names(Conditions), ignore.case = TRUE)
+                    Conditions[Conditional_index] <- FlowR/CapacityR
+                  }
+                  CaseModeldf <<- data.frame(as.list(Conditions))
+                  OutModel <<- OutModel
+                  AbstractionPercent <- iGlm(OutModel, CaseModeldf)
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbstractionPercent)
+                }
+            }
+            if (NBSDevType == "segmented.filter") {
+                OutModel <- 0
+                CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+                XPLStart <<- XPLEnd
+                XPLEnd <<- XPLStart + CaseLoadMVol
+                loadExtract <- iSegmentedCaller(OutModel, CaseEnum, 
+                  LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, 
+                  dfSysTanks, SysTankCaseIndex, TimeStep)
+            }
+            if (NBSDevType == "CWBiModel.filter") {
+                loadExtract <- iCWetland.BiModal.Caller(OutModel, 
+                  CaseEnum, LoadEnum, loadingName, XPLStart, 
+                  XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, 
+                  TimeStep)
+            }
+            if (NBSDevType == "Bespoke") {
+            }
+            if (exists("loadExtract")) {
+                if (is.na(loadExtract)) {
+                  loadExtract <- 0
+                }
+                if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+                  loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+                }
+                NBSRetentionFldIndex <- grep("^retention_time$", 
+                  colnames(Absdf), ignore.case = TRUE)
+                NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, 
+                  NBSRetentionFldIndex])
+                CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+                  LoadEnum] - loadExtract
+                CaseLoadM[TimeStep, LoadEnum] <- 0
+                if (BiPRatSwitch <- TRUE) {
+                  oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+                  if (identical(oFlowCheck, integer(0))) {
+                  }
+                  else {
+                    CheckBiPTable <- if (exists("BiPTable")) 
+                      TRUE
+                    else FALSE
+                    BiPCheckRank <- 0
+                    if (CheckBiPTable == TRUE) {
+                      BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                        tankName2)
+                      if (length(BiPtankNameIndex) > 0) {
+                        BiPCheckRank <- 1
+                      }
+                      else {
+                        new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                          names(BiPTable)))
+                        new_row_BiP <- as.data.frame(new_row, 
+                          stringsAsFactors = FALSE)
+                        BiPTable <- rbind(BiPTable, new_row_BiP)
+                        BiPTable$NBSOutTank <- c(tankName2)
+                        BiPLastRow <- length(BiPTable[1])
+                        BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                        BiPCheckRank <- 2
+                      }
+                    }
+                    else {
+                      BiPTable <- BiPRatioTable[0, ]
+                      new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                        names(BiPTable)))
+                      new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                      BiPTable <- rbind(BiPTable, new_row_BiP)
+                      NBSOutTank <- c(tankName2)
+                      BiPTable <- cbind(NBSOutTank, BiPTable)
+                      BiPCheckRank <- 3
+                    }
+                    loadingsColNames <- colnames(CaseLoadM)
+                    loadingName <- loadingsColNames[LoadEnum]
+                    loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+                    i <- 0
+                    BiPLastRow <- length(BiPTable[1])
+                    for (i in loadingBiPIndex) {
+                      if (i > 1) {
+                        if (BiPCheckRank == 1) {
+                          BiPUpdateRow <- BiPtankNameIndex
+                        }
+                        else {
+                          BiPUpdateRow <- BiPLastRow
+                        }
+                        BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                          tankName2)
+                        BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                          i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                          i])
+                        BiPLoadingName <- rownames(BiPTable[i])
+                        CaseLoadMFieldIndex <- grep(BiPLoadingName, 
+                          colnames(CaseLoadM), ignore.case = TRUE)
+                        if (length(CaseLoadMFieldIndex) > 0) {
+                          CaseLoadM[(TimeStep + NBSRetentionTime), 
+                            CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                            CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                            (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                              i])
+                        }
+                      }
+                    }
+                  }
+                }
+                filterApplied <- 1
+            }
+            else {
+                loadExtract <- 0
+            }
+            print(loadExtract)
+            Cycle <- Cycle - 1
+        }
+        print(CaseLoadM)
+    }
+}
+debug at NICER_Main3.R#690: if (is.na(CaseLoadM[TimeStep, LoadEnum])) {
+    caseloadisna <- 1
+} else {
+    if (CaseLoadM[TimeStep, LoadEnum] > 0) {
+        Cycle <- 1
+        while (Cycle > 0) {
+            if (NBSDevType == "simple.filter") {
+                browser("Simple Filt")
+                if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], 
+                  fixed = TRUE, ignore.case = TRUE)) {
+                  testString <- "87.2±3"
+                  AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                    "±", n = Inf, simplify = FALSE)
+                  AbsMean <- as.numeric(AbsStr[[1]][1])
+                  AbsRange <- as.numeric(AbsStr[[1]][2])
+                  if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean + AbsRange
+                  }
+                  else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsSD = ((AbsMean + AbsRange) - (AbsMean - 
+                      AbsRange))/4
+                    AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                    AbsRate <- AbsValRand
+                  }
+                  else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean - AbsRange
+                  }
+                  else {
+                    AbsRate <- AbsMean
+                  }
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbsRate)
+                }
+                else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], 
+                  fixed = TRUE, ignore.case = TRUE)) {
+                  testString <- "80:90"
+                  AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                    ":", n = Inf, simplify = FALSE)
+                  AbsMin <- as.numeric(AbsStr[[1]][1])
+                  AbsMax <- as.numeric(AbsStr[[1]][2])
+                  if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMin
+                  }
+                  else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+                    AbsRate <- AbsValRand
+                  }
+                  else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMax
+                  }
+                  else {
+                    AbsRate <- ((AbsMin - AbsMax)/2)
+                  }
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbsRate)
+                }
+                else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], 
+                  fixed = TRUE, ignore.case = TRUE)) {
+                  testString <- "80&20.1"
+                  AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                    "&", n = Inf, simplify = FALSE)
+                  AbsMean <- as.numeric(AbsStr[[1]][1])
+                  AbsSD <- as.numeric(AbsStr[[1]][2])
+                  if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean - AbsSD
+                  }
+                  else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                    AbsRate <- AbsValRand
+                  }
+                  else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                    ignore.case = TRUE)) {
+                    AbsRate <- AbsMean + AbsSD
+                  }
+                  else {
+                    AbsRate <- ((AbsMin - AbsMax)/2)
+                  }
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbsRate)
+                }
+                else {
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    as.numeric(Absdf[NBSDeviceIndex, LoadEnum]))
+                }
+            }
+            if (NBSDevType == "lm.filter") {
+                zz <- textConnection("tempConnection", "wb")
+                TEXT <- ""
+                TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+                if (is.na(TEXT)) {
+                }
+                else {
+                  OutModel <- readRDS(textConnection(TEXT))
+                  Conditions <- OutModel$coefficients
+                  names(Conditions) <- names(OutModel$coefficients)
+                  names(Conditions)[1] <- loadingName
+                  Conditions[1] <- 0
+                  Conditional_index <- 0
+                  for (i in 2:length(Conditions)) {
+                    ConditionName <- names(Conditions)[i]
+                    Conditional_index <- grep(ConditionName, 
+                      colnames(dfSysTanks), ignore.case = TRUE)
+                    if (length(Conditional_index) > 0) {
+                      Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                        Conditional_index]
+                    }
+                    else {
+                      Conditional_index <- grep(ConditionName, 
+                        colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                      if (length(Conditional_index) > 0) {
+                        Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                          Conditional_index]
+                      }
+                      else {
+                        message("Equation Parameter Not Found. Please Check the loadings Table")
+                      }
+                    }
+                    Conditional_index <- 0
+                  }
+                  if (ConditionName == "FlowCapacityRatio") {
+                    Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                      ignore.case = TRUE)
+                    FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                    Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                      ignore.case = TRUE)
+                    CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                    CapacityR <- as.numeric(CapacityR)
+                    Conditional_index <- grep("FlowCapacityRatio", 
+                      names(Conditions), ignore.case = TRUE)
+                    Conditions[Conditional_index] <- FlowR/CapacityR
+                  }
+                  CaseModeldf <<- data.frame(as.list(Conditions))
+                  OutModel <<- OutModel
+                  AbstractionPercent <- iLinear(OutModel, CaseModeldf)
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbstractionPercent)
+                  CaseModeldf <<- 0
+                  OutModeldf <<- 0
+                }
+            }
+            if (NBSDevType == "glm.filter") {
+                zz <- textConnection("tempConnection", "wb")
+                TEXT <- ""
+                TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+                if (is.na(TEXT)) {
+                }
+                else {
+                  OutModel <- readRDS(textConnection(TEXT))
+                  Conditions <- OutModel$coefficients
+                  names(Conditions) <- names(OutModel$coefficients)
+                  names(Conditions)[1] <- loadingName
+                  Conditions[1] <- 0
+                  Conditional_index <- 0
+                  for (i in 2:length(Conditions)) {
+                    ConditionName <- names(Conditions)[i]
+                    Conditional_index <- grep(ConditionName, 
+                      colnames(dfSysTanks), ignore.case = TRUE)
+                    if (length(Conditional_index) > 0) {
+                      Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                        Conditional_index]
+                    }
+                    else {
+                      Conditional_index <- grep(ConditionName, 
+                        colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                      if (length(Conditional_index) > 0) {
+                        Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                          Conditional_index]
+                      }
+                      else {
+                        message("Equation Parameter Not Found. Please Check the loadings Table")
+                      }
+                    }
+                    Conditional_index <- 0
+                  }
+                  if (ConditionName == "FlowCapacityRatio") {
+                    Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                      ignore.case = TRUE)
+                    FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                    Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                      ignore.case = TRUE)
+                    CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                    CapacityR <- as.numeric(CapacityR)
+                    Conditional_index <- grep("FlowCapacityRatio", 
+                      names(Conditions), ignore.case = TRUE)
+                    Conditions[Conditional_index] <- FlowR/CapacityR
+                  }
+                  CaseModeldf <<- data.frame(as.list(Conditions))
+                  OutModel <<- OutModel
+                  AbstractionPercent <- iGlm(OutModel, CaseModeldf)
+                  loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                    AbstractionPercent)
+                }
+            }
+            if (NBSDevType == "segmented.filter") {
+                OutModel <- 0
+                CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+                XPLStart <<- XPLEnd
+                XPLEnd <<- XPLStart + CaseLoadMVol
+                loadExtract <- iSegmentedCaller(OutModel, CaseEnum, 
+                  LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, 
+                  dfSysTanks, SysTankCaseIndex, TimeStep)
+            }
+            if (NBSDevType == "CWBiModel.filter") {
+                loadExtract <- iCWetland.BiModal.Caller(OutModel, 
+                  CaseEnum, LoadEnum, loadingName, XPLStart, 
+                  XPLEnd, NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, 
+                  TimeStep)
+            }
+            if (NBSDevType == "Bespoke") {
+            }
+            if (exists("loadExtract")) {
+                if (is.na(loadExtract)) {
+                  loadExtract <- 0
+                }
+                if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+                  loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+                }
+                NBSRetentionFldIndex <- grep("^retention_time$", 
+                  colnames(Absdf), ignore.case = TRUE)
+                NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, 
+                  NBSRetentionFldIndex])
+                CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+                  LoadEnum] - loadExtract
+                CaseLoadM[TimeStep, LoadEnum] <- 0
+                if (BiPRatSwitch <- TRUE) {
+                  oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+                  if (identical(oFlowCheck, integer(0))) {
+                  }
+                  else {
+                    CheckBiPTable <- if (exists("BiPTable")) 
+                      TRUE
+                    else FALSE
+                    BiPCheckRank <- 0
+                    if (CheckBiPTable == TRUE) {
+                      BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                        tankName2)
+                      if (length(BiPtankNameIndex) > 0) {
+                        BiPCheckRank <- 1
+                      }
+                      else {
+                        new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                          names(BiPTable)))
+                        new_row_BiP <- as.data.frame(new_row, 
+                          stringsAsFactors = FALSE)
+                        BiPTable <- rbind(BiPTable, new_row_BiP)
+                        BiPTable$NBSOutTank <- c(tankName2)
+                        BiPLastRow <- length(BiPTable[1])
+                        BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                        BiPCheckRank <- 2
+                      }
+                    }
+                    else {
+                      BiPTable <- BiPRatioTable[0, ]
+                      new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                        names(BiPTable)))
+                      new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                      BiPTable <- rbind(BiPTable, new_row_BiP)
+                      NBSOutTank <- c(tankName2)
+                      BiPTable <- cbind(NBSOutTank, BiPTable)
+                      BiPCheckRank <- 3
+                    }
+                    loadingsColNames <- colnames(CaseLoadM)
+                    loadingName <- loadingsColNames[LoadEnum]
+                    loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+                    i <- 0
+                    BiPLastRow <- length(BiPTable[1])
+                    for (i in loadingBiPIndex) {
+                      if (i > 1) {
+                        if (BiPCheckRank == 1) {
+                          BiPUpdateRow <- BiPtankNameIndex
+                        }
+                        else {
+                          BiPUpdateRow <- BiPLastRow
+                        }
+                        BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                          tankName2)
+                        BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                          i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                          i])
+                        BiPLoadingName <- rownames(BiPTable[i])
+                        CaseLoadMFieldIndex <- grep(BiPLoadingName, 
+                          colnames(CaseLoadM), ignore.case = TRUE)
+                        if (length(CaseLoadMFieldIndex) > 0) {
+                          CaseLoadM[(TimeStep + NBSRetentionTime), 
+                            CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                            CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                            (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                              i])
+                        }
+                      }
+                    }
+                  }
+                }
+                filterApplied <- 1
+            }
+            else {
+                loadExtract <- 0
+            }
+            print(loadExtract)
+            Cycle <- Cycle - 1
+        }
+        print(CaseLoadM)
+    }
+}
+debug at NICER_Main3.R#692: if (CaseLoadM[TimeStep, LoadEnum] > 0) {
+    Cycle <- 1
+    while (Cycle > 0) {
+        if (NBSDevType == "simple.filter") {
+            browser("Simple Filt")
+            if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], 
+                fixed = TRUE, ignore.case = TRUE)) {
+                testString <- "87.2±3"
+                AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                  "±", n = Inf, simplify = FALSE)
+                AbsMean <- as.numeric(AbsStr[[1]][1])
+                AbsRange <- as.numeric(AbsStr[[1]][2])
+                if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsRate <- AbsMean + AbsRange
+                }
+                else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsSD = ((AbsMean + AbsRange) - (AbsMean - 
+                    AbsRange))/4
+                  AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                  AbsRate <- AbsValRand
+                }
+                else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsRate <- AbsMean - AbsRange
+                }
+                else {
+                  AbsRate <- AbsMean
+                }
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                  AbsRate)
+            }
+            else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], 
+                fixed = TRUE, ignore.case = TRUE)) {
+                testString <- "80:90"
+                AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                  ":", n = Inf, simplify = FALSE)
+                AbsMin <- as.numeric(AbsStr[[1]][1])
+                AbsMax <- as.numeric(AbsStr[[1]][2])
+                if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsRate <- AbsMin
+                }
+                else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+                  AbsRate <- AbsValRand
+                }
+                else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsRate <- AbsMax
+                }
+                else {
+                  AbsRate <- ((AbsMin - AbsMax)/2)
+                }
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                  AbsRate)
+            }
+            else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], 
+                fixed = TRUE, ignore.case = TRUE)) {
+                testString <- "80&20.1"
+                AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                  "&", n = Inf, simplify = FALSE)
+                AbsMean <- as.numeric(AbsStr[[1]][1])
+                AbsSD <- as.numeric(AbsStr[[1]][2])
+                if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsRate <- AbsMean - AbsSD
+                }
+                else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                  AbsRate <- AbsValRand
+                }
+                else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                  ignore.case = TRUE)) {
+                  AbsRate <- AbsMean + AbsSD
+                }
+                else {
+                  AbsRate <- ((AbsMin - AbsMax)/2)
+                }
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                  AbsRate)
+            }
+            else {
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                  as.numeric(Absdf[NBSDeviceIndex, LoadEnum]))
+            }
+        }
+        if (NBSDevType == "lm.filter") {
+            zz <- textConnection("tempConnection", "wb")
+            TEXT <- ""
+            TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+            if (is.na(TEXT)) {
+            }
+            else {
+                OutModel <- readRDS(textConnection(TEXT))
+                Conditions <- OutModel$coefficients
+                names(Conditions) <- names(OutModel$coefficients)
+                names(Conditions)[1] <- loadingName
+                Conditions[1] <- 0
+                Conditional_index <- 0
+                for (i in 2:length(Conditions)) {
+                  ConditionName <- names(Conditions)[i]
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                    ignore.case = TRUE)
+                  if (length(Conditional_index) > 0) {
+                    Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                      Conditional_index]
+                  }
+                  else {
+                    Conditional_index <- grep(ConditionName, 
+                      colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                    if (length(Conditional_index) > 0) {
+                      Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                        Conditional_index]
+                    }
+                    else {
+                      message("Equation Parameter Not Found. Please Check the loadings Table")
+                    }
+                  }
+                  Conditional_index <- 0
+                }
+                if (ConditionName == "FlowCapacityRatio") {
+                  Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                    ignore.case = TRUE)
+                  FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                  Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                    ignore.case = TRUE)
+                  CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                  CapacityR <- as.numeric(CapacityR)
+                  Conditional_index <- grep("FlowCapacityRatio", 
+                    names(Conditions), ignore.case = TRUE)
+                  Conditions[Conditional_index] <- FlowR/CapacityR
+                }
+                CaseModeldf <<- data.frame(as.list(Conditions))
+                OutModel <<- OutModel
+                AbstractionPercent <- iLinear(OutModel, CaseModeldf)
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                  AbstractionPercent)
+                CaseModeldf <<- 0
+                OutModeldf <<- 0
+            }
+        }
+        if (NBSDevType == "glm.filter") {
+            zz <- textConnection("tempConnection", "wb")
+            TEXT <- ""
+            TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+            if (is.na(TEXT)) {
+            }
+            else {
+                OutModel <- readRDS(textConnection(TEXT))
+                Conditions <- OutModel$coefficients
+                names(Conditions) <- names(OutModel$coefficients)
+                names(Conditions)[1] <- loadingName
+                Conditions[1] <- 0
+                Conditional_index <- 0
+                for (i in 2:length(Conditions)) {
+                  ConditionName <- names(Conditions)[i]
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                    ignore.case = TRUE)
+                  if (length(Conditional_index) > 0) {
+                    Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                      Conditional_index]
+                  }
+                  else {
+                    Conditional_index <- grep(ConditionName, 
+                      colnames(dfSysTanks[[1, 2]]), ignore.case = TRUE)
+                    if (length(Conditional_index) > 0) {
+                      Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                        Conditional_index]
+                    }
+                    else {
+                      message("Equation Parameter Not Found. Please Check the loadings Table")
+                    }
+                  }
+                  Conditional_index <- 0
+                }
+                if (ConditionName == "FlowCapacityRatio") {
+                  Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                    ignore.case = TRUE)
+                  FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                  Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                    ignore.case = TRUE)
+                  CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                  CapacityR <- as.numeric(CapacityR)
+                  Conditional_index <- grep("FlowCapacityRatio", 
+                    names(Conditions), ignore.case = TRUE)
+                  Conditions[Conditional_index] <- FlowR/CapacityR
+                }
+                CaseModeldf <<- data.frame(as.list(Conditions))
+                OutModel <<- OutModel
+                AbstractionPercent <- iGlm(OutModel, CaseModeldf)
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                  AbstractionPercent)
+            }
+        }
+        if (NBSDevType == "segmented.filter") {
+            OutModel <- 0
+            CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+            XPLStart <<- XPLEnd
+            XPLEnd <<- XPLStart + CaseLoadMVol
+            loadExtract <- iSegmentedCaller(OutModel, CaseEnum, 
+                LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, 
+                dfSysTanks, SysTankCaseIndex, TimeStep)
+        }
+        if (NBSDevType == "CWBiModel.filter") {
+            loadExtract <- iCWetland.BiModal.Caller(OutModel, 
+                CaseEnum, LoadEnum, loadingName, XPLStart, XPLEnd, 
+                NBSDeviceIndex, dfSysTanks, SysTankCaseIndex, 
+                TimeStep)
+        }
+        if (NBSDevType == "Bespoke") {
+        }
+        if (exists("loadExtract")) {
+            if (is.na(loadExtract)) {
+                loadExtract <- 0
+            }
+            if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+                loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+            }
+            NBSRetentionFldIndex <- grep("^retention_time$", 
+                colnames(Absdf), ignore.case = TRUE)
+            NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, 
+                NBSRetentionFldIndex])
+            CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+                LoadEnum] - loadExtract
+            CaseLoadM[TimeStep, LoadEnum] <- 0
+            if (BiPRatSwitch <- TRUE) {
+                oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+                if (identical(oFlowCheck, integer(0))) {
+                }
+                else {
+                  CheckBiPTable <- if (exists("BiPTable")) 
+                    TRUE
+                  else FALSE
+                  BiPCheckRank <- 0
+                  if (CheckBiPTable == TRUE) {
+                    BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                      tankName2)
+                    if (length(BiPtankNameIndex) > 0) {
+                      BiPCheckRank <- 1
+                    }
+                    else {
+                      new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                        names(BiPTable)))
+                      new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                      BiPTable <- rbind(BiPTable, new_row_BiP)
+                      BiPTable$NBSOutTank <- c(tankName2)
+                      BiPLastRow <- length(BiPTable[1])
+                      BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                      BiPCheckRank <- 2
+                    }
+                  }
+                  else {
+                    BiPTable <- BiPRatioTable[0, ]
+                    new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                      names(BiPTable)))
+                    new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                    BiPTable <- rbind(BiPTable, new_row_BiP)
+                    NBSOutTank <- c(tankName2)
+                    BiPTable <- cbind(NBSOutTank, BiPTable)
+                    BiPCheckRank <- 3
+                  }
+                  loadingsColNames <- colnames(CaseLoadM)
+                  loadingName <- loadingsColNames[LoadEnum]
+                  loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+                  i <- 0
+                  BiPLastRow <- length(BiPTable[1])
+                  for (i in loadingBiPIndex) {
+                    if (i > 1) {
+                      if (BiPCheckRank == 1) {
+                        BiPUpdateRow <- BiPtankNameIndex
+                      }
+                      else {
+                        BiPUpdateRow <- BiPLastRow
+                      }
+                      BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                        tankName2)
+                      BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                        i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                        i])
+                      BiPLoadingName <- rownames(BiPTable[i])
+                      CaseLoadMFieldIndex <- grep(BiPLoadingName, 
+                        colnames(CaseLoadM), ignore.case = TRUE)
+                      if (length(CaseLoadMFieldIndex) > 0) {
+                        CaseLoadM[(TimeStep + NBSRetentionTime), 
+                          CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                          CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                          (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                            i])
+                      }
+                    }
+                  }
+                }
+            }
+            filterApplied <- 1
         }
         else {
-            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- dfSysTanks[[CaseOutTankIndex, 
-                2]][TimeStep - 1, aTankmyDFTotVolIndex] + Vol1
+            loadExtract <- 0
+        }
+        print(loadExtract)
+        Cycle <- Cycle - 1
+    }
+    print(CaseLoadM)
+}
+debug at NICER_Main3.R#693: Cycle <- 1
+debug at NICER_Main3.R#695: while (Cycle > 0) {
+    if (NBSDevType == "simple.filter") {
+        browser("Simple Filt")
+        if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+            ignore.case = TRUE)) {
+            testString <- "87.2±3"
+            AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                "±", n = Inf, simplify = FALSE)
+            AbsMean <- as.numeric(AbsStr[[1]][1])
+            AbsRange <- as.numeric(AbsStr[[1]][2])
+            if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsRate <- AbsMean + AbsRange
+            }
+            else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsSD = ((AbsMean + AbsRange) - (AbsMean - AbsRange))/4
+                AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                AbsRate <- AbsValRand
+            }
+            else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsRate <- AbsMean - AbsRange
+            }
+            else {
+                AbsRate <- AbsMean
+            }
+            loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                AbsRate)
+        }
+        else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], 
+            fixed = TRUE, ignore.case = TRUE)) {
+            testString <- "80:90"
+            AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                ":", n = Inf, simplify = FALSE)
+            AbsMin <- as.numeric(AbsStr[[1]][1])
+            AbsMax <- as.numeric(AbsStr[[1]][2])
+            if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsRate <- AbsMin
+            }
+            else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+                AbsRate <- AbsValRand
+            }
+            else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsRate <- AbsMax
+            }
+            else {
+                AbsRate <- ((AbsMin - AbsMax)/2)
+            }
+            loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                AbsRate)
+        }
+        else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], 
+            fixed = TRUE, ignore.case = TRUE)) {
+            testString <- "80&20.1"
+            AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+                "&", n = Inf, simplify = FALSE)
+            AbsMean <- as.numeric(AbsStr[[1]][1])
+            AbsSD <- as.numeric(AbsStr[[1]][2])
+            if (grepl("_worst", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsRate <- AbsMean - AbsSD
+            }
+            else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                AbsRate <- AbsValRand
+            }
+            else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+                ignore.case = TRUE)) {
+                AbsRate <- AbsMean + AbsSD
+            }
+            else {
+                AbsRate <- ((AbsMin - AbsMax)/2)
+            }
+            loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                AbsRate)
+        }
+        else {
+            loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                as.numeric(Absdf[NBSDeviceIndex, LoadEnum]))
         }
     }
-    if (LoadEnum == 1) {
-        dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[TimeStep, 
-            aTankVolIndex] + Vol1
+    if (NBSDevType == "lm.filter") {
+        zz <- textConnection("tempConnection", "wb")
+        TEXT <- ""
+        TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+        if (is.na(TEXT)) {
+        }
+        else {
+            OutModel <- readRDS(textConnection(TEXT))
+            Conditions <- OutModel$coefficients
+            names(Conditions) <- names(OutModel$coefficients)
+            names(Conditions)[1] <- loadingName
+            Conditions[1] <- 0
+            Conditional_index <- 0
+            for (i in 2:length(Conditions)) {
+                ConditionName <- names(Conditions)[i]
+                Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                  ignore.case = TRUE)
+                if (length(Conditional_index) > 0) {
+                  Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                    Conditional_index]
+                }
+                else {
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1, 
+                    2]]), ignore.case = TRUE)
+                  if (length(Conditional_index) > 0) {
+                    Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                      Conditional_index]
+                  }
+                  else {
+                    message("Equation Parameter Not Found. Please Check the loadings Table")
+                  }
+                }
+                Conditional_index <- 0
+            }
+            if (ConditionName == "FlowCapacityRatio") {
+                Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                  ignore.case = TRUE)
+                FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                  ignore.case = TRUE)
+                CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                CapacityR <- as.numeric(CapacityR)
+                Conditional_index <- grep("FlowCapacityRatio", 
+                  names(Conditions), ignore.case = TRUE)
+                Conditions[Conditional_index] <- FlowR/CapacityR
+            }
+            CaseModeldf <<- data.frame(as.list(Conditions))
+            OutModel <<- OutModel
+            AbstractionPercent <- iLinear(OutModel, CaseModeldf)
+            loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                AbstractionPercent)
+            CaseModeldf <<- 0
+            OutModeldf <<- 0
+        }
     }
-    print(dfSysTanks[[1, 2]][TimeStep, LoadEnum])
+    if (NBSDevType == "glm.filter") {
+        zz <- textConnection("tempConnection", "wb")
+        TEXT <- ""
+        TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+        if (is.na(TEXT)) {
+        }
+        else {
+            OutModel <- readRDS(textConnection(TEXT))
+            Conditions <- OutModel$coefficients
+            names(Conditions) <- names(OutModel$coefficients)
+            names(Conditions)[1] <- loadingName
+            Conditions[1] <- 0
+            Conditional_index <- 0
+            for (i in 2:length(Conditions)) {
+                ConditionName <- names(Conditions)[i]
+                Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                  ignore.case = TRUE)
+                if (length(Conditional_index) > 0) {
+                  Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                    Conditional_index]
+                }
+                else {
+                  Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1, 
+                    2]]), ignore.case = TRUE)
+                  if (length(Conditional_index) > 0) {
+                    Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                      Conditional_index]
+                  }
+                  else {
+                    message("Equation Parameter Not Found. Please Check the loadings Table")
+                  }
+                }
+                Conditional_index <- 0
+            }
+            if (ConditionName == "FlowCapacityRatio") {
+                Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                  ignore.case = TRUE)
+                FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+                Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                  ignore.case = TRUE)
+                CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+                CapacityR <- as.numeric(CapacityR)
+                Conditional_index <- grep("FlowCapacityRatio", 
+                  names(Conditions), ignore.case = TRUE)
+                Conditions[Conditional_index] <- FlowR/CapacityR
+            }
+            CaseModeldf <<- data.frame(as.list(Conditions))
+            OutModel <<- OutModel
+            AbstractionPercent <- iGlm(OutModel, CaseModeldf)
+            loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+                AbstractionPercent)
+        }
+    }
+    if (NBSDevType == "segmented.filter") {
+        OutModel <- 0
+        CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+        XPLStart <<- XPLEnd
+        XPLEnd <<- XPLStart + CaseLoadMVol
+        loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, 
+            loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, 
+            SysTankCaseIndex, TimeStep)
+    }
+    if (NBSDevType == "CWBiModel.filter") {
+        loadExtract <- iCWetland.BiModal.Caller(OutModel, CaseEnum, 
+            LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, 
+            dfSysTanks, SysTankCaseIndex, TimeStep)
+    }
+    if (NBSDevType == "Bespoke") {
+    }
+    if (exists("loadExtract")) {
+        if (is.na(loadExtract)) {
+            loadExtract <- 0
+        }
+        if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+            loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+        }
+        NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), 
+            ignore.case = TRUE)
+        NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, 
+            NBSRetentionFldIndex])
+        CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+            LoadEnum] - loadExtract
+        CaseLoadM[TimeStep, LoadEnum] <- 0
+        if (BiPRatSwitch <- TRUE) {
+            oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+            if (identical(oFlowCheck, integer(0))) {
+            }
+            else {
+                CheckBiPTable <- if (exists("BiPTable")) 
+                  TRUE
+                else FALSE
+                BiPCheckRank <- 0
+                if (CheckBiPTable == TRUE) {
+                  BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                    tankName2)
+                  if (length(BiPtankNameIndex) > 0) {
+                    BiPCheckRank <- 1
+                  }
+                  else {
+                    new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                      names(BiPTable)))
+                    new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                    BiPTable <- rbind(BiPTable, new_row_BiP)
+                    BiPTable$NBSOutTank <- c(tankName2)
+                    BiPLastRow <- length(BiPTable[1])
+                    BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                    BiPCheckRank <- 2
+                  }
+                }
+                else {
+                  BiPTable <- BiPRatioTable[0, ]
+                  new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                    names(BiPTable)))
+                  new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                  BiPTable <- rbind(BiPTable, new_row_BiP)
+                  NBSOutTank <- c(tankName2)
+                  BiPTable <- cbind(NBSOutTank, BiPTable)
+                  BiPCheckRank <- 3
+                }
+                loadingsColNames <- colnames(CaseLoadM)
+                loadingName <- loadingsColNames[LoadEnum]
+                loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+                i <- 0
+                BiPLastRow <- length(BiPTable[1])
+                for (i in loadingBiPIndex) {
+                  if (i > 1) {
+                    if (BiPCheckRank == 1) {
+                      BiPUpdateRow <- BiPtankNameIndex
+                    }
+                    else {
+                      BiPUpdateRow <- BiPLastRow
+                    }
+                    BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                      tankName2)
+                    BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                      i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                      i])
+                    BiPLoadingName <- rownames(BiPTable[i])
+                    CaseLoadMFieldIndex <- grep(BiPLoadingName, 
+                      colnames(CaseLoadM), ignore.case = TRUE)
+                    if (length(CaseLoadMFieldIndex) > 0) {
+                      CaseLoadM[(TimeStep + NBSRetentionTime), 
+                        CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                        CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                        (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                          i])
+                    }
+                  }
+                }
+            }
+        }
+        filterApplied <- 1
+    }
+    else {
+        loadExtract <- 0
+    }
+    print(loadExtract)
+    Cycle <- Cycle - 1
 }
-debug at NICER_Main3.R#245: Load2 <- lastTank[[1, 2]][[TimeStep, LoadEnum]]
-debug at NICER_Main3.R#246: if (LoadEnum == 1) {
-    VolIndex <- length(lastTank[[1, 2]][1, ])
-    Vol2 <- lastTank[[1, 2]][[TimeStep, VolIndex]]
+debug at NICER_Main3.R#700: if (NBSDevType == "simple.filter") {
+    browser("Simple Filt")
+    if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        AbsMean <- as.numeric(AbsStr[[1]][1])
+        AbsRange <- as.numeric(AbsStr[[1]][2])
+        if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+            AbsRate <- AbsMean + AbsRange
+        }
+        else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+            ignore.case = TRUE)) {
+            AbsSD = ((AbsMean + AbsRange) - (AbsMean - AbsRange))/4
+            AbsValRand <- rnorm(1, AbsMean, AbsSD)
+            AbsRate <- AbsValRand
+        }
+        else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+            ignore.case = TRUE)) {
+            AbsRate <- AbsMean - AbsRange
+        }
+        else {
+            AbsRate <- AbsMean
+        }
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            AbsRate)
+    }
+    else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        AbsMin <- as.numeric(AbsStr[[1]][1])
+        AbsMax <- as.numeric(AbsStr[[1]][2])
+        if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+            AbsRate <- AbsMin
+        }
+        else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+            ignore.case = TRUE)) {
+            AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+            AbsRate <- AbsValRand
+        }
+        else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+            ignore.case = TRUE)) {
+            AbsRate <- AbsMax
+        }
+        else {
+            AbsRate <- ((AbsMin - AbsMax)/2)
+        }
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            AbsRate)
+    }
+    else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80&20.1"
+        AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], 
+            "&", n = Inf, simplify = FALSE)
+        AbsMean <- as.numeric(AbsStr[[1]][1])
+        AbsSD <- as.numeric(AbsStr[[1]][2])
+        if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+            AbsRate <- AbsMean - AbsSD
+        }
+        else if (grepl("_rand", OutPutTankName, fixed = TRUE, 
+            ignore.case = TRUE)) {
+            AbsValRand <- rnorm(1, AbsMean, AbsSD)
+            AbsRate <- AbsValRand
+        }
+        else if (grepl("_best", OutPutTankName, fixed = TRUE, 
+            ignore.case = TRUE)) {
+            AbsRate <- AbsMean + AbsSD
+        }
+        else {
+            AbsRate <- ((AbsMin - AbsMax)/2)
+        }
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            AbsRate)
+    }
+    else {
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            as.numeric(Absdf[NBSDeviceIndex, LoadEnum]))
+    }
+}
+debug at NICER_Main3.R#701: browser("Simple Filt")
+debug at NICER_Main3.R#705: if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "87.2±3"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "±", 
+        n = Inf, simplify = FALSE)
+    AbsMean <- as.numeric(AbsStr[[1]][1])
+    AbsRange <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean + AbsRange
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsSD = ((AbsMean + AbsRange) - (AbsMean - AbsRange))/4
+        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean - AbsRange
+    }
+    else {
+        AbsRate <- AbsMean
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80:90"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], ":", 
+        n = Inf, simplify = FALSE)
+    AbsMin <- as.numeric(AbsStr[[1]][1])
+    AbsMax <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMin
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMax
+    }
+    else {
+        AbsRate <- ((AbsMin - AbsMax)/2)
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80&20.1"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "&", 
+        n = Inf, simplify = FALSE)
+    AbsMean <- as.numeric(AbsStr[[1]][1])
+    AbsSD <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean - AbsSD
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean + AbsSD
+    }
+    else {
+        AbsRate <- ((AbsMin - AbsMax)/2)
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
 } else {
-    Vol2 <- 0
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * as.numeric(Absdf[NBSDeviceIndex, 
+        LoadEnum]))
 }
+debug at NICER_Main3.R#709: testString <- "87.2±3"
+debug at NICER_Main3.R#710: AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "±", n = Inf, 
+    simplify = FALSE)
+debug at NICER_Main3.R#711: AbsMean <- as.numeric(AbsStr[[1]][1])
+debug at NICER_Main3.R#712: AbsRange <- as.numeric(AbsStr[[1]][2])
+debug at NICER_Main3.R#718: if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+    AbsRate <- AbsMean + AbsRange
+} else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+    AbsSD = ((AbsMean + AbsRange) - (AbsMean - AbsRange))/4
+    AbsValRand <- rnorm(1, AbsMean, AbsSD)
+    AbsRate <- AbsValRand
+} else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+    AbsRate <- AbsMean - AbsRange
+} else {
+    AbsRate <- AbsMean
+}
+debug at NICER_Main3.R#719: AbsRate <- AbsMean + AbsRange
+debug at NICER_Main3.R#732: loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+debug at NICER_Main3.R#790: if (NBSDevType == "lm.filter") {
+    zz <- textConnection("tempConnection", "wb")
+    TEXT <- ""
+    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+    if (is.na(TEXT)) {
+    }
+    else {
+        OutModel <- readRDS(textConnection(TEXT))
+        Conditions <- OutModel$coefficients
+        names(Conditions) <- names(OutModel$coefficients)
+        names(Conditions)[1] <- loadingName
+        Conditions[1] <- 0
+        Conditional_index <- 0
+        for (i in 2:length(Conditions)) {
+            ConditionName <- names(Conditions)[i]
+            Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                ignore.case = TRUE)
+            if (length(Conditional_index) > 0) {
+                Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                  Conditional_index]
+            }
+            else {
+                Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1, 
+                  2]]), ignore.case = TRUE)
+                if (length(Conditional_index) > 0) {
+                  Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                    Conditional_index]
+                }
+                else {
+                  message("Equation Parameter Not Found. Please Check the loadings Table")
+                }
+            }
+            Conditional_index <- 0
+        }
+        if (ConditionName == "FlowCapacityRatio") {
+            Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                ignore.case = TRUE)
+            FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+            Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                ignore.case = TRUE)
+            CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+            CapacityR <- as.numeric(CapacityR)
+            Conditional_index <- grep("FlowCapacityRatio", names(Conditions), 
+                ignore.case = TRUE)
+            Conditions[Conditional_index] <- FlowR/CapacityR
+        }
+        CaseModeldf <<- data.frame(as.list(Conditions))
+        OutModel <<- OutModel
+        AbstractionPercent <- iLinear(OutModel, CaseModeldf)
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            AbstractionPercent)
+        CaseModeldf <<- 0
+        OutModeldf <<- 0
+    }
+}
+debug at NICER_Main3.R#881: if (NBSDevType == "glm.filter") {
+    zz <- textConnection("tempConnection", "wb")
+    TEXT <- ""
+    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+    if (is.na(TEXT)) {
+    }
+    else {
+        OutModel <- readRDS(textConnection(TEXT))
+        Conditions <- OutModel$coefficients
+        names(Conditions) <- names(OutModel$coefficients)
+        names(Conditions)[1] <- loadingName
+        Conditions[1] <- 0
+        Conditional_index <- 0
+        for (i in 2:length(Conditions)) {
+            ConditionName <- names(Conditions)[i]
+            Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                ignore.case = TRUE)
+            if (length(Conditional_index) > 0) {
+                Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                  Conditional_index]
+            }
+            else {
+                Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1, 
+                  2]]), ignore.case = TRUE)
+                if (length(Conditional_index) > 0) {
+                  Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                    Conditional_index]
+                }
+                else {
+                  message("Equation Parameter Not Found. Please Check the loadings Table")
+                }
+            }
+            Conditional_index <- 0
+        }
+        if (ConditionName == "FlowCapacityRatio") {
+            Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                ignore.case = TRUE)
+            FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+            Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                ignore.case = TRUE)
+            CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+            CapacityR <- as.numeric(CapacityR)
+            Conditional_index <- grep("FlowCapacityRatio", names(Conditions), 
+                ignore.case = TRUE)
+            Conditions[Conditional_index] <- FlowR/CapacityR
+        }
+        CaseModeldf <<- data.frame(as.list(Conditions))
+        OutModel <<- OutModel
+        AbstractionPercent <- iGlm(OutModel, CaseModeldf)
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            AbstractionPercent)
+    }
+}
+debug at NICER_Main3.R#969: if (NBSDevType == "segmented.filter") {
+    OutModel <- 0
+    CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+    XPLStart <<- XPLEnd
+    XPLEnd <<- XPLStart + CaseLoadMVol
+    loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, 
+        loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, 
+        SysTankCaseIndex, TimeStep)
+}
+debug at NICER_Main3.R#985: if (NBSDevType == "CWBiModel.filter") {
+    loadExtract <- iCWetland.BiModal.Caller(OutModel, CaseEnum, 
+        LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, 
+        dfSysTanks, SysTankCaseIndex, TimeStep)
+}
+debug at NICER_Main3.R#993: if (NBSDevType == "Bespoke") {
+}
+debug at NICER_Main3.R#1001: if (exists("loadExtract")) {
+    if (is.na(loadExtract)) {
+        loadExtract <- 0
+    }
+    if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+        loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+    }
+    NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), 
+        ignore.case = TRUE)
+    NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+    CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+        LoadEnum] - loadExtract
+    CaseLoadM[TimeStep, LoadEnum] <- 0
+    if (BiPRatSwitch <- TRUE) {
+        oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+        if (identical(oFlowCheck, integer(0))) {
+        }
+        else {
+            CheckBiPTable <- if (exists("BiPTable")) 
+                TRUE
+            else FALSE
+            BiPCheckRank <- 0
+            if (CheckBiPTable == TRUE) {
+                BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                  tankName2)
+                if (length(BiPtankNameIndex) > 0) {
+                  BiPCheckRank <- 1
+                }
+                else {
+                  new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                    names(BiPTable)))
+                  new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                  BiPTable <- rbind(BiPTable, new_row_BiP)
+                  BiPTable$NBSOutTank <- c(tankName2)
+                  BiPLastRow <- length(BiPTable[1])
+                  BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                  BiPCheckRank <- 2
+                }
+            }
+            else {
+                BiPTable <- BiPRatioTable[0, ]
+                new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                  names(BiPTable)))
+                new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                BiPTable <- rbind(BiPTable, new_row_BiP)
+                NBSOutTank <- c(tankName2)
+                BiPTable <- cbind(NBSOutTank, BiPTable)
+                BiPCheckRank <- 3
+            }
+            loadingsColNames <- colnames(CaseLoadM)
+            loadingName <- loadingsColNames[LoadEnum]
+            loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+            i <- 0
+            BiPLastRow <- length(BiPTable[1])
+            for (i in loadingBiPIndex) {
+                if (i > 1) {
+                  if (BiPCheckRank == 1) {
+                    BiPUpdateRow <- BiPtankNameIndex
+                  }
+                  else {
+                    BiPUpdateRow <- BiPLastRow
+                  }
+                  BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                    tankName2)
+                  BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                    i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                    i])
+                  BiPLoadingName <- rownames(BiPTable[i])
+                  CaseLoadMFieldIndex <- grep(BiPLoadingName, 
+                    colnames(CaseLoadM), ignore.case = TRUE)
+                  if (length(CaseLoadMFieldIndex) > 0) {
+                    CaseLoadM[(TimeStep + NBSRetentionTime), 
+                      CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                      CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                      (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                        i])
+                  }
+                }
+            }
+        }
+    }
+    filterApplied <- 1
+} else {
+    loadExtract <- 0
+}
+debug at NICER_Main3.R#1003: if (is.na(loadExtract)) {
+    loadExtract <- 0
+}
+debug at NICER_Main3.R#1004: if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+    loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+}
+debug at NICER_Main3.R#1008: NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), 
+    ignore.case = TRUE)
+debug at NICER_Main3.R#1009: NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+debug at NICER_Main3.R#1011: CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+    LoadEnum] - loadExtract
+debug at NICER_Main3.R#1012: CaseLoadM[TimeStep, LoadEnum] <- 0
+debug at NICER_Main3.R#1021: if (BiPRatSwitch <- TRUE) {
+    oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+    if (identical(oFlowCheck, integer(0))) {
+    }
+    else {
+        CheckBiPTable <- if (exists("BiPTable")) 
+            TRUE
+        else FALSE
+        BiPCheckRank <- 0
+        if (CheckBiPTable == TRUE) {
+            BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                tankName2)
+            if (length(BiPtankNameIndex) > 0) {
+                BiPCheckRank <- 1
+            }
+            else {
+                new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                  names(BiPTable)))
+                new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                BiPTable <- rbind(BiPTable, new_row_BiP)
+                BiPTable$NBSOutTank <- c(tankName2)
+                BiPLastRow <- length(BiPTable[1])
+                BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                BiPCheckRank <- 2
+            }
+        }
+        else {
+            BiPTable <- BiPRatioTable[0, ]
+            new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                names(BiPTable)))
+            new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+            BiPTable <- rbind(BiPTable, new_row_BiP)
+            NBSOutTank <- c(tankName2)
+            BiPTable <- cbind(NBSOutTank, BiPTable)
+            BiPCheckRank <- 3
+        }
+        loadingsColNames <- colnames(CaseLoadM)
+        loadingName <- loadingsColNames[LoadEnum]
+        loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+        i <- 0
+        BiPLastRow <- length(BiPTable[1])
+        for (i in loadingBiPIndex) {
+            if (i > 1) {
+                if (BiPCheckRank == 1) {
+                  BiPUpdateRow <- BiPtankNameIndex
+                }
+                else {
+                  BiPUpdateRow <- BiPLastRow
+                }
+                BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                  tankName2)
+                BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                  i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                  i])
+                BiPLoadingName <- rownames(BiPTable[i])
+                CaseLoadMFieldIndex <- grep(BiPLoadingName, colnames(CaseLoadM), 
+                  ignore.case = TRUE)
+                if (length(CaseLoadMFieldIndex) > 0) {
+                  CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                    CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                    (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                      i])
+                }
+            }
+        }
+    }
+}
+debug at NICER_Main3.R#1025: oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+debug at NICER_Main3.R#1026: if (identical(oFlowCheck, integer(0))) {
+} else {
+    CheckBiPTable <- if (exists("BiPTable")) 
+        TRUE
+    else FALSE
+    BiPCheckRank <- 0
+    if (CheckBiPTable == TRUE) {
+        BiPtankNameIndex <- which(BiPTable$NBSOutTank == tankName2)
+        if (length(BiPtankNameIndex) > 0) {
+            BiPCheckRank <- 1
+        }
+        else {
+            new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                names(BiPTable)))
+            new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+            BiPTable <- rbind(BiPTable, new_row_BiP)
+            BiPTable$NBSOutTank <- c(tankName2)
+            BiPLastRow <- length(BiPTable[1])
+            BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+            BiPCheckRank <- 2
+        }
+    }
+    else {
+        BiPTable <- BiPRatioTable[0, ]
+        new_row <- as.list(setNames(numeric(length(BiPTable)), 
+            names(BiPTable)))
+        new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+        BiPTable <- rbind(BiPTable, new_row_BiP)
+        NBSOutTank <- c(tankName2)
+        BiPTable <- cbind(NBSOutTank, BiPTable)
+        BiPCheckRank <- 3
+    }
+    loadingsColNames <- colnames(CaseLoadM)
+    loadingName <- loadingsColNames[LoadEnum]
+    loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+    i <- 0
+    BiPLastRow <- length(BiPTable[1])
+    for (i in loadingBiPIndex) {
+        if (i > 1) {
+            if (BiPCheckRank == 1) {
+                BiPUpdateRow <- BiPtankNameIndex
+            }
+            else {
+                BiPUpdateRow <- BiPLastRow
+            }
+            BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                tankName2)
+            BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                i])
+            BiPLoadingName <- rownames(BiPTable[i])
+            CaseLoadMFieldIndex <- grep(BiPLoadingName, colnames(CaseLoadM), 
+                ignore.case = TRUE)
+            if (length(CaseLoadMFieldIndex) > 0) {
+                CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                  CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                  (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                    i])
+            }
+        }
+    }
+}
+debug at NICER_Main3.R#1124: filterApplied <- 1
+debug at NICER_Main3.R#1126: print(loadExtract)
+[1] 198.6048
+debug at NICER_Main3.R#1140: Cycle <- Cycle - 1
+debug at NICER_Main3.R#695: (while) Cycle > 0
+debug at NICER_Main3.R#1142: print(CaseLoadM)
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA 75.7 NA  NA 105  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA 2.6    NA NA 75.6 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+[1] 0
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA 105  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA 2.6    NA NA 75.6 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+[1] 105
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA 2.6    NA NA 75.6 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+[1] 0
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.00 0.3 NA 10.6 NA 2.6    NA NA 75.6 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+[1] 0
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.00 0.0 NA 10.6 NA 2.6    NA NA 75.6 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+[1] 0
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.00 0.0 NA  0.0 NA 2.6    NA NA 75.6 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA  NA    NA NA   NA   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+[1] 0
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.00 0.0 NA  0.0 NA 0.0    NA NA 75.6 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA 2.6    NA NA   NA   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+[1] 0
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.00 0.0 NA  0.0 NA 0.0    NA NA  0.0 58.1       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA 2.6    NA NA 75.6   NA       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+Called from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+debug at NICER_Main3.R#705: if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "87.2±3"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "±", 
+        n = Inf, simplify = FALSE)
+    AbsMean <- as.numeric(AbsStr[[1]][1])
+    AbsRange <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean + AbsRange
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsSD = ((AbsMean + AbsRange) - (AbsMean - AbsRange))/4
+        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean - AbsRange
+    }
+    else {
+        AbsRate <- AbsMean
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80:90"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], ":", 
+        n = Inf, simplify = FALSE)
+    AbsMin <- as.numeric(AbsStr[[1]][1])
+    AbsMax <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMin
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMax
+    }
+    else {
+        AbsRate <- ((AbsMin - AbsMax)/2)
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80&20.1"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "&", 
+        n = Inf, simplify = FALSE)
+    AbsMean <- as.numeric(AbsStr[[1]][1])
+    AbsSD <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean - AbsSD
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean + AbsSD
+    }
+    else {
+        AbsRate <- ((AbsMin - AbsMax)/2)
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else {
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * as.numeric(Absdf[NBSDeviceIndex, 
+        LoadEnum]))
+}
+debug at NICER_Main3.R#705: if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80:90"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], ":", 
+        n = Inf, simplify = FALSE)
+    AbsMin <- as.numeric(AbsStr[[1]][1])
+    AbsMax <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMin
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsValRand <- runif(1, min = AbsMin, max = AbsMax)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMax
+    }
+    else {
+        AbsRate <- ((AbsMin - AbsMax)/2)
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80&20.1"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "&", 
+        n = Inf, simplify = FALSE)
+    AbsMean <- as.numeric(AbsStr[[1]][1])
+    AbsSD <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean - AbsSD
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean + AbsSD
+    }
+    else {
+        AbsRate <- ((AbsMin - AbsMax)/2)
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else {
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * as.numeric(Absdf[NBSDeviceIndex, 
+        LoadEnum]))
+}
+debug at NICER_Main3.R#705: if (grepl("&", Absdf[NBSDeviceIndex, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80&20.1"
+    AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "&", 
+        n = Inf, simplify = FALSE)
+    AbsMean <- as.numeric(AbsStr[[1]][1])
+    AbsSD <- as.numeric(AbsStr[[1]][2])
+    if (grepl("_worst", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean - AbsSD
+    }
+    else if (grepl("_rand", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsValRand <- rnorm(1, AbsMean, AbsSD)
+        AbsRate <- AbsValRand
+    }
+    else if (grepl("_best", OutPutTankName, fixed = TRUE, ignore.case = TRUE)) {
+        AbsRate <- AbsMean + AbsSD
+    }
+    else {
+        AbsRate <- ((AbsMin - AbsMax)/2)
+    }
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * AbsRate)
+} else {
+    loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * as.numeric(Absdf[NBSDeviceIndex, 
+        LoadEnum]))
+}
+debug at NICER_Main3.R#784: loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * as.numeric(Absdf[NBSDeviceIndex, 
+    LoadEnum]))
+debug at NICER_Main3.R#790: if (NBSDevType == "lm.filter") {
+    zz <- textConnection("tempConnection", "wb")
+    TEXT <- ""
+    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+    if (is.na(TEXT)) {
+    }
+    else {
+        OutModel <- readRDS(textConnection(TEXT))
+        Conditions <- OutModel$coefficients
+        names(Conditions) <- names(OutModel$coefficients)
+        names(Conditions)[1] <- loadingName
+        Conditions[1] <- 0
+        Conditional_index <- 0
+        for (i in 2:length(Conditions)) {
+            ConditionName <- names(Conditions)[i]
+            Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                ignore.case = TRUE)
+            if (length(Conditional_index) > 0) {
+                Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                  Conditional_index]
+            }
+            else {
+                Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1, 
+                  2]]), ignore.case = TRUE)
+                if (length(Conditional_index) > 0) {
+                  Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                    Conditional_index]
+                }
+                else {
+                  message("Equation Parameter Not Found. Please Check the loadings Table")
+                }
+            }
+            Conditional_index <- 0
+        }
+        if (ConditionName == "FlowCapacityRatio") {
+            Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                ignore.case = TRUE)
+            FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+            Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                ignore.case = TRUE)
+            CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+            CapacityR <- as.numeric(CapacityR)
+            Conditional_index <- grep("FlowCapacityRatio", names(Conditions), 
+                ignore.case = TRUE)
+            Conditions[Conditional_index] <- FlowR/CapacityR
+        }
+        CaseModeldf <<- data.frame(as.list(Conditions))
+        OutModel <<- OutModel
+        AbstractionPercent <- iLinear(OutModel, CaseModeldf)
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            AbstractionPercent)
+        CaseModeldf <<- 0
+        OutModeldf <<- 0
+    }
+}
+debug at NICER_Main3.R#881: if (NBSDevType == "glm.filter") {
+    zz <- textConnection("tempConnection", "wb")
+    TEXT <- ""
+    TEXT <- Absdf[NBSDeviceIndex, LoadEnum]
+    if (is.na(TEXT)) {
+    }
+    else {
+        OutModel <- readRDS(textConnection(TEXT))
+        Conditions <- OutModel$coefficients
+        names(Conditions) <- names(OutModel$coefficients)
+        names(Conditions)[1] <- loadingName
+        Conditions[1] <- 0
+        Conditional_index <- 0
+        for (i in 2:length(Conditions)) {
+            ConditionName <- names(Conditions)[i]
+            Conditional_index <- grep(ConditionName, colnames(dfSysTanks), 
+                ignore.case = TRUE)
+            if (length(Conditional_index) > 0) {
+                Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                  Conditional_index]
+            }
+            else {
+                Conditional_index <- grep(ConditionName, colnames(dfSysTanks[[1, 
+                  2]]), ignore.case = TRUE)
+                if (length(Conditional_index) > 0) {
+                  Conditions[i] <- dfSysTanks[SysTankCaseIndex, 
+                    Conditional_index]
+                }
+                else {
+                  message("Equation Parameter Not Found. Please Check the loadings Table")
+                }
+            }
+            Conditional_index <- 0
+        }
+        if (ConditionName == "FlowCapacityRatio") {
+            Conditional_index <- grep("FlowRate", colnames(loaddf), 
+                ignore.case = TRUE)
+            FlowR <- loaddf[SysTankCaseIndex, Conditional_index]
+            Conditional_index <- grep("CAPACITY", colnames(Absdf), 
+                ignore.case = TRUE)
+            CapacityR <- Absdf[NBSDeviceIndex, Conditional_index]
+            CapacityR <- as.numeric(CapacityR)
+            Conditional_index <- grep("FlowCapacityRatio", names(Conditions), 
+                ignore.case = TRUE)
+            Conditions[Conditional_index] <- FlowR/CapacityR
+        }
+        CaseModeldf <<- data.frame(as.list(Conditions))
+        OutModel <<- OutModel
+        AbstractionPercent <- iGlm(OutModel, CaseModeldf)
+        loadExtract <- ((CaseLoadM[TimeStep, LoadEnum]/100) * 
+            AbstractionPercent)
+    }
+}
+debug at NICER_Main3.R#969: if (NBSDevType == "segmented.filter") {
+    OutModel <- 0
+    CaseLoadMVol <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+    XPLStart <<- XPLEnd
+    XPLEnd <<- XPLStart + CaseLoadMVol
+    loadExtract <- iSegmentedCaller(OutModel, CaseEnum, LoadEnum, 
+        loadingName, XPLStart, XPLEnd, NBSDeviceIndex, dfSysTanks, 
+        SysTankCaseIndex, TimeStep)
+}
+debug at NICER_Main3.R#985: if (NBSDevType == "CWBiModel.filter") {
+    loadExtract <- iCWetland.BiModal.Caller(OutModel, CaseEnum, 
+        LoadEnum, loadingName, XPLStart, XPLEnd, NBSDeviceIndex, 
+        dfSysTanks, SysTankCaseIndex, TimeStep)
+}
+debug at NICER_Main3.R#993: if (NBSDevType == "Bespoke") {
+}
+debug at NICER_Main3.R#1001: if (exists("loadExtract")) {
+    if (is.na(loadExtract)) {
+        loadExtract <- 0
+    }
+    if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+        loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+    }
+    NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), 
+        ignore.case = TRUE)
+    NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+    CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+        LoadEnum] - loadExtract
+    CaseLoadM[TimeStep, LoadEnum] <- 0
+    if (BiPRatSwitch <- TRUE) {
+        oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+        if (identical(oFlowCheck, integer(0))) {
+        }
+        else {
+            CheckBiPTable <- if (exists("BiPTable")) 
+                TRUE
+            else FALSE
+            BiPCheckRank <- 0
+            if (CheckBiPTable == TRUE) {
+                BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                  tankName2)
+                if (length(BiPtankNameIndex) > 0) {
+                  BiPCheckRank <- 1
+                }
+                else {
+                  new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                    names(BiPTable)))
+                  new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                  BiPTable <- rbind(BiPTable, new_row_BiP)
+                  BiPTable$NBSOutTank <- c(tankName2)
+                  BiPLastRow <- length(BiPTable[1])
+                  BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                  BiPCheckRank <- 2
+                }
+            }
+            else {
+                BiPTable <- BiPRatioTable[0, ]
+                new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                  names(BiPTable)))
+                new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                BiPTable <- rbind(BiPTable, new_row_BiP)
+                NBSOutTank <- c(tankName2)
+                BiPTable <- cbind(NBSOutTank, BiPTable)
+                BiPCheckRank <- 3
+            }
+            loadingsColNames <- colnames(CaseLoadM)
+            loadingName <- loadingsColNames[LoadEnum]
+            loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+            i <- 0
+            BiPLastRow <- length(BiPTable[1])
+            for (i in loadingBiPIndex) {
+                if (i > 1) {
+                  if (BiPCheckRank == 1) {
+                    BiPUpdateRow <- BiPtankNameIndex
+                  }
+                  else {
+                    BiPUpdateRow <- BiPLastRow
+                  }
+                  BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                    tankName2)
+                  BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                    i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                    i])
+                  BiPLoadingName <- rownames(BiPTable[i])
+                  CaseLoadMFieldIndex <- grep(BiPLoadingName, 
+                    colnames(CaseLoadM), ignore.case = TRUE)
+                  if (length(CaseLoadMFieldIndex) > 0) {
+                    CaseLoadM[(TimeStep + NBSRetentionTime), 
+                      CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                      CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                      (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                        i])
+                  }
+                }
+            }
+        }
+    }
+    filterApplied <- 1
+} else {
+    loadExtract <- 0
+}
+debug at NICER_Main3.R#1003: if (is.na(loadExtract)) {
+    loadExtract <- 0
+}
+debug at NICER_Main3.R#1003: loadExtract <- 0
+debug at NICER_Main3.R#1004: if (loadExtract > CaseLoadM[TimeStep, LoadEnum]) {
+    loadExtract <- CaseLoadM[TimeStep, LoadEnum]
+}
+debug at NICER_Main3.R#1008: NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), 
+    ignore.case = TRUE)
+debug at NICER_Main3.R#1009: NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+debug at NICER_Main3.R#1011: CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, 
+    LoadEnum] - loadExtract
+debug at NICER_Main3.R#1012: CaseLoadM[TimeStep, LoadEnum] <- 0
+debug at NICER_Main3.R#1021: if (BiPRatSwitch <- TRUE) {
+    oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+    if (identical(oFlowCheck, integer(0))) {
+    }
+    else {
+        CheckBiPTable <- if (exists("BiPTable")) 
+            TRUE
+        else FALSE
+        BiPCheckRank <- 0
+        if (CheckBiPTable == TRUE) {
+            BiPtankNameIndex <- which(BiPTable$NBSOutTank == 
+                tankName2)
+            if (length(BiPtankNameIndex) > 0) {
+                BiPCheckRank <- 1
+            }
+            else {
+                new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                  names(BiPTable)))
+                new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+                BiPTable <- rbind(BiPTable, new_row_BiP)
+                BiPTable$NBSOutTank <- c(tankName2)
+                BiPLastRow <- length(BiPTable[1])
+                BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+                BiPCheckRank <- 2
+            }
+        }
+        else {
+            BiPTable <- BiPRatioTable[0, ]
+            new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                names(BiPTable)))
+            new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+            BiPTable <- rbind(BiPTable, new_row_BiP)
+            NBSOutTank <- c(tankName2)
+            BiPTable <- cbind(NBSOutTank, BiPTable)
+            BiPCheckRank <- 3
+        }
+        loadingsColNames <- colnames(CaseLoadM)
+        loadingName <- loadingsColNames[LoadEnum]
+        loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+        i <- 0
+        BiPLastRow <- length(BiPTable[1])
+        for (i in loadingBiPIndex) {
+            if (i > 1) {
+                if (BiPCheckRank == 1) {
+                  BiPUpdateRow <- BiPtankNameIndex
+                }
+                else {
+                  BiPUpdateRow <- BiPLastRow
+                }
+                BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                  tankName2)
+                BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                  i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                  i])
+                BiPLoadingName <- rownames(BiPTable[i])
+                CaseLoadMFieldIndex <- grep(BiPLoadingName, colnames(CaseLoadM), 
+                  ignore.case = TRUE)
+                if (length(CaseLoadMFieldIndex) > 0) {
+                  CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                    CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                    (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                      i])
+                }
+            }
+        }
+    }
+}
+debug at NICER_Main3.R#1025: oFlowCheck <- grep("overflow", tankName2, ignore.case = TRUE)
+debug at NICER_Main3.R#1026: if (identical(oFlowCheck, integer(0))) {
+} else {
+    CheckBiPTable <- if (exists("BiPTable")) 
+        TRUE
+    else FALSE
+    BiPCheckRank <- 0
+    if (CheckBiPTable == TRUE) {
+        BiPtankNameIndex <- which(BiPTable$NBSOutTank == tankName2)
+        if (length(BiPtankNameIndex) > 0) {
+            BiPCheckRank <- 1
+        }
+        else {
+            new_row <- as.list(setNames(numeric(length(BiPTable)), 
+                names(BiPTable)))
+            new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+            BiPTable <- rbind(BiPTable, new_row_BiP)
+            BiPTable$NBSOutTank <- c(tankName2)
+            BiPLastRow <- length(BiPTable[1])
+            BiPTable[BiPLastRow]$NBSOutTank <- tankName2
+            BiPCheckRank <- 2
+        }
+    }
+    else {
+        BiPTable <- BiPRatioTable[0, ]
+        new_row <- as.list(setNames(numeric(length(BiPTable)), 
+            names(BiPTable)))
+        new_row_BiP <- as.data.frame(new_row, stringsAsFactors = FALSE)
+        BiPTable <- rbind(BiPTable, new_row_BiP)
+        NBSOutTank <- c(tankName2)
+        BiPTable <- cbind(NBSOutTank, BiPTable)
+        BiPCheckRank <- 3
+    }
+    loadingsColNames <- colnames(CaseLoadM)
+    loadingName <- loadingsColNames[LoadEnum]
+    loadingBiPIndex <- grep(loadingName, colnames(BiPRatioTable))
+    i <- 0
+    BiPLastRow <- length(BiPTable[1])
+    for (i in loadingBiPIndex) {
+        if (i > 1) {
+            if (BiPCheckRank == 1) {
+                BiPUpdateRow <- BiPtankNameIndex
+            }
+            else {
+                BiPUpdateRow <- BiPLastRow
+            }
+            BiPRatRowIndex <- which(rownames(BiPRatioTable) == 
+                tankName2)
+            BiPTable[BiPUpdateRow, i] <- BiPTable[BiPUpdateRow, 
+                i] + (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                i])
+            BiPLoadingName <- rownames(BiPTable[i])
+            CaseLoadMFieldIndex <- grep(BiPLoadingName, colnames(CaseLoadM), 
+                ignore.case = TRUE)
+            if (length(CaseLoadMFieldIndex) > 0) {
+                CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMFieldIndex] <- CaseLoadM[CaseLoadM[TimeStep, 
+                  CaseLoadMFieldIndex], CaseLoadMFieldIndex] + 
+                  (loadExtract * BiPRatioTable[BiPRatRowIndex, 
+                    i])
+            }
+        }
+    }
+}
+debug at NICER_Main3.R#1124: filterApplied <- 1
+debug at NICER_Main3.R#1126: print(loadExtract)
+[1] 0
+debug at NICER_Main3.R#1140: Cycle <- Cycle - 1
+debug at NICER_Main3.R#695: (while) Cycle > 0
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.00 0.0 NA  0.0 NA 0.0    NA NA  0.0  0.0       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA 2.6    NA NA 75.6 58.1       NA          NA
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+exiting from: NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, 
+    Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, 
+    NBSSystemdfIndex, SysTankCaseIndex, tankName2)
+debug at System14.R#592: dfSysOut <- NBSCalcOutList[[1]]
+debug at System14.R#593: dfSysTanks <- dfSysOut
+debug at System14.R#613: Load1 <- 0
+ [1] i                     loadArray             FlowRate              Periods               PulsePattern          TimeUnit              pH                   
+ [8] Temperature           Name                  Country               Northing              Easting               Projection            technology           
+[15] implementation        porousmedia           bioaugmentation       location              coordinates           year                  gwsource             
+[22] footprint_m2          treated_flow_rate_m3d hlr                   opperating_time       add_disinfection      gw_reuise             reference            
+[29] source                orig_paper            notes                 ...56                 ...57                 Protected.Cells....58 X0...59              
+[36] Protected.Cells....60 X0...61               TotalVolume           TankCol              
+<0 rows> (or 0-length row.names)
+list()
+[1] "NICER Complete on System:  torino1"
+[1] "Tank_Discharge"
+[[1]]
+        COD sCOD tCOD  BOD SS VSS TSS TDS TOC OilandGrease Turbidity FFAs TA TS SO4 NH4.N NO3 FC   TP AS  TN Ecoli DO  Cl. MBAS FlowRate TotalVolume
+P1   0.0000   NA   NA  0.0 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.00 0.0 NA  0.0 NA 0.0    NA NA  0.0  0.0       NA           1
+P2 230.4000    0    0 75.7  0   0 105   0   0            0         0    0  0  0   0  0.16 0.3  0 10.6  0 2.6     0  0 75.6 58.1       NA           1
+P3  31.7952   NA   NA 75.7 NA  NA   0  NA  NA           NA        NA   NA NA NA  NA  0.16 0.3 NA 10.6 NA 2.6    NA NA 75.6 58.1       NA           1
+P4       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+P5       NA   NA   NA   NA NA  NA  NA  NA  NA           NA        NA   NA NA NA  NA    NA  NA NA   NA NA  NA    NA NA   NA   NA       NA          NA
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+[1] NA
+[[1]]
+NULL
+
+Value of workbookExists: 1 

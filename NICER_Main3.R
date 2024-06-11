@@ -87,7 +87,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
     LoadEnum <- 1
-    browser("Start Case Load Loop")
+    #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
       #browser("Start Case Load Loop inner")
 
@@ -435,7 +435,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
-  #browser("FlowRate Grepper")
+  browser("FlowRate Grepper")
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
   Absdf <- Absdf1
@@ -686,7 +686,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     loadingName <- colnames(CaseLoadM)[LoadEnum]
 
     # Cycle and update CaseLoad until cycles complete, then pass CaseLoad On
-    #browser("Check if Case Load Exists before applying to the NBS Device ")
+    browser("Check if Case Load Exists before applying to the NBS Device ")
     if(is.null(CaseLoadM[TimeStep, LoadEnum]))  {caseloadisnull <- 1} else
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
@@ -698,12 +698,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
             if (NBSDevType == "simple.filter") {
-              #browser("Simple Filt")
+              browser("Simple Filt")
 
               #Check Select if the laod is a simple, range or errormargin.
 
               if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
-                #calculate a random number from normal distribution within the range, then randomly add or minus  this
+                #Calculate a number at random from a normal distribution within the range
 
                 #Parse the string into mean and max-min
                 testString <- "87.2±3"
@@ -712,12 +712,24 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 AbsRange <- as.numeric(AbsStr[[1]][2])
 
 
-                #Get the SD using the range rule  s = (Maximum – Minimum)/4
-                AbsSD = ((AbsMean+AbsRange)-(AbsMean - AbsRange))/4
-                # Draw a value from the normal distribution
-                AbsValRand <- rnorm(1, AbsMean, AbsSD)
 
-                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsValRand)
+
+                #################################### CHECK FOR WORST AVRG BEST Options, DEFAULT is AVRG ###################
+                if (grepl("_worst", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                  AbsRate <- AbsMean + AbsRange
+                } else if (grepl("_rand", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                  #Get the SD using the range rule  s = (Maximum – Minimum)/4
+                  AbsSD = ((AbsMean+AbsRange)-(AbsMean - AbsRange))/4
+                  # Draw a value from the normal distribution
+                  AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                  AbsRate <- AbsValRand
+                  } else if (grepl("_best", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                    AbsRate <- AbsMean - AbsRange
+                    } else { AbsRate <- AbsMean} ####### DEFAULT TO AVERAGE
+
+
+
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsRate)
 
               } else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a random value in the range.
@@ -727,9 +739,22 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 AbsMin <- as.numeric(AbsStr[[1]][1])
                 AbsMax <- as.numeric(AbsStr[[1]][2])
 
-                AbsValRand <- runif(1, min=AbsMin, max=AbsMax)
 
-                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsValRand)
+
+
+                #################################### CHECK FOR WORST AVRG BEST Options, DEFAULT is AVRG ###################
+                if (grepl("_worst", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                  AbsRate <- AbsMin
+                } else if (grepl("_rand", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+
+                  # Draw a value from the range
+                  AbsValRand <- runif(1, min=AbsMin, max=AbsMax)
+                  AbsRate <- AbsValRand
+                } else if (grepl("_best", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                  AbsRate <- AbsMax
+                } else { AbsRate <- ((AbsMin - AbsMax) / 2)} ####### DEFAULT TO AVERAGE
+
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsRate)
 
               } else if(grepl("&", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 # Assume the second term is the actual standard deviation
@@ -738,13 +763,25 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "&", n = Inf, simplify = FALSE)
                 AbsMean <- as.numeric(AbsStr[[1]][1])
                 AbsSD <- as.numeric(AbsStr[[1]][2])
-                AbsValRand <- rnorm(1, AbsMean, AbsSD)
 
-                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsValRand)
+
+
+                #################################### CHECK FOR WORST AVRG BEST Options, DEFAULT is AVRG ###################
+                if (grepl("_worst", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                  AbsRate <- AbsMean - AbsSD
+                } else if (grepl("_rand", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                  AbsValRand <- rnorm(1, AbsMean, AbsSD)
+                  AbsRate <- AbsValRand
+                } else if (grepl("_best", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
+                  AbsRate <- AbsMean + AbsSD
+                } else { AbsRate <- ((AbsMin - AbsMax) / 2)} ####### DEFAULT TO AVERAGE
+
+
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsRate)
 
               } else {
 
-                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, LoadEnum])) } ####  Abstraction point with Reciculate
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, LoadEnum])) } ####  Abstraction point
 
             }
 

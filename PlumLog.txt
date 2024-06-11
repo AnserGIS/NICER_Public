@@ -1,6 +1,10 @@
 
 > pr$run("interactive", port=8004, host='0.0.0.0', docs = FALSE)
-[1] "mixeduse"
+[1] "torino1"
+Called from: doTryCatch(return(expr), name, parentenv, handler)
+Called from: System14.R.SystemRun(msg)
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
 [1] 0
 [1] NA
 [1] NA
@@ -26,6 +30,8 @@
 [1] NA
 [1] NA
 [1] NA
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
 [1] NaN
 [1] NaN
 [1] NaN
@@ -51,9 +57,12 @@
 [1] NaN
 [1] NaN
 [1] NaN
-[1] NA
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
+[1] 0
 [1] NA
 [1] NA
+[1] 0
 [1] NA
 [1] NA
 [1] NA
@@ -68,1656 +77,701 @@
 [1] NA
 [1] NA
 [1] NA
+[1] 0
 [1] NA
 [1] NA
 [1] NA
 [1] NA
 [1] NA
 [1] NA
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
+[1] 0
 [1] NA
 [1] NA
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
 [1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
 [1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
 [1] 0
+[1] NA
+[1] NA
 [1] 0
-[1] 890
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
 [1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+[1] NaN
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
 [1] 0
-[1] 425
+[1] NA
+[1] NA
 [1] 0
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
 [1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 890
-[1] 0
-[1] 0
-[1] 425
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 4.2
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] NA
-[1] 0
-[1] 471.8328
-[1] 1252.449
-[1] 898.542
-[1] 0
-[1] 477.1203
-[1] 315.4793
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1105.628
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 457.5142
-[1] 1295.917
-[1] 769.667
-[1] 0
-[1] 362.6902
-[1] 169.9636
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 802.394
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 489.2277
-[1] 747.3472
-[1] 927.0885
-[1] 0
-[1] 510.3459
-[1] 145.3204
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 734.1781
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 496.8713
-[1] 1215.783
-[1] 647.2584
-[1] 0
-[1] 412.6101
-[1] 207.8276
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 760.3538
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 528.986
-[1] 1222.167
-[1] 1053.757
-[1] 0
-[1] 301.8452
-[1] 329.5914
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1052.833
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 478.2066
-[1] 740.0672
-[1] 806.2782
-[1] 0
-[1] 394.7331
-[1] 317.0555
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 876.6465
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 437.9191
-[1] 1045.342
-[1] 1057.543
-[1] 0
-[1] 156.7952
-[1] 400.3751
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 853.7017
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 557.0184
-[1] 1307.077
-[1] 865.346
-[1] 0
-[1] 186.4658
-[1] 417.7858
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1241.86
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 250.0233
-[1] 473.1544
-[1] 236.2268
-[1] 0
-[1] 42.27474
-[1] 91.2315
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 444.0511
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 216.9678
-[1] 431.9624
-[1] 303.7016
-[1] 0
-[1] 28.41429
-[1] 88.13227
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 324.8055
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 241.4878
-[1] 379.8722
-[1] 136.1034
-[1] 0
-[1] 43.92262
-[1] 30.45903
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 361.2883
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 214.8223
-[1] 391.4687
-[1] 296.3303
-[1] 0
-[1] 75.77816
-[1] 140.4909
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 385.254
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 220.0366
-[1] 445.8554
-[1] 265.0292
-[1] 0
-[1] 27.12715
-[1] 99.19668
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 375.8255
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 237.4615
-[1] 432.3475
-[1] 315.0407
-[1] 0
-[1] 70.40716
-[1] 114.6377
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 444.2032
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 278.397
-[1] 424.6366
-[1] 315.4129
-[1] 0
-[1] 55.6539
-[1] 69.17051
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 459.0653
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 247.51
-[1] 457.7596
-[1] 271.8796
-[1] 0
-[1] 42.42528
-[1] 105.4299
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 367.2142
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 251.1428
-[1] 569.104
-[1] 365.7581
-[1] 0
-[1] 89.68756
-[1] 117.8249
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 404.8078
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 616.1538
-[1] 0
-[1] 958.8307
-[1] 0
-[1] 501.1358
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 830.9751
-[1] 0
-[1] 935.1612
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 534
-[1] 0
-[1] 973.0126
-[1] 0
-[1] 243.4011
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 452.6083
-[1] 0
-[1] 950.2709
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 342.3077
-[1] 0
-[1] 2896.945
-[1] 0
-[1] 484.1842
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 961.6909
-[1] 0
-[1] 837.3355
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 984.9026
-[1] 0
-[1] 0
-[1] 691.4024
-[1] 0
-[1] 0
-[1] 3031.753
-[1] 0
-[1] 0
-[1] 0
-[1] 1290.887
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 3.275279
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 729.8657
-[1] 0
-[1] 0
-[1] 751.5384
-[1] 0
-[1] 0
-[1] 2868.856
-[1] 0
-[1] 0
-[1] 0
-[1] 1288.836
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 3.288992
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1020.032
-[1] 0
-[1] 0
-[1] 764.6312
-[1] 0
-[1] 0
-[1] 2784.064
-[1] 0
-[1] 0
-[1] 0
-[1] 1250.961
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 3.34385
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 966.2672
-[1] 0
-[1] 0
-[1] 789.391
-[1] 0
-[1] 0
-[1] 2995.131
-[1] 0
-[1] 0
-[1] 0
-[1] 1299.75
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 3.202396
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 830.3045
-[1] 0
-[1] 0
-[1] 770.0035
-[1] 0
-[1] 0
-[1] 2868.382
-[1] 0
-[1] 0
-[1] 0
-[1] 1293.325
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 3.140462
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 2084.296
-[1] 0
-[1] 466.4915
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 53.32685
-[1] 0
-[1] 580.3909
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 3414.973
-[1] 0
-[1] 376.687
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 301.3423
-[1] 0
-[1] 698.2917
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 2002.958
-[1] 0
-[1] 505.6775
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1129.845
-[1] 0
-[1] 872.2067
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 2234.673
-[1] 0
-[1] 190.4982
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 109.9644
-[1] 0
-[1] 710.9873
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 2641.686
-[1] 0
-[1] 346.2949
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1042.706
-[1] 0
-[1] 722.1092
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1398.952
-[1] 0
-[1] 519.1407
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 1482.562
-[1] 0
-[1] 1108.176
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
-[1] 0
- [1] i                     loadArray             FlowRate              Periods               PulsePattern          TimeUnit             
- [7] pH                    Temperature           Name                  Country               Northing              Easting              
-[13] Projection            technology            implementation        porousmedia           bioaugmentation       location             
-[19] coordinates           year                  gwsource              footprint_m2          treated_flow_rate_m3d hlr                  
-[25] opperating_time       add_disinfection      gw_reuise             reference             source                orig_paper           
-[31] notes                 ...56                 ...57                 Protected.Cells....58 X0...59               Protected.Cells....60
-[37] X0...61               TotalVolume           TankCol              
-<0 rows> (or 0-length row.names)
-list()
-[1] "NICER Complete on System:  mixeduse"
-[1] "Tank_Discharge"
-[[1]]
-          COD     sCOD      tCOD      BOD       SS      VSS        TSS TDS TOC OilandGrease Turbidity      FFAs  TA       TS SO4 NH4.N NO3
-P1     0.0000       NA        NA   0.0000       NA       NA         NA  NA  NA           NA        NA        NA  NA       NA  NA    NA  NA
-P2        NaN      NaN       NaN      NaN      NaN      NaN        NaN NaN NaN          NaN       NaN       NaN NaN      NaN NaN   NaN NaN
-P3         NA       NA        NA       NA       NA       NA         NA  NA  NA           NA        NA        NA  NA       NA  NA    NA  NA
-P4         NA       NA        NA       NA       NA       NA         NA  NA  NA           NA        NA        NA  NA       NA  NA    NA  NA
-P5         NA       NA        NA       NA       NA       NA         NA  NA  NA           NA        NA        NA  NA       NA  NA    NA  NA
-P6   890.0000   0.0000    0.0000 425.0000   0.0000  0.00000    0.00000   0   0      0.00000     0.000    0.0000   0   0.0000   0     0   0
-P7   616.1538   0.0000  958.8307   0.0000 501.1358  0.00000    0.00000   0   0    830.97512     0.000  935.1612   0   0.0000   0     0   0
-P8   984.9026   0.0000    0.0000 691.4024   0.0000  0.00000 3031.75272   0   0      0.00000  1290.887    0.0000   0   0.0000   0     0   0
-P9   729.8657   0.0000    0.0000 751.5384   0.0000  0.00000 2868.85597   0   0      0.00000  1288.836    0.0000   0   0.0000   0     0   0
-P10 1020.0318   0.0000    0.0000 764.6312   0.0000  0.00000 2784.06436   0   0      0.00000  1250.961    0.0000   0   0.0000   0     0   0
-P11  966.2672   0.0000    0.0000 789.3910   0.0000  0.00000 2995.13125   0   0      0.00000  1299.750    0.0000   0   0.0000   0     0   0
-P12  830.3045   0.0000    0.0000 770.0035   0.0000  0.00000 2868.38152   0   0      0.00000  1293.325    0.0000   0   0.0000   0     0   0
-P13    0.0000 220.0366  445.8554 265.0292   0.0000 27.12715   99.19668   0   0      0.00000     0.000    0.0000   0 375.8255   0     0   0
-P14    0.0000 237.4615  432.3475 315.0407   0.0000 70.40716  114.63774   0   0      0.00000     0.000    0.0000   0 444.2032   0     0   0
-P15    0.0000 278.3970  424.6366 315.4129   0.0000 55.65390   69.17051   0   0      0.00000     0.000    0.0000   0 459.0653   0     0   0
-P16    0.0000 247.5100  457.7596 271.8796   0.0000 42.42528  105.42985   0   0      0.00000     0.000    0.0000   0 367.2142   0     0   0
-P17    0.0000 251.1428  569.1040 365.7581   0.0000 89.68756  117.82487   0   0      0.00000     0.000    0.0000   0 404.8078   0     0   0
-P18    0.0000   0.0000 2084.2961   0.0000 466.4915  0.00000    0.00000   0   0     53.32685     0.000  580.3909   0   0.0000   0     0   0
-P19    0.0000   0.0000 3414.9729   0.0000 376.6870  0.00000    0.00000   0   0    301.34230     0.000  698.2917   0   0.0000   0     0   0
-P20    0.0000   0.0000 2002.9577   0.0000 505.6775  0.00000    0.00000   0   0   1129.84515     0.000  872.2067   0   0.0000   0     0   0
-P21    0.0000   0.0000 2234.6730   0.0000 190.4982  0.00000    0.00000   0   0    109.96445     0.000  710.9873   0   0.0000   0     0   0
-P22    0.0000   0.0000 2641.6862   0.0000 346.2949  0.00000    0.00000   0   0   1042.70562     0.000  722.1092   0   0.0000   0     0   0
-P23    0.0000   0.0000 1398.9519   0.0000 519.1407  0.00000    0.00000   0   0   1482.56176     0.000 1108.1757   0   0.0000   0     0   0
-P24        NA       NA        NA       NA       NA       NA         NA  NA  NA           NA        NA        NA  NA       NA  NA    NA  NA
-P25        NA       NA        NA       NA       NA       NA         NA  NA  NA           NA        NA        NA  NA       NA  NA    NA  NA
-     FC       TP  AS  TN Ecoli  DO Cl. MBAS FlowRate TotalVolume
-P1   NA 0.000000  NA  NA    NA  NA  NA   NA       NA           0
-P2  NaN      NaN NaN NaN   NaN NaN NaN  NaN       NA           0
-P3   NA       NA  NA  NA    NA  NA  NA   NA       NA          NA
-P4   NA       NA  NA  NA    NA  NA  NA   NA       NA          NA
-P5   NA       NA  NA  NA    NA  NA  NA   NA       NA          NA
-P6    0 4.200000   0   0     0   0   0    0       NA          80
-P7    0 0.000000   0   0     0   0   0    0       NA          80
-P8    0 3.275279   0   0     0   0   0    0       NA          80
-P9    0 3.288992   0   0     0   0   0    0       NA          80
-P10   0 3.343850   0   0     0   0   0    0       NA          80
-P11   0 3.202396   0   0     0   0   0    0       NA          80
-P12   0 3.140462   0   0     0   0   0    0       NA          80
-P13   0 0.000000   0   0     0   0   0    0       NA          80
-P14   0 0.000000   0   0     0   0   0    0       NA          80
-P15   0 0.000000   0   0     0   0   0    0       NA          80
-P16   0 0.000000   0   0     0   0   0    0       NA          80
-P17   0 0.000000   0   0     0   0   0    0       NA          80
-P18   0 0.000000   0   0     0   0   0    0       NA          80
-P19   0 0.000000   0   0     0   0   0    0       NA          80
-P20   0 0.000000   0   0     0   0   0    0       NA          80
-P21   0 0.000000   0   0     0   0   0    0       NA          80
-P22   0 0.000000   0   0     0   0   0    0       NA          80
-P23   0 0.000000   0   0     0   0   0    0       NA          80
-P24  NA       NA  NA  NA    NA  NA  NA   NA       NA          NA
-P25  NA       NA  NA  NA    NA  NA  NA   NA       NA          NA
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-[1] NA
-[[1]]
-NULL
-
-Value of workbookExists: 1 
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+[1] NA
+Called from: NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, 
+    CaseOutPut, loadsf, Absdf, sysRowInt)
+debug at NICER_Main3.R#91: while (LoadEnum <= (FlowRateIndex - 1)) {
+    if (grepl("_worst", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+            ignore.case = TRUE)) {
+            testString <- "87.2±3"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                "±", n = Inf, simplify = FALSE)
+            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+            LoadWorst <- LoadMean + LoadRange
+            Load1 <- LoadWorst
+        }
+        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
+            fixed = TRUE, ignore.case = TRUE)) {
+            testString <- "80:90"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                ":", n = Inf, simplify = FALSE)
+            LoadMin <- as.numeric(LoadStr[[1]][1])
+            LoadMax <- as.numeric(LoadStr[[1]][2])
+            LoadWorst <- LoadMax
+            Load1 <- LoadWorst
+        }
+        else {
+            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+        }
+    }
+    else if (grepl("_avrg", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+            ignore.case = TRUE)) {
+            testString <- "87.2±3"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                "±", n = Inf, simplify = FALSE)
+            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+            LoadAvrg <- LoadMean
+            Load1 <- LoadAvrg
+        }
+        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
+            fixed = TRUE, ignore.case = TRUE)) {
+            testString <- "80:90"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                ":", n = Inf, simplify = FALSE)
+            LoadMin <- as.numeric(LoadStr[[1]][1])
+            LoadMax <- as.numeric(LoadStr[[1]][2])
+            LoadMedian <- (LoadMin + LoadMax)/2
+            Load1 <- LoadMedian
+        }
+        else {
+            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+        }
+    }
+    else if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+            ignore.case = TRUE)) {
+            testString <- "87.2±3"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                "±", n = Inf, simplify = FALSE)
+            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+            LoadBest <- LoadMean - LoadRange
+            Load1 <- LoadBest
+        }
+        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
+            fixed = TRUE, ignore.case = TRUE)) {
+            testString <- "80:90"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                ":", n = Inf, simplify = FALSE)
+            LoadMin <- as.numeric(LoadStr[[1]][1])
+            LoadMax <- as.numeric(LoadStr[[1]][2])
+            LoadBest <- LoadMin
+            Load1 <- LoadBest
+        }
+        else {
+            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+        }
+    }
+    else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+        if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+            ignore.case = TRUE)) {
+            testString <- "87.2±3"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                "±", n = Inf, simplify = FALSE)
+            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+            LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
+            LoadValRand <- rnorm(1, LoadMean, LoadSD)
+            Load1 <- LoadValRand
+        }
+        else if (grepl(":", loadTracker[CaseEnum, LoadEnum], 
+            fixed = TRUE, ignore.case = TRUE)) {
+            testString <- "80:90"
+            LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+                ":", n = Inf, simplify = FALSE)
+            LoadMin <- as.numeric(LoadStr[[1]][1])
+            LoadMax <- as.numeric(LoadStr[[1]][2])
+            LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
+            Load1 <- LoadValRand
+        }
+        else {
+            Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+        }
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+    Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
+    if (length(lastTankRowIndex) > 0) {
+        Load2 <- lastTank[[1, 2]][[TimeStep, LoadEnum]]
+        if (LoadEnum == 1) {
+            VolIndex <- length(lastTank[[1, 2]][1, ])
+            Vol2 <- lastTank[[1, 2]][[TimeStep, VolIndex]]
+        }
+        else {
+            Vol2 <- 0
+        }
+        mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+        mixedLoading <- mixedLoadList[[1]]
+        mixedVol <- mixedLoadList[[2]]
+        loadTracker[CaseEnum, LoadEnum] <- mixedLoading
+        loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
+        dfSysTanks[[lastTankRowIndex, 2]][TimeStep, LoadEnum] <- mixedLoading
+        templist <- colnames(dfSysTanks[[1, 2]])
+        aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
+            ignore.case = TRUE)
+        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, 
+            ignore.case = TRUE)
+        if (LoadEnum == 1) {
+            CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
+            if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
+                aTankmyDFTotVolIndex])) {
+                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
+            }
+            else {
+                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
+            }
+        }
+        if (LoadEnum == 1) {
+            dfSysTanks[CaseEnum, aTankVolIndex] <- mixedVol
+        }
+        print(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum])
+    }
+    else {
+        dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, 
+            MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, 
+            LoadEnum)
+        CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
+        loadTracker[CaseEnum, LoadEnum] <- Load1
+        loadTracker[CaseEnum, FlowRateIndex] <- Vol1
+        dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum] <- Load1
+        templist <- colnames(dfSysTanks[[1, 2]])
+        aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
+        aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, 
+            ignore.case = TRUE)
+        if (LoadEnum == 1) {
+            CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
+            if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
+                aTankmyDFTotVolIndex])) {
+                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- Vol1
+            }
+            else {
+                dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- dfSysTanks[[CaseOutTankIndex, 
+                  2]][TimeStep - 1, aTankmyDFTotVolIndex] + Vol1
+            }
+        }
+        if (LoadEnum == 1) {
+            dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[TimeStep, 
+                aTankVolIndex] + Vol1
+        }
+        print(dfSysTanks[[1, 2]][TimeStep, LoadEnum])
+    }
+    LoadEnum <- LoadEnum + 1
+}
+debug at NICER_Main3.R#95: if (grepl("_worst", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadWorst <- LoadMean + LoadRange
+        Load1 <- LoadWorst
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadWorst <- LoadMax
+        Load1 <- LoadWorst
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else if (grepl("_avrg", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadAvrg <- LoadMean
+        Load1 <- LoadAvrg
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadMedian <- (LoadMin + LoadMax)/2
+        Load1 <- LoadMedian
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadBest <- LoadMean - LoadRange
+        Load1 <- LoadBest
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadBest <- LoadMin
+        Load1 <- LoadBest
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
+        LoadValRand <- rnorm(1, LoadMean, LoadSD)
+        Load1 <- LoadValRand
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
+        Load1 <- LoadValRand
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else {
+    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+}
+debug at NICER_Main3.R#95: if (grepl("_avrg", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadAvrg <- LoadMean
+        Load1 <- LoadAvrg
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadMedian <- (LoadMin + LoadMax)/2
+        Load1 <- LoadMedian
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadBest <- LoadMean - LoadRange
+        Load1 <- LoadBest
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadBest <- LoadMin
+        Load1 <- LoadBest
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
+        LoadValRand <- rnorm(1, LoadMean, LoadSD)
+        Load1 <- LoadValRand
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
+        Load1 <- LoadValRand
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else {
+    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+}
+debug at NICER_Main3.R#95: if (grepl("_best", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadBest <- LoadMean - LoadRange
+        Load1 <- LoadBest
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadBest <- LoadMin
+        Load1 <- LoadBest
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
+        LoadValRand <- rnorm(1, LoadMean, LoadSD)
+        Load1 <- LoadValRand
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
+        Load1 <- LoadValRand
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else {
+    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+}
+debug at NICER_Main3.R#95: if (grepl("_rand", CaseSysTankName, fixed = TRUE, ignore.case = TRUE)) {
+    if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "87.2±3"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            "±", n = Inf, simplify = FALSE)
+        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+        LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
+        LoadValRand <- rnorm(1, LoadMean, LoadSD)
+        Load1 <- LoadValRand
+    }
+    else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+        ignore.case = TRUE)) {
+        testString <- "80:90"
+        LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], 
+            ":", n = Inf, simplify = FALSE)
+        LoadMin <- as.numeric(LoadStr[[1]][1])
+        LoadMax <- as.numeric(LoadStr[[1]][2])
+        LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
+        Load1 <- LoadValRand
+    }
+    else {
+        Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+    }
+} else {
+    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+}
+debug at NICER_Main3.R#207: if (grepl("±", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "87.2±3"
+    LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], "±", 
+        n = Inf, simplify = FALSE)
+    LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+    LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+    LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
+    LoadValRand <- rnorm(1, LoadMean, LoadSD)
+    Load1 <- LoadValRand
+} else if (grepl(":", loadTracker[CaseEnum, LoadEnum], fixed = TRUE, 
+    ignore.case = TRUE)) {
+    testString <- "80:90"
+    LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], ":", 
+        n = Inf, simplify = FALSE)
+    LoadMin <- as.numeric(LoadStr[[1]][1])
+    LoadMax <- as.numeric(LoadStr[[1]][2])
+    LoadValRand <- runif(1, min = LoadMin, max = LoadMax)
+    Load1 <- LoadValRand
+} else {
+    Load1 <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+}
+debug at NICER_Main3.R#211: testString <- "87.2±3"
+debug at NICER_Main3.R#212: LoadStr <- str_split(loadTracker[CaseEnum, LoadEnum], "±", n = Inf, 
+    simplify = FALSE)
+debug at NICER_Main3.R#213: LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+debug at NICER_Main3.R#214: LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+debug at NICER_Main3.R#218: LoadSD = ((LoadMean + LoadRange) - (LoadMean - LoadRange))/4
+debug at NICER_Main3.R#220: LoadValRand <- rnorm(1, LoadMean, LoadSD)
+debug at NICER_Main3.R#221: Load1 <- LoadValRand
+debug at NICER_Main3.R#242: Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
+debug at NICER_Main3.R#244: if (length(lastTankRowIndex) > 0) {
+    Load2 <- lastTank[[1, 2]][[TimeStep, LoadEnum]]
+    if (LoadEnum == 1) {
+        VolIndex <- length(lastTank[[1, 2]][1, ])
+        Vol2 <- lastTank[[1, 2]][[TimeStep, VolIndex]]
+    }
+    else {
+        Vol2 <- 0
+    }
+    mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
+    mixedLoading <- mixedLoadList[[1]]
+    mixedVol <- mixedLoadList[[2]]
+    loadTracker[CaseEnum, LoadEnum] <- mixedLoading
+    loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
+    dfSysTanks[[lastTankRowIndex, 2]][TimeStep, LoadEnum] <- mixedLoading
+    templist <- colnames(dfSysTanks[[1, 2]])
+    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks), 
+        ignore.case = TRUE)
+    aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
+    if (LoadEnum == 1) {
+        CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
+        if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
+            aTankmyDFTotVolIndex])) {
+            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
+        }
+        else {
+            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- mixedVol
+        }
+    }
+    if (LoadEnum == 1) {
+        dfSysTanks[CaseEnum, aTankVolIndex] <- mixedVol
+    }
+    print(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum])
+} else {
+    dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, 
+        MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, 
+        LoadEnum)
+    CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
+    loadTracker[CaseEnum, LoadEnum] <- Load1
+    loadTracker[CaseEnum, FlowRateIndex] <- Vol1
+    dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, LoadEnum] <- Load1
+    templist <- colnames(dfSysTanks[[1, 2]])
+    aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
+    aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist, ignore.case = TRUE)
+    if (LoadEnum == 1) {
+        CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
+        if (is.na(dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, 
+            aTankmyDFTotVolIndex])) {
+            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- Vol1
+        }
+        else {
+            dfSysTanks[[CaseOutTankIndex, 2]][TimeStep, aTankmyDFTotVolIndex] <- dfSysTanks[[CaseOutTankIndex, 
+                2]][TimeStep - 1, aTankmyDFTotVolIndex] + Vol1
+        }
+    }
+    if (LoadEnum == 1) {
+        dfSysTanks[CaseEnum, aTankVolIndex] <- dfSysTanks[TimeStep, 
+            aTankVolIndex] + Vol1
+    }
+    print(dfSysTanks[[1, 2]][TimeStep, LoadEnum])
+}
+debug at NICER_Main3.R#245: Load2 <- lastTank[[1, 2]][[TimeStep, LoadEnum]]
+debug at NICER_Main3.R#246: if (LoadEnum == 1) {
+    VolIndex <- length(lastTank[[1, 2]][1, ])
+    Vol2 <- lastTank[[1, 2]][[TimeStep, VolIndex]]
+} else {
+    Vol2 <- 0
+}

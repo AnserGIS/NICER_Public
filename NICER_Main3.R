@@ -87,42 +87,155 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
     LoadEnum <- 1
-    #browser("Start Case Load Loop")
+    browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
       #browser("Start Case Load Loop inner")
 
 
-      ############## Check and replace any random vars with values ###
-
-      if (grepl("±", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
-        #calculate a random number from normal distribution within the range, then randomly add or minus  this
-        #browser("Normal Rand")
-        #Parse the string into mean and max-min
-        testString <- "87.2±3"
-        LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
-        LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
-        LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+      if (grepl("_worst", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
 
 
-        #Get the SD using the range rule  s = (Maximum – Minimum)/4
-        LoadSD = ((LoadMean+LoadRange)-(LoadMean - LoadRange))/4
-        # Draw a value from the normal distribution
-        LoadValRand <- rnorm(1, LoadMean, LoadSD)
-        Load1 <- LoadValRand
-      } else
-      if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
-        #Calculate a random value in the range.
-        #browser("Range Rand")
-        testString <- "80:90"
-        LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
-        LoadMin <- as.numeric(LoadStr[[1]][1])
-        LoadMax <- as.numeric(LoadStr[[1]][2])
+        if (grepl("±", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+          #calculate a random number from normal distribution within the range, then randomly add or minus  this
+          #browser("Normal Rand")
+          #Parse the string into mean and max-min
+          testString <- "87.2±3"
+          LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
+          LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+          LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
 
-        LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
-        Load1 <- LoadValRand
-      } else {
-        Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])
-      }
+
+          #Get the SD using the range rule  s = (Maximum – Minimum)/4
+          #LoadSD = ((LoadMean+LoadRange)-(LoadMean - LoadRange))/4
+          # Draw a value from the normal distribution
+          #LoadValRand <- rnorm(1, LoadMean, LoadSD)
+          LoadWorst <- LoadMean + LoadRange
+          Load1 <- LoadWorst
+
+        } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+          #Calculate a random value in the range.
+          #browser("Range Rand")
+          testString <- "80:90"
+          LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
+          LoadMin <- as.numeric(LoadStr[[1]][1])
+          LoadMax <- as.numeric(LoadStr[[1]][2])
+
+          #LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
+          LoadWorst <- LoadMax
+          Load1 <- LoadWorst
+
+        } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])}
+
+
+
+
+      } else if (grepl("_avrg", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
+
+
+        if (grepl("±", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+          #calculate a random number from normal distribution within the range, then randomly add or minus  this
+          #browser("Normal Rand")
+          #Parse the string into mean and max-min
+          testString <- "87.2±3"
+          LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
+          LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+          LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+
+
+          #Get the SD using the range rule  s = (Maximum – Minimum)/4
+          #LoadSD = ((LoadMean+LoadRange)-(LoadMean - LoadRange))/4
+          # Draw a value from the normal distribution
+          #LoadValRand <- rnorm(1, LoadMean, LoadSD)
+          LoadAvrg <- LoadMean
+          Load1 <- LoadAvrg
+
+        } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+          #Calculate a random value in the range.
+          #browser("Range Rand")
+          testString <- "80:90"
+          LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
+          LoadMin <- as.numeric(LoadStr[[1]][1])
+          LoadMax <- as.numeric(LoadStr[[1]][2])
+
+          #LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
+          LoadMedian <- (LoadMin + LoadMax) / 2
+          Load1 <- LoadMedian
+
+        } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])}
+
+
+
+
+       } else if (grepl("_best", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
+
+
+         if (grepl("±", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+           #calculate a random number from normal distribution within the range, then randomly add or minus  this
+           #browser("Normal Rand")
+           #Parse the string into mean and max-min
+           testString <- "87.2±3"
+           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
+           LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+           LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+
+
+           #Get the SD using the range rule  s = (Maximum – Minimum)/4
+           #LoadSD = ((LoadMean+LoadRange)-(LoadMean - LoadRange))/4
+           # Draw a value from the normal distribution
+           LoadBest <- LoadMean - LoadRange
+           Load1 <- LoadBest
+
+         } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+           #Calculate a random value in the range.
+           #browser("Range Rand")
+           testString <- "80:90"
+           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
+           LoadMin <- as.numeric(LoadStr[[1]][1])
+           LoadMax <- as.numeric(LoadStr[[1]][2])
+
+           #LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
+           LoadBest <- LoadMin
+           Load1 <- LoadBest
+
+         } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])}
+
+
+        } else if (grepl("_rand", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
+
+           ############## Check and replace any random vars with values ###
+
+            if (grepl("±", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+             #calculate a random number from normal distribution within the range, then randomly add or minus  this
+             #browser("Normal Rand")
+             #Parse the string into mean and max-min
+             testString <- "87.2±3"
+             LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
+             LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
+             LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
+
+
+             #Get the SD using the range rule  s = (Maximum – Minimum)/4
+             LoadSD = ((LoadMean+LoadRange)-(LoadMean - LoadRange))/4
+             # Draw a value from the normal distribution
+             LoadValRand <- rnorm(1, LoadMean, LoadSD)
+             Load1 <- LoadValRand
+
+             } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+               #Calculate a random value in the range.
+               #browser("Range Rand")
+               testString <- "80:90"
+               LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
+               LoadMin <- as.numeric(LoadStr[[1]][1])
+               LoadMax <- as.numeric(LoadStr[[1]][2])
+
+               LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
+               Load1 <- LoadValRand
+
+               } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])
+             }
+
+
+          } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum]) }
 
 
 

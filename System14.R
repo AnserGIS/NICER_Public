@@ -146,7 +146,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     else
     {
       usrSystemTbl <- usrSystemTbl
-      #browser("name supplied")
+      browser("name supplied")
       #stop()
     }
 
@@ -165,7 +165,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   warning(paste("Proceeding with system", usrSystemTbl))
 
-  #browser("loaddf")
+  browser("loaddf")
 
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
@@ -214,7 +214,8 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         PeriodIndexLoaddf <- grep("Periods", colnames(loaddf), ignore.case = TRUE)
         CaseIndex <- which(rownames(loaddf) == Systemdf$casename[systemdflooper])
         NumberofPeriodsloaddf <-  as.integer(loaddf[CaseIndex, PeriodIndexLoaddf])
-
+        if (length(NumberofPeriodsloaddf) < 1) {NumberofPeriodsloaddf <- 1} ############### Hard Coded Default
+        if (is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- 1}  ############### Hard Coded Default
         #replace default with time range
         pStart <- as.numeric(Systemdf$time_start[systemdflooper])
         pStop <- as.numeric(Systemdf$end_time[systemdflooper])
@@ -427,10 +428,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
       #browser("periods")
       SysP <- length(PeriodIndexSystemdf)
       if(SysP == 0) {NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
-        if (NumberofPeriodsloaddf < (SystemdfTimeStop - TimeStart)){NumberofPeriodsloaddf <- (SystemdfTimeStop - TimeStart)}
+        if(is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- (SystemdfTimeStop - TimeStart)
+        } else if (NumberofPeriodsloaddf < (SystemdfTimeStop - TimeStart)){
+            NumberofPeriodsloaddf <- (SystemdfTimeStop - TimeStart)}
       } else {
         NumberofPeriodsloaddf <-  as.integer(Systemdf[sysRowInt, PeriodIndexSystemdf])
-
       }
 
       #NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])

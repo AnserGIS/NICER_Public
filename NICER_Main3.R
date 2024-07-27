@@ -14,8 +14,18 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
   #Reset  #Parameters
 
+  #Repeated as not passed via plummer. Legacy to be removed??????????????????????
+  CaseIndependence <- FALSE
+  DeviceIndependence <- TRUE
+  subTankPerPeriod <- TRUE
 
- #browser(text = "MainCase")
+  #Hard Coded Variables and Switches
+  #browser("API Test")
+  FlowRateIn <- 1000
+  FlowCapacity <- 1000
+
+  #browser(text = "MainCase")
+  print("MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
@@ -40,7 +50,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   ################################### TANK SET UP ################################
   #browser(text= 'tank set up')
   #Set Up Tank ready for outflow
-
+  CaseIndependence <- TRUE
   if(CaseIndependence == TRUE){#resets tank name so new tank will be created
     #browser(text = "tankName")
     #Because Cases may be leaf nodes on the System tree they can be independent of
@@ -48,7 +58,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     tankName <- NULL} else {
     }
 
-
+  IOSwitch <- 0
   if(IOSwitch == 0){  #legacy !!!!!!!!!REMOVE!!!!!!!!!!!
 
 
@@ -435,7 +445,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
-  browser("FlowRate Grepper")
+  #browser("FlowRate Grepper")
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
   Absdf <- Absdf1
@@ -686,7 +696,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     loadingName <- colnames(CaseLoadM)[LoadEnum]
 
     # Cycle and update CaseLoad until cycles complete, then pass CaseLoad On
-    browser("Check if Case Load Exists before applying to the NBS Device ")
+    #browser("Check if Case Load Exists before applying to the NBS Device ")
     if(is.null(CaseLoadM[TimeStep, LoadEnum]))  {caseloadisnull <- 1} else
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
@@ -698,7 +708,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
             if (NBSDevType == "simple.filter") {
-              browser("Simple Filt")
+              #browser("Simple Filt")
 
               #Check Select if the laod is a simple, range or errormargin.
 

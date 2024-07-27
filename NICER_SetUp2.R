@@ -26,8 +26,10 @@ pckgTest <- system.file(package='tidyverse')
 if(pckgTest == ""){
   install.packages("tidyverse")
   library(tidyverse)
+  library(tidyr)
 } else {
   library(tidyverse)
+  library(tidyr)
 }
 
 pckgTest <- 0
@@ -113,7 +115,7 @@ if(pckgTest == ""){
 }
 
 
-
+warning("Packages Checked")
 
 #
 # library(segmented)
@@ -189,16 +191,16 @@ if(pckgTest == ""){
 
 #### DEFAULT EXCEL FILE PATH #####################################################
 #excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
-excelFilePath <- "~/foobar/Results/NICER_Output.xlsx"
+excelFilePath <- "/home/rstudio/foobar/Results/NICER_Output.xlsx"
 
 ####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 
 #Default CSV file path
-csvFilePath <- "~/foobar/Results/NICER_Output.csv"
+csvFilePath <- "/home/rstudio/foobar/Results/NICER_Output.csv"
 
 # Connect to the database
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "nice", password = "pass", port = 5432)
-
+warning("Database Connected")
 
 Systemdf <- DBI::dbReadTable(con,'system_small2', Systemdf, row.names=FALSE)
 drop <- c('row_names')
@@ -225,4 +227,4 @@ Absdf <<- Absdf
 # pr <- plumb("plumber.R")
 # #pr$run(host = "0.0.0.0", port = 8004)
 # pr$run(port=port, host='0.0.0.0', swagger=TRUE)
-
+warning("NICER Set Up Complete")

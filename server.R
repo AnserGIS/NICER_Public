@@ -3,7 +3,7 @@
 
 # plumber.R
 library(plumber)
-pr <- plumb("plumber.R")
+pr <- plumb("/home/rstudio/foobar/NICER/plumber.R")
 #pr$run("interactive", port=8004, host='0.0.0.0', docs = FALSE)
 
 log_file <- file("/home/rstudio/foobar/NICER/PlumLog.txt")

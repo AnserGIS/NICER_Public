@@ -294,9 +294,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     systemdflooper <- systemdflooper + 1
 
-    if (systemdflooper > 196) {
-      #browser("temp")
-    }
+    #if (systemdflooper > 196) {browser("temp")}
   }
   #browser("set end time")
   systemEndTime <- systemEndTime + as.integer(longestRetentionTime)
@@ -467,8 +465,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       #NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
       Systemdf[sysRowInt, PeriodIndexSystemdf] <- NumberofPeriodsloaddf
 
-
-      #### NEIL EDIT TEMP2
       TimeStop <- TimeStart + NumberofPeriodsloaddf
       TimeStep <- TimeStart
       #TimeStep <- 1
@@ -564,7 +560,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       }
 
 
-      else { #ASSUME OUITPUT TO TO AN NBS
+      else { #ASSUME OUITPUT TO AN NBS
 
         #Find the NBS Device ID from the DeviceName
         #browser("to NBS")
@@ -605,12 +601,13 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         TimeStop <- TimeStart + NumberofPeriodsloaddf
         TimeStep <- 1
 
-        while (TimeStep <= TimeStop - TimeStart) {
+        while (TimeStep <= TimeStop){# - TimeStart) {
 
           # CALL Main TANK HANDLER
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-          #browser("Impact")
+          browser("TimeStep Loop")
+          x <- 1
           tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
           tankName2 <- Systemdf$output_to[tankNameIndex]
 
@@ -632,6 +629,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           FirstPass <- 1
           TimeStep = TimeStep + 1
+          if(TimeStep == 4){browser("TimeStep")}
         }
 
 
@@ -845,7 +843,7 @@ return(msg)
 
 ######################  Functions #################################################
 
-System16.R.SystemRun()  # For calling function from source. #
+#System16.R.SystemRun()  # For calling function from source. #
 
 
 
@@ -854,5 +852,5 @@ System16.R.SystemRun()  # For calling function from source. #
 
 }#triggered by source on save. Runs NICER.
 
-
+System16.R.SystemRun()  # For calling function from source. #
 

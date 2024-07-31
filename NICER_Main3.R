@@ -433,7 +433,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
   ####################################################################################
-  #################### LOADING LOOP ##################################################
+  #################### Set Up ##################################################
   ####################################################################################
   LoadEnum <- 1
   #browser('Start of NBSImpactCalc')
@@ -451,10 +451,6 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   Absdf <- Absdf1
   Systedf1 <- Systemdf
   CaseOutPut1 <- CaseOutPut
-
-
-
-
   NBSDeviceOutputTo1 <- NBSDeviceOutputTo
   tankName3 <- tankName2
   #Temporary Hard Code for ReCycles
@@ -501,7 +497,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   CaseLoadMIndex1 <- TimeStep
 
-
+  #browser('CaseLoadM Loop1')
   while (CaseLoadMIndex1 <= length(CaseLoadM[,1])) {  #Loop Each Time Step P#
     #browser('CaseLoadM Loop1')
     TimeStep <- CaseLoadMIndex1  #Temp time stem just to loop through for overflow
@@ -613,6 +609,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
           } #End If is.na loadEnum
+          #browser("CaseLoad1 Loop Overflow")
           CaseLoadMIndex2 <- CaseLoadMIndex2 +1 }
       }# No Overflow
 
@@ -622,7 +619,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     }
 
     CaseLoadMIndex1 <- CaseLoadMIndex1 + 1}
-  #Caclulate the amount of overflow and the amount treated (least than or equal to capacity)
+  #Caclulate the amount of overflow and the amount treated (less than or equal to capacity)
 
   #Returm tp global TimeStep
   TimeStep <- TimeStepHold
@@ -695,13 +692,17 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
     loadingName <- colnames(CaseLoadM)[LoadEnum]
 
+
+
     # Cycle and update CaseLoad until cycles complete, then pass CaseLoad On
     #browser("Check if Case Load Exists before applying to the NBS Device ")
+    if(TimeStep == 3){browser("stop time 3")}
     if(is.null(CaseLoadM[TimeStep, LoadEnum]))  {caseloadisnull <- 1} else
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
           #browser("Cycle Loop Start")
+
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
             #browser("Case Load Exists and Cycle > 0")
 
@@ -792,7 +793,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               } else {
 
                 loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, LoadEnum])) } ####  Abstraction point
-
+                browser("simple extract stop")
             }
 
 
@@ -1134,7 +1135,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             filterApplied <- 1
             } else {loadExtract <- 0}
             print(loadExtract)
-
+            #browser("loadExtract")
 
             #loadExtract <- 0
 

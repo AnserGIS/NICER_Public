@@ -54,7 +54,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #Write Excel file
 
   #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
-  #browser("Excel")
+  browser("Excel")
 
   warning(paste("full path name is", fullPathName))
   workbookExists <- tryCatch({
@@ -232,7 +232,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     if(grepl("Case", Systemdf$casename[systemdflooper], ignore.case = TRUE)) { # fixed=TRUE,
       #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
-      #browser("CASE ")
+      browser("CASE ")
       PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf), ignore.case = TRUE)
 
@@ -452,7 +452,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       PeriodIndexLoaddf <- grep("Period", colnames(loaddf), ignore.case = TRUE)
       TimeStart <- as.integer(Systemdf[sysRowIndex, TimeStartIndexSystemdf])
       SystemdfTimeStop <- as.integer(Systemdf$end_time[sysRowIndex])
-      #browser("periods")
+      browser("periods")
       SysP <- length(PeriodIndexSystemdf)
       if(SysP == 0) {NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
         if(is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- (SystemdfTimeStop - TimeStart)
@@ -472,7 +472,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       while (TimeStep <= TimeStop ) { #- TimeStart removed as TimeStep not fixed to 1
 
         #Call CaseHandeler,
-        #browser(text = "time step")
+        browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
@@ -624,7 +624,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
 
-          browser(text = "NBS time step done")
+          #browser(text = "NBS time step done")
 
           #Apply any time delay in piping between devices
           #look ahead for devices and get their time units
@@ -645,14 +645,14 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         CaseOutCounter <- CaseOutCounter - NBSRetentionTime
         #Iterate backwards through CaseOut moving everything by retention time.
         while(CaseOutCounter > 0) {
-          browser("retention time new")
-          CaseOut[,CaseOutCounter+NBSRetentionTime] <- CaseOut[,CaseOutCounter]
+
+          CaseOut[CaseOutCounter+NBSRetentionTime,] <- CaseOut[CaseOutCounter,]
           CaseOut[CaseOutCounter,] <- 0
           CaseOutCounter <- CaseOutCounter -1
           #ADD LINK TIME HERE
         }
 
-
+        browser("retention time new")
 
         #Get the name of the output tank.
         #browser('NBS Completed, Writing Output Tank ')
@@ -708,7 +708,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     #############################################################################
 
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
-    #browser("ReportAll")
+    browser("ReportAll")
     warning(paste("If ReportAll..."))
     if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {

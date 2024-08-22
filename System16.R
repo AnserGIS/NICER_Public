@@ -164,6 +164,33 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   # Get the index range for loadings up to FlowRate
   debug(System16.R.SystemRun)
   testRun <- 0
+  browser("START")
+  #############################  CHECK IF SINGLE SYSTEM OR LIST ##################
+  usrSystemTbl <- "List&system_small2;system2;system3"
+  if(grepl("List", usrSystemTbl, ignore.case = TRUE)) {
+
+    #Get 1D List
+    usrSystemTblList <- strsplit(usrSystemTbl, split='&')
+    usrSystemTblList <- usrSystemTblList[[1]]
+    usrSystemTblList <- usrSystemTblList[2]
+    usrSystemTblList <- strsplit(usrSystemTblList, split=';')
+    usrSystemTblList <- usrSystemTblList[[1]]
+    browser("list parse")
+  } else {
+    usrSystemTblList <- as.list(usrSystemTbl)
+    usrSystemTblList <- usrSystemTblList[[1]]
+  }
+
+
+
+  ################################ Loop List of Systems Start #####################
+
+  sysTabIndex <- 1
+  while(sysTabIndex <= length(usrSystemTblList)){
+    usrSystemTbl <- usrSystemTblList[sysTabIndex]
+    browser("Started System Loop")
+
+
   tryCatch({
 
     if(is.null(usrSystemTbl)) {
@@ -277,7 +304,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           #browser("Report")
         } else {
-          browser("RetentionTime")
+          #browser("RetentionTime")
           #The ron must be an NBS, so get its retention time
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
@@ -847,7 +874,14 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   ###############################################################################
 
 
-}
+  }
+
+
+  sysTabIndex <- sysTabIndex + 1
+  usrSystemTbl <- usrSystemTblList[sysTabIndex]
+  }
+################################### Loop systems End ############################
+
 return(msg)
 
 

@@ -97,7 +97,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
     LoadEnum <- 1
-    #browser("Start Case Load Loop")
+    browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
       #browser("Start Case Load Loop inner")
 
@@ -649,7 +649,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     {
 
       #2) If the start time is not immediate, accumulate the effluent until the start time
-      #using iMix and set the prior timee step loadings to 0
+      #using iMix and set the prior time step loadings to 0
       i <- 1
       if(Systemdf$StartTime[NBSSystemdfIndex] > 0) {
 
@@ -657,6 +657,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
           #For each loading move accumulate to the next time step.
           j <- 1
+          #browser("Accumulation")
           while (j <= (FlowRateIndex -1)) {
 
             CaseLoadM[i+1, j] <- CaseLoadM[i, j]  # Accumulate
@@ -691,20 +692,28 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
 
     loadingName <- colnames(CaseLoadM)[LoadEnum]
+    loadNameStr <- paste0("^",loadingName,"$")
+    Absdf_LoadEnum <- grep(loadNameStr,colnames(Absdf), ignore.case = TRUE)
 
-
+    if(loadingName == "tss"){
+      browser("loading name found")
+    }
+    #^TotalVolume$
 
     # Cycle and update CaseLoad until cycles complete, then pass CaseLoad On
     #browser("Check if Case Load Exists before applying to the NBS Device ")
-    if(TimeStep == 3){browser("stop time 3")}
+    #if(TimeStep == 3){browser("stop time 3")}
     if(is.null(CaseLoadM[TimeStep, LoadEnum]))  {caseloadisnull <- 1} else
       if(is.na(CaseLoadM[TimeStep, LoadEnum])) {caseloadisna <- 1} else {
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
           #browser("Cycle Loop Start")
-
+          if(length(Absdf_LoadEnum) < 1) {
+            #browser("contaminant missing from NBS Unit set")
+            warning(paste0("contaminant missing from NBS Unit set", loadNameStr))
+          }
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
-            #browser("Case Load Exists and Cycle > 0")
+            browser("Case Load Exists and Cycle > 0")
 
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
@@ -713,12 +722,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               #Check Select if the laod is a simple, range or errormargin.
 
-              if (grepl("±", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+              if (grepl("±", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a number at random from a normal distribution within the range
 
                 #Parse the string into mean and max-min
                 testString <- "87.2±3"
-                AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "±", n = Inf, simplify = FALSE)
+                AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "±", n = Inf, simplify = FALSE)
                 AbsMean <- as.numeric(AbsStr[[1]][1])
                 AbsRange <- as.numeric(AbsStr[[1]][2])
 
@@ -727,7 +736,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                 #################################### CHECK FOR WORST AVRG BEST Options, DEFAULT is AVRG ###################
                 if (grepl("_worst", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
-                  AbsRate <- AbsMean + AbsRange
+                  AbsRate <- AbsMean - AbsRange
                 } else if (grepl("_rand", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
                   #Get the SD using the range rule  s = (Maximum – Minimum)/4
                   AbsSD = ((AbsMean+AbsRange)-(AbsMean - AbsRange))/4
@@ -735,18 +744,18 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                   AbsValRand <- rnorm(1, AbsMean, AbsSD)
                   AbsRate <- AbsValRand
                   } else if (grepl("_best", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
-                    AbsRate <- AbsMean - AbsRange
+                    AbsRate <- AbsMean + AbsRange
                     } else { AbsRate <- AbsMean} ####### DEFAULT TO AVERAGE
 
 
 
                 loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsRate)
 
-              } else if (grepl(":", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+              } else if (grepl(":", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a random value in the range.
 
                 testString <- "80:90"
-                AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], ":", n = Inf, simplify = FALSE)
+                AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], ":", n = Inf, simplify = FALSE)
                 AbsMin <- as.numeric(AbsStr[[1]][1])
                 AbsMax <- as.numeric(AbsStr[[1]][2])
 
@@ -767,11 +776,11 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                 loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * AbsRate)
 
-              } else if(grepl("&", Absdf[NBSDeviceIndex, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+              } else if(grepl("&", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 # Assume the second term is the actual standard deviation
                 testString <- "80&20.1"
 
-                AbsStr <- str_split(Absdf[NBSDeviceIndex, LoadEnum], "&", n = Inf, simplify = FALSE)
+                AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "&", n = Inf, simplify = FALSE)
                 AbsMean <- as.numeric(AbsStr[[1]][1])
                 AbsSD <- as.numeric(AbsStr[[1]][2])
 
@@ -792,8 +801,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               } else {
 
-                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, LoadEnum])) } ####  Abstraction point
-                browser("simple extract stop")
+                loadExtract <- ((CaseLoadM[TimeStep, LoadEnum] / 100) * as.numeric(Absdf[NBSDeviceIndex, Absdf_LoadEnum])) } ####  Abstraction point
+                #browser("simple extract stop")
             }
 
 
@@ -806,7 +815,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               zz<-textConnection('tempConnection', 'wb')
               TEXT <- ''
-              TEXT <- Absdf[NBSDeviceIndex, LoadEnum] #TEXT <- Absdf[CaseEnum, LoadEnum]
+              TEXT <- Absdf[NBSDeviceIndex, Absdf_LoadEnum] #TEXT <- Absdf[CaseEnum, LoadEnum]
               if(is.na(TEXT)){} else {
                 OutModel <- readRDS(textConnection(TEXT))
 
@@ -898,7 +907,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               zz<-textConnection('tempConnection', 'wb')
               TEXT <- ""
-              TEXT <- Absdf[NBSDeviceIndex, LoadEnum]  # Absdf[CaseEnum, LoadEnum]
+              TEXT <- Absdf[NBSDeviceIndex, Absdf_LoadEnum]  # Absdf[CaseEnum, LoadEnum]
 
               if(is.na(TEXT)){} else {
 
@@ -1016,11 +1025,15 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
               #browser("retention time")
-              NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
-              NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+              #NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
+              #NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
 
-              CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
-              CaseLoadM[TimeStep, LoadEnum] <- 0 #The effluent has moved in the retention time so set the original to 0
+
+              #CaseLoadM[(TimeStep + NBSRetentionTime), LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings  !!! VIP VIP VIP !!!
+              #CaseLoadM[TimeStep, LoadEnum] <- 0 #The effluent has moved in the retention time so set the original to 0
+
+              #Retention time now handled in System16.R
+              CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings
 
 
               ################################################################################
@@ -1161,12 +1174,15 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
     LoadEnum <- LoadEnum + 1 }
      #browser("flow water onward")
-    if(filterApplied == 1) {
-      #Move the water by the retention time
 
-      CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
-      if (is.na(CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex])) {CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex] }
-    }
+   #Apply the result
+   #browser("Update CaseLoadM with LoadExtract")
+   #browser("volume update")
+   #NO NEED TO UPDATE VOLUME HERE????????????????????????
+   #CaseLoadM[TimeStep, CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+   #   CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
+   #    if (is.na(CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex])) {CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex] }
+
 
   ##############################################################################
   ###################### NBS END ###############################################
@@ -1466,6 +1482,7 @@ iMix <- function(Vol1, Load1, Vol2, Load2) {
 
   MixedLoading <- LoadingVol1 + LoadingVol2
   TotalVolume <- Vol1 + Vol2
+  if(TotalVolume == 160) {browser("totalvolume1")}
   MixedLoading <- MixedLoading / TotalVolume  #to get new concentration
 
   MixedLoadingList <- list(MixedLoading, TotalVolume)

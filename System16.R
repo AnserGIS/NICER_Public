@@ -606,7 +606,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           # CALL Main TANK HANDLER
           #debug(NICE.Main3.CaseHandler)
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
-          browser("TimeStep Loop")
+          #browser("TimeStep Loop")
           x <- 1
           tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
           tankName2 <- Systemdf$output_to[tankNameIndex]
@@ -618,10 +618,13 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]
+
+          #Preserve resultsfrom last time step
           if(is.list(CaseOut)){CaseLoad <- CaseOut[[1]]} else {CaseLoad <- CaseOut}
 
 
-          #browser(text = "NBS time step done")
+
+          browser(text = "NBS time step done")
 
           #Apply any time delay in piping between devices
           #look ahead for devices and get their time units
@@ -629,18 +632,34 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           FirstPass <- 1
           TimeStep = TimeStep + 1
-          if(TimeStep == 4){browser("TimeStep")}
+          #if(TimeStep == 4){browser("TimeStep")}
         }
 
 
         # Write the treated water into the OUTPUT tank of the NBS
+        #browser("retention time")
+        NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
+        NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
+        #Move the water by the retention time
+        CaseOutCounter <- length(CaseOut[,1])
+        CaseOutCounter <- CaseOutCounter - NBSRetentionTime
+        #Iterate backwards through CaseOut moving everything by retention time.
+        while(CaseOutCounter > 0) {
+          browser("retention time new")
+          CaseOut[,CaseOutCounter+NBSRetentionTime] <- CaseOut[,CaseOutCounter]
+          CaseOut[CaseOutCounter,] <- 0
+          CaseOutCounter <- CaseOutCounter -1
+          #ADD LINK TIME HERE
+        }
+
+
 
         #Get the name of the output tank.
         #browser('NBS Completed, Writing Output Tank ')
         Load1 <- 0
         Vol1 <- 0
         LoadEnum <- 1
-        #browser("Update dfSystanks from NBS")
+        browser("Update dfSystanks from NBS")
         tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
         tankName <- Systemdf$output_to[tankNameIndex]
 
@@ -650,14 +669,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         dfSysTanksIndex <- which(dfSysTanks$TankCol == tankName)
 
         #################### Retention Phase #########################################
-        #Check the retention time and add any link time so the NBS output is at the correct time
-        # Get the retention time from the devices table and the link time from the system table
-
-        # LAG = retention time plus link time for NBS to TANK
-        # Lag = link time for tank to tank.
-
-
-        #Apply Lag HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!  TO DO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
         CaseList <- list(CaseLoad)
         CaseList <- as.list(CaseList)
@@ -689,7 +700,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     NBSDeviceName <- Systemdf$output_to[sysRowIndex]
 
     #browser("Test1")
-    TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEMP TEST!!!!!
+    TestTankdf <- as.data.frame(dfSysTanks['loadArray'][1 ,1])  ### TEST!!!!!
 
 
     #############################################################################

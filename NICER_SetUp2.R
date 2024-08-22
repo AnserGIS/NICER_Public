@@ -210,8 +210,9 @@ loadingsPG <- DBI::dbReadTable(con,'loadingsnew_tbl', loadings_tbl, row.names=FA
 
 #browser("set up")
 loaddf = loadingsPG[,!(names(loadingsPG) %in% drop)]
-loaddf <- loaddf %>% drop_na(...1)
-loaddf <- loaddf %>% remove_rownames %>% column_to_rownames("...1")
+#loaddf <- loaddf %>% drop_na(...1)
+#loaddf <- loaddf %>% remove_rownames %>% column_to_rownames("...1")
+loaddf <- loaddf %>% remove_rownames %>% column_to_rownames("casename")
 loaddf <- loaddf[order(row.names(loaddf)), ]
 
 AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FALSE)

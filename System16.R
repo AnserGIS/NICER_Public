@@ -214,6 +214,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     # Custom error handling
     message("The system table entered was not found. ", conditionMessage(e))
     message("Developer's Details: System16.R.SystemRun, CodeSection1a")
+    warning(paste0("system not found", usrSystemTbl))
     stop()
     # Add any additional error handling code as needed
   })

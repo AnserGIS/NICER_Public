@@ -26,7 +26,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
 
   #library(xlsx)
   #write.xlsx(your_dataframe, "test.xlsx", sheetName="New_Sheet", append=TRUE)
-
+  gittest <- "test"
   #Assume Default Output location unless specified here
   #tempPath <- readline("Enter Excel File Path (or type 'd' for default:")
   tempPath <- "d"
@@ -54,7 +54,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #Write Excel file
 
   #write_xlsx(writedf, fullPathName, sheetName= tabName, append=TRUE) #####OLD package
-  browser("Excel")
+  #browser("Excel")
 
   warning(paste("full path name is", fullPathName))
   workbookExists <- tryCatch({
@@ -97,7 +97,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   if(z > 0){
     fullPathName <- "/home/rstudio/foobar/Results/NICER_Output.xlsx"
     warning("full path name changed")}
-  browser("Exce2")
+  #browser("Exce2")
   wb <- loadWorkbook(fullPathName)
 
   #new_workbook_path <- "/home/rstudio/foobar/Results/NICER_Output.xlsx"
@@ -166,7 +166,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   testRun <- 0
   browser("START")
   #############################  CHECK IF SINGLE SYSTEM OR LIST ##################
-  usrSystemTbl <- "List&system_small2;system2;system3"
+  #usrSystemTbl <- "List&system_small2;system2;system3"
   if(grepl("List", usrSystemTbl, ignore.case = TRUE)) {
 
     #Get 1D List
@@ -175,7 +175,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     usrSystemTblList <- usrSystemTblList[2]
     usrSystemTblList <- strsplit(usrSystemTblList, split=';')
     usrSystemTblList <- usrSystemTblList[[1]]
-    browser("list parse")
+    #browser("list parse")
   } else {
     usrSystemTblList <- as.list(usrSystemTbl)
     usrSystemTblList <- usrSystemTblList[[1]]
@@ -188,7 +188,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   sysTabIndex <- 1
   while(sysTabIndex <= length(usrSystemTblList)){
     usrSystemTbl <- usrSystemTblList[sysTabIndex]
-    browser("Started System Loop")
+    #browser("Started System Loop")
 
 
   tryCatch({
@@ -259,7 +259,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     if(grepl("Case", Systemdf$casename[systemdflooper], ignore.case = TRUE)) { # fixed=TRUE,
       #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
-      browser("CASE ")
+      #browser("CASE ")
       PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf), ignore.case = TRUE)
 
@@ -308,7 +308,8 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #The ron must be an NBS, so get its retention time
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
-          warning(NBSRowIndex)
+          warning(paste0("NBSRowIndex:", NBSRowIndex))
+          browser("Abs Row Index")
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
 
         }
@@ -359,7 +360,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   #loadP <- rep("P", 11)   #OLD, Hard Coded to fix number of time steps at 11.
   #loadN <- c(1:11)
-
+  warning(paste0("system end time:", systemEndTime))
   loadP <- rep("P", systemEndTime)
   loadN <- c(1:systemEndTime)
 
@@ -479,7 +480,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       PeriodIndexLoaddf <- grep("Period", colnames(loaddf), ignore.case = TRUE)
       TimeStart <- as.integer(Systemdf[sysRowIndex, TimeStartIndexSystemdf])
       SystemdfTimeStop <- as.integer(Systemdf$end_time[sysRowIndex])
-      browser("periods")
+      #browser("periods")
       SysP <- length(PeriodIndexSystemdf)
       if(SysP == 0) {NumberofPeriodsloaddf <-  as.integer(loaddf[CaseEnum, PeriodIndexLoaddf])
         if(is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- (SystemdfTimeStop - TimeStart)
@@ -499,7 +500,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       while (TimeStep <= TimeStop ) { #- TimeStart removed as TimeStep not fixed to 1
 
         #Call CaseHandeler,
-        browser(text = "time step")
+        #browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
@@ -546,7 +547,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       # IF Output to is another tank
       #Get the NBS Device
-      #browser(text = "Get NBS Device for Tank")
+      browser(text = "Get NBS Device for Tank")
 
 
       NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
@@ -597,7 +598,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
 
-        #Else Assum its an NBS Unit
+        #Else Assume its an NBS Unit
 
 
         ## PRocess a Tank into the NBS and and overflow tank ########################
@@ -641,7 +642,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
 
-          #browser('NBS Calculation Returned')
+          browser('NBS Calculation Returned')
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]
@@ -679,14 +680,14 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #ADD LINK TIME HERE
         }
 
-        browser("retention time new")
+        #browser("retention time new")
 
         #Get the name of the output tank.
         #browser('NBS Completed, Writing Output Tank ')
         Load1 <- 0
         Vol1 <- 0
         LoadEnum <- 1
-        browser("Update dfSystanks from NBS")
+        #browser("Update dfSystanks from NBS")
         tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
         tankName <- Systemdf$output_to[tankNameIndex]
 
@@ -735,7 +736,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     #############################################################################
 
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
-    browser("ReportAll")
+    #browser("ReportAll")
     warning(paste("If ReportAll..."))
     if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
@@ -888,7 +889,7 @@ return(msg)
 
 ######################  Functions #################################################
 
-#System16.R.SystemRun()  # For calling function from source. #
+System16.R.SystemRun()  # For calling function from source. #
 
 
 
@@ -897,5 +898,5 @@ return(msg)
 
 }#triggered by source on save. Runs NICER.
 
-System16.R.SystemRun()  # For calling function from source. #
+#System16.R.SystemRun()  # For calling function from Excel #
 

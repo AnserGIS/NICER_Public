@@ -97,8 +97,10 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
     LoadEnum <- 1
-    browser("Start Case Load Loop")
+    #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
+
+    	warning("load extractor phase")
       #browser("Start Case Load Loop inner")
 
 
@@ -352,7 +354,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   ############ NBS Device Setup ##################################################
 
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
-
+  #browser("Dev Type")
   #Find ther NBS absraction infor for the NBSDevice for this CASE
   loadNBSDevIndex <- grep("nbs_device_id", colnames(Systemdf), ignore.case = TRUE)
   NBSDeviceID <- Systemdf[sysRowInt,loadNBSDevIndex]
@@ -364,7 +366,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   FlowCapacity <- as.numeric(Absdf[NBSDeviceIndex, NBSDeviceCapacityIndex])
 
   #Get the NBSDeviceType
-  NBSDeviceTypeIndex <- grep("device_type", colnames(Absdf), ignore.case = TRUE)
+  NBSDeviceTypeIndex <- grep("^device_type$", colnames(Absdf), ignore.case = TRUE)
   NBSDevType <- Absdf[NBSDeviceIndex, NBSDeviceTypeIndex]
 
 
@@ -436,7 +438,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #################### Set Up ##################################################
   ####################################################################################
   LoadEnum <- 1
-  #browser('Start of NBSImpactCalc')
+  browser('Start of NBSImpactCalc')
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
 
@@ -445,7 +447,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
-  #browser("FlowRate Grepper")
+  browser("FlowRate Grepper")
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
   Absdf <- Absdf1
@@ -457,7 +459,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   Cycle <- 1 #Take this from System Table  TODO
 
   #GET THE NBSDev
-  AbsdfDevTypeIndex <- grep("^DeviceType$", colnames(Absdf), ignore.case = TRUE)
+  AbsdfDevTypeIndex <- grep("^device_type$", colnames(Absdf), ignore.case = TRUE)
   NBSDevType <- Absdf[NBSDeviceIndex, AbsdfDevTypeIndex]
 
   #Handle Overflow
@@ -690,13 +692,19 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   filterApplied <- 0
 
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
-
+    warning(paste("cleaning phase load", LoadEnum))
+    #browser("cleaning phase 1")
     loadingName <- colnames(CaseLoadM)[LoadEnum]
     loadNameStr <- paste0("^",loadingName,"$")
     Absdf_LoadEnum <- grep(loadNameStr,colnames(Absdf), ignore.case = TRUE)
 
+    #warning(loadingNameStr)
+    #warning(Absdf_LoadEnum)
+    #warning(FlowRateIndex)
+
+
     if(loadingName == "tss"){
-      browser("loading name found")
+      #browser("loading name found")
     }
     #^TotalVolume$
 
@@ -713,7 +721,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             warning(paste0("contaminant missing from NBS Unit set", loadNameStr))
           }
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
-            browser("Case Load Exists and Cycle > 0")
+            #browser("Case Load Exists and Cycle > 0")
 
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
@@ -733,7 +741,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
-
+                #browser("worst check")
                 #################################### CHECK FOR WORST AVRG BEST Options, DEFAULT is AVRG ###################
                 if (grepl("_worst", OutPutTankName, fixed=TRUE, ignore.case = TRUE)) {
                   AbsRate <- AbsMean - AbsRange

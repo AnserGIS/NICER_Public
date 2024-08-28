@@ -129,8 +129,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
           #browser("Range Rand")
           testString <- "80:90"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
-          LoadMin <- as.numeric(LoadStr[[1]][1])
-          LoadMax <- as.numeric(LoadStr[[1]][2])
+          LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+          LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
 
           #LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
           LoadWorst <- LoadMax
@@ -163,11 +163,11 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
         } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
           #Calculate a random value in the range.
-          #browser("Range Rand")
+          browser("Range Rand")
           testString <- "80:90"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
-          LoadMin <- as.numeric(LoadStr[[1]][1])
-          LoadMax <- as.numeric(LoadStr[[1]][2])
+          LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+          LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
 
           #LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
           LoadMedian <- (LoadMin + LoadMax) / 2
@@ -199,11 +199,11 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
          } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
            #Calculate a random value in the range.
-           #browser("Range Rand")
+           browser("Range Rand")
            testString <- "80:90"
            LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
-           LoadMin <- as.numeric(LoadStr[[1]][1])
-           LoadMax <- as.numeric(LoadStr[[1]][2])
+           LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+           LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
 
            #LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
            LoadBest <- LoadMin
@@ -234,11 +234,11 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
              } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                #Calculate a random value in the range.
-               #browser("Range Rand")
+               browser("Range Rand")
                testString <- "80:90"
                LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
-               LoadMin <- as.numeric(LoadStr[[1]][1])
-               LoadMax <- as.numeric(LoadStr[[1]][2])
+               LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+               LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
 
                LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
                Load1 <- LoadValRand
@@ -438,7 +438,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #################### Set Up ##################################################
   ####################################################################################
   LoadEnum <- 1
-  browser('Start of NBSImpactCalc')
+  #browser('Start of NBSImpactCalc')
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
 
@@ -447,7 +447,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
-  browser("FlowRate Grepper")
+  #browser("FlowRate Grepper")
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
   Absdf <- Absdf1
@@ -692,7 +692,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   filterApplied <- 0
 
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
-    warning(paste("cleaning phase load", LoadEnum))
+    warning(paste0("cleaning phase load", LoadEnum))
     #browser("cleaning phase 1")
     loadingName <- colnames(CaseLoadM)[LoadEnum]
     loadNameStr <- paste0("^",loadingName,"$")
@@ -703,9 +703,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     #warning(FlowRateIndex)
 
 
-    if(loadingName == "tss"){
-      #browser("loading name found")
-    }
+
     #^TotalVolume$
 
     # Cycle and update CaseLoad until cycles complete, then pass CaseLoad On
@@ -716,15 +714,26 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
           #browser("Cycle Loop Start")
+          if(loadingName == "cod"){
+            if(TimeStep == 4) {
+              browser("loading name found")
+            }
+          }
+          skipLoading <- 0
           if(length(Absdf_LoadEnum) < 1) {
             #browser("contaminant missing from NBS Unit set")
-            warning(paste0("contaminant missing from NBS Unit set", loadNameStr))
+            warning(paste0("NBS Unit has no parameter for  this contaminant", loadNameStr))
+
+            # Enter untreated and skip
+            loadExtract <- 0
+            skipLoading <- 1
           }
           while (Cycle > 0){  #How many times to cycle the effluent through the NBS PER TIME STEP
             #browser("Case Load Exists and Cycle > 0")
 
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
+            if(skipLoading < 1){
             if (NBSDevType == "simple.filter") {
               #browser("Simple Filt")
 
@@ -764,8 +773,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
                 testString <- "80:90"
                 AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], ":", n = Inf, simplify = FALSE)
-                AbsMin <- as.numeric(AbsStr[[1]][1])
-                AbsMax <- as.numeric(AbsStr[[1]][2])
+                AbsMin <- as.numeric(str_trim(AbsStr[[1]][1]))
+                AbsMax <- as.numeric(str_trim(AbsStr[[1]][2]))
 
 
 
@@ -1026,6 +1035,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
             #browser("NBS Applied, about to record result")
             #loadTracker [CaseEnum, LoadEnum] <-  loadTracker [CaseEnum, LoadEnum] - loadExtract
+
+            } #END SKIP LOADNGS
             if(exists("loadExtract")){
 
               if(is.na(loadExtract)){loadExtract <- 0} # Set load Extract to zero if there is no effect of device on that loading

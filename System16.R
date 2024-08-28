@@ -202,6 +202,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     {
       usrSystemTbl <- usrSystemTbl
       #browser("name supplied")
+      warning(paste0("User System Table", usrSystemTbl))
       #stop()
     }
 
@@ -310,7 +311,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
           warning(paste0("NBSRowIndex:", NBSRowIndex))
-          browser("Abs Row Index")
+          #browser("Abs Row Index")
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
 
         }
@@ -548,7 +549,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       # IF Output to is another tank
       #Get the NBS Device
-      browser(text = "Get NBS Device for Tank")
+      #browser(text = "Get NBS Device for Tank")
 
 
       NBSDeviceNameIndex <- grep("output_to", colnames(Systemdf), ignore.case = TRUE)
@@ -559,7 +560,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
         warning(paste("Proceeding with Tank", NBSDeviceName))
-        #browser("tank mix")
+        browser("tank mix")
         sourceTankName <- sysRowName
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
 
@@ -642,8 +643,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
-
-          browser('NBS Calculation Returned')
+          if(TimeStep == 3){
+            browser("ts 3")
+          }
+          #browser('NBS Calculation Returned')
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]

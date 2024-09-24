@@ -10,7 +10,7 @@
 #This  code will recieve the Case/Tank/NBS from the system and either mix the tanks together
 #or extract some of the pollutants according to which type of NBS selected.
 
-NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf, sysRowInt) {
+NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt) {
 
   #Reset  #Parameters
 
@@ -24,7 +24,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   FlowRateIn <- 1000
   FlowCapacity <- 1000
 
-  #browser(text = "MainCase")
+  browser(text = "MainCase")
   print("MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
@@ -99,7 +99,9 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     LoadEnum <- 1
     #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
-
+    if(CaseEnum == 151) {
+      if(LoadEnum == 26){ browser("stop")}
+    }
     	warning("load extractor phase")
       #browser("Start Case Load Loop inner")
 
@@ -163,7 +165,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
         } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
           #Calculate a random value in the range.
-          browser("Range Rand")
+          #browser("Range Rand")
           testString <- "80:90"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
           LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
@@ -199,7 +201,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
          } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
            #Calculate a random value in the range.
-           browser("Range Rand")
+           #browser("Range Rand")
            testString <- "80:90"
            LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
            LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
@@ -234,7 +236,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
              } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                #Calculate a random value in the range.
-               browser("Range Rand")
+               #browser("Range Rand")
                testString <- "80:90"
                LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
                LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
@@ -255,12 +257,12 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
       if (length(lastTankRowIndex) > 0) {
         Load2 <- lastTank[[1,2]][[TimeStep, LoadEnum]]
-        if(LoadEnum == 1){
+        #if(LoadEnum == 1){
           VolIndex <- length(lastTank[[1,2]][1,])
           Vol2 <-lastTank[[1,2]][[TimeStep, VolIndex]]
-        } else {
-          Vol2 <- 0
-        }
+        #} else {
+        #  Vol2 <- 0
+        #} ############## NB volume is always mixed, code below decides if it affects total
 
 
         mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
@@ -681,7 +683,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #################### Cleaning Phase ##########################################
 
-  #browser('Start of LoadLoop for NBS Device')
+  browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
 
   # #--------------------------- XPL ----------------------------------------------
@@ -697,7 +699,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     loadingName <- colnames(CaseLoadM)[LoadEnum]
     loadNameStr <- paste0("^",loadingName,"$")
     Absdf_LoadEnum <- grep(loadNameStr,colnames(Absdf), ignore.case = TRUE)
-
+    #browser("Cycle Loop Start")
+    if(loadingName == "geoCol1"){
+      #if(TimeStep == 4) {
+      browser("geoCol1")
+      #}
+    }
     #warning(loadingNameStr)
     #warning(Absdf_LoadEnum)
     #warning(FlowRateIndex)
@@ -714,14 +721,14 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
         if (CaseLoadM[TimeStep, LoadEnum] > 0) {
           Cycle <- 1  #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! HARD CODED, Should come from System table
           #browser("Cycle Loop Start")
-          if(loadingName == "cod"){
-            if(TimeStep == 4) {
+          if(loadingName == "geoCol1"){
+            #if(TimeStep == 4) {
               browser("loading name found")
-            }
+            #}
           }
           skipLoading <- 0
           if(length(Absdf_LoadEnum) < 1) {
-            #browser("contaminant missing from NBS Unit set")
+            browser("contaminant missing from NBS Unit set")
             warning(paste0("NBS Unit has no parameter for  this contaminant", loadNameStr))
 
             # Enter untreated and skip
@@ -734,6 +741,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
             if(skipLoading < 1){
+              #browser("select filter")
             if (NBSDevType == "simple.filter") {
               #browser("Simple Filt")
 

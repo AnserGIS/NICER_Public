@@ -224,6 +224,56 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   #browser("loaddf")
 
+  ######################## GEO ##################################################
+  # This section adds the columns to loaddf which are after the overflow column in the
+  # system table. Nomenclature assumes the origin of these is spatial data but they can be
+  # any value.
+  # Values are added to these columns when the relevant row in the system is processed by recognising the term
+  # "_geovar_" in the CaseName.
+  ###############################################################################
+
+  #browser("geo")
+  #Check if there are vars after overlow
+    overflowIndex <- grep("overflow", colnames(Systemdf), ignore.case = TRUE)
+    geoColName <- colnames(Systemdf[overflowIndex + 1])
+    geoColNumber <- ((length(Systemdf[1,])) - (overflowIndex))
+    geoColList <-  rep(NA, geoColNumber)
+
+  # Get all the names of the additional loadings
+  geoColListIndex <- 1
+    if(length(geoColName) > -1) {
+      geoColLooper <- overflowIndex + 1
+      geoColList <- list()
+      while(geoColLooper <= length(Systemdf[1,])) {
+        geoColList[geoColListIndex] <- colnames(Systemdf[geoColLooper])
+        geoColListIndex <- geoColListIndex + 1
+        geoColLooper <- geoColLooper + 1
+      }
+
+
+      #for each new loading
+      geoColListIndex <- 1
+      while(geoColListIndex <= length(geoColList[geoColListIndex])) {
+  #
+
+      #Check the field does not already exist
+        fieldExists <- grep(geoColList[geoColListIndex], colnames(loaddf), ignore.case = TRUE)
+        if (length(fieldExists) < 1) {
+          #Create a blank vector
+          newCol <- rep(NA, length(loaddf[,1]))
+          # Insert a new loading
+          loaddf2 <- add_column(loaddf, newCol, .before = "FlowRate")
+          #Change its name to the Geo loadings name
+          names(loaddf2)[names(loaddf2) == 'newCol'] <- geoColList[geoColListIndex]
+          geoColListIndex <- geoColListIndex + 1
+
+          }
+        }
+      loaddf <- loaddf2
+    }
+
+  browser("geo field added")
+  ######################## End Geo ###############################################
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
   loadNames <- loadNames[1:FlowRateColIndex-1]
@@ -464,12 +514,39 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
+      ##############################################################################
+      #    ADD GEO CASES TO loaddf here ############################################
+      ##############################################################################
+      if (grepl("_GEO$", sysRowName, ignore.case = TRUE)) {
+
+      glistCount = 1
+      while (glistCount <= length(geoColList)) {
+        geoColName <- geoColList[glistCount]
+        browser("geoCase")
+        loadColIndex <- grep(geoColName, colnames(loaddf), ignore.case = TRUE)
+       SystemColIndex <- grep(geoColName, colnames(Systemdf), ignore.case = TRUE)
+
+       if(glistCount == 1) {loaddf[nrow(loaddf)+1,] <- NA} #Add a new row
+       lastrow <- nrow(loaddf)
+        x <- Systemdf[sysRowInt, SystemColIndex]
+       loaddf[lastrow, loadColIndex] <- x
+       y <- x
+       glistCount =  glistCount + 1
+      }
+       #browser("temp1")
+       rownames(loaddf)[lastrow]  <- sysRowName
+      }
+      #browser("temp2")
+      ######  END ADD GEO_CASES
+
+
+
       x <- 1
       # IF the  row is a case,
       # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE, ignore.case = TRUE)
-
+      if (CaseEnum == 151) {browser("CaseEnum 151")}
       if(length(CaseEnum)< 1){
         CaseEnum <- 0
         #browser("CaseEnum")
@@ -502,12 +579,12 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       while (TimeStep <= TimeStop ) { #- TimeStart removed as TimeStep not fixed to 1
 
         #Call CaseHandeler,
-        #browser(text = "time step")
+        browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
         warning(paste("Proceeding with Timestep", TimeStep))
-        CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf, sysRowInt)
+        CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt)
         dfSysTanks <- CaseOut
         testRun <- "CaseOut"
 
@@ -560,7 +637,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
         warning(paste("Proceeding with Tank", NBSDeviceName))
-        browser("tank mix")
+        #browser("tank mix")
         sourceTankName <- sysRowName
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
 
@@ -643,9 +720,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
-          if(TimeStep == 3){
-            browser("ts 3")
-          }
+          #if(TimeStep == 3){
+            #browser("ts 3")
+          #}
           #browser('NBS Calculation Returned')
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut

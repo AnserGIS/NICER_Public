@@ -188,7 +188,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   sysTabIndex <- 1
   while(sysTabIndex <= length(usrSystemTblList)){
     usrSystemTbl <- usrSystemTblList[sysTabIndex]
-    #browser("Started System Loop")
+    browser("Started System Loop")
 
 
   tryCatch({
@@ -257,6 +257,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   #
 
       #Check the field does not already exist
+        loaddf2 <- 0
         fieldExists <- grep(geoColList[geoColListIndex], colnames(loaddf), ignore.case = TRUE)
         if (length(fieldExists) < 1) {
           #Create a blank vector
@@ -265,11 +266,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           loaddf2 <- add_column(loaddf, newCol, .before = "FlowRate")
           #Change its name to the Geo loadings name
           names(loaddf2)[names(loaddf2) == 'newCol'] <- geoColList[geoColListIndex]
-          geoColListIndex <- geoColListIndex + 1
-
           }
+        geoColListIndex <- geoColListIndex + 1
         }
-      loaddf <- loaddf2
+      if(length(loaddf2) > 1) {loaddf <- loaddf2}
     }
 
   browser("geo field added")
@@ -302,7 +302,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   longestRetentionTime <- 0
 
 
-  #browser("calculate system end time")
+  browser("calculate system end time")
   PeriodIndexSystemdf <- 0
   while (systemdflooper < length(Systemdf[,1])) {
   #browser("while systemdf")
@@ -324,6 +324,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         if (length(NumberofPeriodsloaddf) < 1) {NumberofPeriodsloaddf <- 1} ############### Hard Coded Default
         if (is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- 1}  ############### Hard Coded Default
         #replace default with time range
+        #browser("timing")
         pStart <- as.numeric(Systemdf$time_start[systemdflooper])
         pStop <- as.numeric(Systemdf$end_time[systemdflooper])
         if(NumberofPeriodsloaddf < (pStop-pStart)){NumberofPeriodsloaddf <- (pStop-pStart) }
@@ -376,7 +377,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     #if (systemdflooper > 196) {browser("temp")}
   }
-  #browser("set end time")
+  browser("set end time")
   systemEndTime <- systemEndTime + as.integer(longestRetentionTime)
 
   systemEndTime <- systemEndTime + 1
@@ -463,7 +464,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   LoadingsColName <- "NoName"
 
 
-  #browser(text = "SystemSetup")
+  browser(text = "SystemSetup")
 
   ##############################################################################
   ##### CodeSection2  END Build the Case Output Table Template #################
@@ -522,7 +523,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       glistCount = 1
       while (glistCount <= length(geoColList)) {
         geoColName <- geoColList[glistCount]
-        browser("geoCase")
+        #rowser("geoCase")
         loadColIndex <- grep(geoColName, colnames(loaddf), ignore.case = TRUE)
        SystemColIndex <- grep(geoColName, colnames(Systemdf), ignore.case = TRUE)
 
@@ -546,9 +547,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE, ignore.case = TRUE)
-      if (CaseEnum == 151) {browser("CaseEnum 151")}
+      if (CaseEnum == -1) {browser("CaseEnum 151")}
+        #browser("CaseEnum1")
       if(length(CaseEnum)< 1){
-        CaseEnum <- 0
+        CaseEnum <- -1
         #browser("CaseEnum")
       }
 
@@ -579,7 +581,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       while (TimeStep <= TimeStop ) { #- TimeStart removed as TimeStep not fixed to 1
 
         #Call CaseHandeler,
-        browser(text = "time step")
+        #browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
@@ -672,6 +674,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #Find the NBS Device ID from the DeviceName
         #browser("to NBS")
         warning(paste("Proceeding with NBS", NBSDeviceName))
+        if(NBSDeviceName == "SWW4") {
+          browser("device name")
+        }
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
         NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
@@ -851,7 +856,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       excelFileName <- ""
       tabName <- ReportNameAll
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-       # browser("to Excel")
+        browser("to Excel")
         msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }

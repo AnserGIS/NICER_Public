@@ -24,7 +24,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   FlowRateIn <- 1000
   FlowCapacity <- 1000
 
-  browser(text = "MainCase")
+  #browser(text = "MainCase")
   print("MainCase")
   loadTracker <- loaddf
   FlowIn <- FlowRateIn
@@ -99,12 +99,14 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     LoadEnum <- 1
     #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
-    if(CaseEnum == 151) {
-      if(LoadEnum == 26){ browser("stop")}
-    }
+    #if(CaseEnum == 151) {
+      #if(LoadEnum == 4){ browser("stop")}
+    #}
     	warning("load extractor phase")
       #browser("Start Case Load Loop inner")
-
+      #if(LoadEnum == 20){
+        #browser("soon TP")
+      #}
 
       if (grepl("_worst", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
 
@@ -383,7 +385,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 }
 
-NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
+#NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
   # #browser(text= 'Timestep')
   #
@@ -431,7 +433,7 @@ NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
 
 
-}
+#}
 
 NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, NBSSystemdfIndex,  SysTankCaseIndex, tankName2) {
 
@@ -683,7 +685,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   #################### Cleaning Phase ##########################################
 
-  browser('Start of LoadLoop for NBS Device')
+  #browser('Start of LoadLoop for NBS Device')
   LoadEnum <- 1
 
   # #--------------------------- XPL ----------------------------------------------
@@ -698,11 +700,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     #browser("cleaning phase 1")
     loadingName <- colnames(CaseLoadM)[LoadEnum]
     loadNameStr <- paste0("^",loadingName,"$")
+    #if(loadingName == "bod"){browser("loadName")}
     Absdf_LoadEnum <- grep(loadNameStr,colnames(Absdf), ignore.case = TRUE)
     #browser("Cycle Loop Start")
     if(loadingName == "geoCol1"){
       #if(TimeStep == 4) {
-      browser("geoCol1")
+      #browser("geoCol1")
       #}
     }
     #warning(loadingNameStr)
@@ -723,7 +726,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
           #browser("Cycle Loop Start")
           if(loadingName == "geoCol1"){
             #if(TimeStep == 4) {
-              browser("loading name found")
+              #browser("loading name found")
             #}
           }
           skipLoading <- 0
@@ -740,6 +743,33 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
+
+            #Check if starts with a negative or a hyphen.
+            #browser("test for emDash")
+            #loadValCheckerStr <- Absdf[NBSDeviceIndex, Absdf_LoadEnum]
+            #firstChar <- substring(loadValCheckerStr,1,1)
+            #emDashCheck <- (grep("\u2014", firstChar))
+
+
+            #DETECT UTF 8 and WARN
+            UTF8 <- iconv(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "UTF-8", "ASCII", sub="A")
+            if(grepl("AAA",UTF8) == TRUE){
+              warning(paste0("WARNING - UTF8 Detected in NBS Unit Parameter:", loadingName))
+              stop(paste0("WARNING - Error in NBS Unit:", loadingName))
+            }
+
+
+              #if (str_detect(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "\u2014" ) == TRUE) {
+                #Change dash to hypen
+                #browser("emDash found")
+
+                #emDashRemoverStr <- iconv(AbsMin, "UTF-8", "ASCII", sub="A")
+                #emDashRList <- str_split(emDashRemoverStr, "A", n = Inf, simplify = FALSE)
+                #str_replace(emDashRemoverStr, "AAA", "-")
+
+                #newValStr <- paste0("-" & substring(loadValCheckerStr,emDashRList[2]))
+              #}
+
             if(skipLoading < 1){
               #browser("select filter")
             if (NBSDevType == "simple.filter") {
@@ -778,7 +808,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               } else if (grepl(":", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a random value in the range.
-
+                #browser("NBS :")
                 testString <- "80:90"
                 AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], ":", n = Inf, simplify = FALSE)
                 AbsMin <- as.numeric(str_trim(AbsStr[[1]][1]))
@@ -1509,7 +1539,7 @@ iMix <- function(Vol1, Load1, Vol2, Load2) {
 
   MixedLoading <- LoadingVol1 + LoadingVol2
   TotalVolume <- Vol1 + Vol2
-  if(TotalVolume == 160) {browser("totalvolume1")}
+  #if(TotalVolume == 160) {browser("totalvolume1")}
   MixedLoading <- MixedLoading / TotalVolume  #to get new concentration
 
   MixedLoadingList <- list(MixedLoading, TotalVolume)

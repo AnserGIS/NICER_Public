@@ -215,7 +215,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     # Custom error handling
     message("The system table entered was not found. ", conditionMessage(e))
     message("Developer's Details: System16.R.SystemRun, CodeSection1a")
-    warning(paste0("system not found", usrSystemTbl))
+    warning(paste0("system not found (use lower case ASCII names only)", usrSystemTbl))
     stop()
     # Add any additional error handling code as needed
   })
@@ -272,7 +272,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       if(length(loaddf2) > 1) {loaddf <- loaddf2}
     }
 
-  browser("geo field added")
+  #browser("geo field added")
   ######################## End Geo ###############################################
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
@@ -302,7 +302,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   longestRetentionTime <- 0
 
 
-  browser("calculate system end time")
+  #browser("calculate system end time")
   PeriodIndexSystemdf <- 0
   while (systemdflooper < length(Systemdf[,1])) {
   #browser("while systemdf")
@@ -377,7 +377,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     #if (systemdflooper > 196) {browser("temp")}
   }
-  browser("set end time")
+  #browser("set end time")
   systemEndTime <- systemEndTime + as.integer(longestRetentionTime)
 
   systemEndTime <- systemEndTime + 1
@@ -674,9 +674,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #Find the NBS Device ID from the DeviceName
         #browser("to NBS")
         warning(paste("Proceeding with NBS", NBSDeviceName))
-        if(NBSDeviceName == "SWW4") {
+        if(NBSDeviceName == "Physical_Filtration_Coconut") {
           browser("device name")
         }
+        temp <- NBSDeviceName
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
         NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
@@ -725,10 +726,13 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
-          #if(TimeStep == 3){
+          #if(TimeStep == 11){
             #browser("ts 3")
           #}
           #browser('NBS Calculation Returned')
+          if(temp == "Physical_Filtration_Coconut") {
+            browser("device name")
+          }
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]
@@ -749,13 +753,17 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #if(TimeStep == 4){browser("TimeStep")}
         }
 
-
+        if(temp == "Physical_Filtration_Coconut") {
+          browser("device name")
+        }
         # Write the treated water into the OUTPUT tank of the NBS
         #browser("retention time")
-        NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
+
+
         NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
         #Move the water by the retention time
-        CaseOutCounter <- length(CaseOut[,1])
+        #CaseOutCounter <- length(CaseOut[,1])  # USE TIME STEP to avoid last rows being over overwrited by empty rows
+        CaseOutCounter <- TimeStep
         CaseOutCounter <- CaseOutCounter - NBSRetentionTime
         #Iterate backwards through CaseOut moving everything by retention time.
         while(CaseOutCounter > 0) {

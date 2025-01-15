@@ -188,7 +188,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   sysTabIndex <- 1
   while(sysTabIndex <= length(usrSystemTblList)){
     usrSystemTbl <- usrSystemTblList[sysTabIndex]
-    browser("Started System Loop")
+    #browser("Started System Loop")
 
 
   tryCatch({
@@ -674,9 +674,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #Find the NBS Device ID from the DeviceName
         #browser("to NBS")
         warning(paste("Proceeding with NBS", NBSDeviceName))
-        if(NBSDeviceName == "Physical_Filtration_Coconut") {
-          browser("device name")
-        }
+        #if(NBSDeviceName == "Physical_Filtration_Coconut") {
+          #browser("device name")
+        #}
         temp <- NBSDeviceName
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
@@ -730,9 +730,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
             #browser("ts 3")
           #}
           #browser('NBS Calculation Returned')
-          if(temp == "Physical_Filtration_Coconut") {
-            browser("device name")
-          }
+          #if(temp == "Physical_Filtration_Coconut") {
+          #  browser("device name")
+          #}
           dfSysOut <- NBSCalcOutList[[1]]
           dfSysTanks <- dfSysOut
           CaseOut <- NBSCalcOutList[[2]]
@@ -753,12 +753,12 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #if(TimeStep == 4){browser("TimeStep")}
         }
 
-        if(temp == "Physical_Filtration_Coconut") {
-          browser("device name")
-        }
+        #if(temp == "Physical_Filtration_Coconut") {
+        #  browser("device name")
+        #}
         # Write the treated water into the OUTPUT tank of the NBS
         #browser("retention time")
-
+        NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
 
         NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
         #Move the water by the retention time

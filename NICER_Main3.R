@@ -446,7 +446,9 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
 
-
+  #if(grepl("Coconut", tankName2)){
+    #browser("coconut")
+  #}
 
 
 
@@ -459,8 +461,9 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   CaseOutPut1 <- CaseOutPut
   NBSDeviceOutputTo1 <- NBSDeviceOutputTo
   tankName3 <- tankName2
+
   #Temporary Hard Code for ReCycles
-  Cycle <- 1 #Take this from System Table  TODO
+  Cycle <- 1 #Take this from System Table  TO DO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
   #GET THE NBSDev
   AbsdfDevTypeIndex <- grep("^device_type$", colnames(Absdf), ignore.case = TRUE)
@@ -731,7 +734,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
           }
           skipLoading <- 0
           if(length(Absdf_LoadEnum) < 1) {
-            browser("contaminant missing from NBS Unit set")
+            #browser("contaminant missing from NBS Unit set")
             warning(paste0("NBS Unit has no parameter for  this contaminant", loadNameStr))
 
             # Enter untreated and skip
@@ -752,11 +755,16 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
             #DETECT UTF 8 and WARN
+            #browser("UTF8")
             UTF8 <- iconv(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "UTF-8", "ASCII", sub="A")
-            if(grepl("AAA",UTF8) == TRUE){
-              warning(paste0("WARNING - UTF8 Detected in NBS Unit Parameter:", loadingName))
-              stop(paste0("WARNING - Error in NBS Unit:", loadingName))
+            testChar0 <- identical(UTF8, character(0))
+            if(testChar0 == FALSE) {
+              if(grepl("AAA",UTF8) == TRUE){
+                warning(paste0("WARNING - UTF8 Detected in NBS Unit Parameter:", loadingName))
+                stop(paste0("WARNING - Error in NBS Unit:", loadingName))
+              }
             }
+
 
 
               #if (str_detect(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "\u2014" ) == TRUE) {
@@ -774,6 +782,10 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               #browser("select filter")
             if (NBSDevType == "simple.filter") {
               #browser("Simple Filt")
+
+              #if(TimeStep == 11) {
+                #browser("t = 11")
+              #}
 
               #Check Select if the laod is a simple, range or errormargin.
 
@@ -1246,6 +1258,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   ##############################################################################
 
   #browser('NBS Load Loop Completed')
+
+
 
   NBSCalcOutList <- list(dfSysTanks, CaseLoadM)
   #browser("NBS End")

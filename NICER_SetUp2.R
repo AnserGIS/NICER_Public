@@ -228,4 +228,26 @@ Absdf <<- Absdf
 # pr <- plumb("plumber.R")
 # #pr$run(host = "0.0.0.0", port = 8004)
 # pr$run(port=port, host='0.0.0.0', swagger=TRUE)
+
+#TEST FOR MALMFORMED FIELD NAMES
+
+loadingFlds <- row.names(loaddf)
+t <- 1
+#browser("test row names")
+while (t < length(loadingFlds)){
+  rowNameTest <- loadingFlds[1]
+  UTF8 <- iconv(rowNameTest, "UTF-8", "ASCII", sub="A")
+  if(grepl("AAA",UTF8) == TRUE){
+    warning(paste0("WARNING - UTF8 Detected in loading name"))
+    stop(paste0("WARNING - Error in loading"))
+  }
+  capTest <- x <- grepl("[A-Z]", rowNameTest)
+  if(capTest == TRUE){
+    warning(paste0("WARNING - capital letter detected in loading name"))
+    stop(paste0("WARNING - Error in loading:"))
+  }
+}
+
+
+
 warning("NICER Set Up Complete")

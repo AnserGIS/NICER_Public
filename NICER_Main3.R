@@ -108,6 +108,23 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         #browser("soon TP")
       #}
 
+      ## Loadings
+
+      UTF8 <- iconv(loadTracker[CaseEnum, LoadEnum], "UTF-8", "ASCII", sub="A")
+      testChar0 <- identical(UTF8, character(0))
+      if(testChar0 == FALSE) {
+        if(grepl("AAA",UTF8) == TRUE){
+          warning(paste0("WARNING - UTF8 Detected in loading:", loadTracker[CaseEnum, LoadEnum]))
+          stop(paste0("WARNING - Error in loading:", loadTracker[CaseEnum, LoadEnum]))
+        }
+      }
+
+      if(loadTracker[CaseEnum, LoadEnum] < 0){
+        #browser("negative loading")
+        warning(paste0("WARNING - Negative loading", loadTracker[CaseEnum, LoadEnum]))
+        stop(paste0("WARNING - Error in loading:", loadTracker[CaseEnum, LoadEnum]))
+      }
+
       if (grepl("_worst", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
 
 
@@ -747,12 +764,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
             ################## Types are case sensitive !!!!!!!!!!!!!!!! ###########
             ###################################################################################################### SWITCH HERE FOR OTHER DEVICE TEMPLATES
 
-            #Check if starts with a negative or a hyphen.
-            #browser("test for emDash")
-            #loadValCheckerStr <- Absdf[NBSDeviceIndex, Absdf_LoadEnum]
-            #firstChar <- substring(loadValCheckerStr,1,1)
-            #emDashCheck <- (grep("\u2014", firstChar))
-
+            ############################# TEST FOR MALFORMED NBS Parameters ######################
 
             #DETECT UTF 8 and WARN
             #browser("UTF8")
@@ -767,16 +779,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
-              #if (str_detect(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "\u2014" ) == TRUE) {
-                #Change dash to hypen
-                #browser("emDash found")
-
-                #emDashRemoverStr <- iconv(AbsMin, "UTF-8", "ASCII", sub="A")
-                #emDashRList <- str_split(emDashRemoverStr, "A", n = Inf, simplify = FALSE)
-                #str_replace(emDashRemoverStr, "AAA", "-")
-
-                #newValStr <- paste0("-" & substring(loadValCheckerStr,emDashRList[2]))
-              #}
+            ################## END TEST FOR MALFORMED NBS Params #########################
 
             if(skipLoading < 1){
               #browser("select filter")

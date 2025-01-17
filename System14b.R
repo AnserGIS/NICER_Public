@@ -14,8 +14,8 @@
 
 #######################################  SOURCES ###################################
 #source("System14.R")
-source("NICER_Main3.R")
-source("NICER_SetUp2.R")
+source("/home/rstudio/foobar/NICER/NICER_Main3.R")
+source("/home/rstudio/foobar/NICER/NICER_SetUp2.R")
 
 ##### CLASSES
 #setClass("NICE.System", list(name="SimpleSUD1", id="numeric", contact="character"))
@@ -159,7 +159,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
         } else {
           #The ron must be an NBS, so get its retention time
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
-          NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbsdeviceid[systemdflooper])
+          NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
+          x <- Systemdf$nbs_device_id[1]
+          y <- systemdflooper
+          warning(paste0("systemdflooper = ", y))
+          warning(paste0("NBS Row Index = ", x))
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
 
         }

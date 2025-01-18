@@ -232,7 +232,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   # "_geovar_" in the CaseName.
   ###############################################################################
 
-  #browser("geo")
+  browser("geo")
   #Check if there are vars after overlow
     overflowIndex <- grep("overflow", colnames(Systemdf), ignore.case = TRUE)
     geoColName <- colnames(Systemdf[overflowIndex + 1])
@@ -253,20 +253,21 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       #for each new loading
       geoColListIndex <- 1
-      while(geoColListIndex <= length(geoColList[geoColListIndex])) {
+      while(geoColListIndex <= length(geoColList)) {
   #
 
       #Check the field does not already exist
         loaddf2 <- 0
-        fieldExists <- grep(geoColList[geoColListIndex], colnames(loaddf), ignore.case = TRUE)
+        fieldExists <- lapply(geoColList[colnames(loaddf), grep, pattern=geoColListIndex][[1]], value=TRUE)
         if (length(fieldExists) < 1) {
           #Create a blank vector
           newCol <- rep(NA, length(loaddf[,1]))
           # Insert a new loading
-          loaddf2 <- add_column(loaddf, newCol, .before = "FlowRate")
+          loaddf2 <- add_column(loaddf, newCol, .before = "flowrate")
           #Change its name to the Geo loadings name
           names(loaddf2)[names(loaddf2) == 'newCol'] <- geoColList[geoColListIndex]
-          }
+        }
+        browser("geoColListIndex")
         geoColListIndex <- geoColListIndex + 1
         }
       if(length(loaddf2) > 1) {loaddf <- loaddf2}
@@ -362,7 +363,13 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
           warning(paste0("NBSRowIndex:", NBSRowIndex))
-          #browser("Abs Row Index")
+          #if(NBSRowIndex == 76){
+            browser("Abs Row Index")
+          #}
+          if(length(NBSRowIndex) == 0){
+            warning(paste0("NBS without NBS ID"))
+            stop(paste0("WARNING - NBS Without NBS ID"))
+          }
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
 
         }
@@ -512,7 +519,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     XPLStart <- 0
     XPLEnd <- 0
 
-
+    browser("geo fields")
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
       ##############################################################################
@@ -523,9 +530,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       glistCount = 1
       while (glistCount <= length(geoColList)) {
         geoColName <- geoColList[glistCount]
-        #rowser("geoCase")
+        browser("geoCase")
         loadColIndex <- grep(geoColName, colnames(loaddf), ignore.case = TRUE)
-       SystemColIndex <- grep(geoColName, colnames(Systemdf), ignore.case = TRUE)
+        SystemColIndex <- grep(geoColName, colnames(Systemdf), ignore.case = TRUE)
 
        if(glistCount == 1) {loaddf[nrow(loaddf)+1,] <- NA} #Add a new row
        lastrow <- nrow(loaddf)
@@ -534,10 +541,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
        y <- x
        glistCount =  glistCount + 1
       }
-       #browser("temp1")
+       browser("temp1")
        rownames(loaddf)[lastrow]  <- sysRowName
       }
-      #browser("temp2")
+      browser("temp2")
       ######  END ADD GEO_CASES
 
 
@@ -886,7 +893,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     if (grepl("ExportToGIS", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
-      #browser("temp")
+      browser("CSV")
       warning(paste("Proceeding with Export of Full System CSV for GIS"))
       messageStr <- "NICER Complete on System: "
       messageStrAll <- paste(messageStr, usrSystemTbl)

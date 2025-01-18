@@ -100,7 +100,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     #browser("Start Case Load Loop")
     while (LoadEnum <= (FlowRateIndex -1)) {
     #if(CaseEnum == 151) {
-      if(LoadEnum == 30){ browser("stop")}
+      #if(LoadEnum == 30){ browser("stop")}
     #}
     	warning("load extractor phase")
       #browser("Start Case Load Loop inner")
@@ -124,7 +124,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         if(loadTracker[CaseEnum, LoadEnum] == "NA"){x <- 1} else {
           noneNumericStr <- as.numeric(loadTracker[CaseEnum, LoadEnum])
           if(is.na(noneNumericStr) == TRUE){x <- 1} else {
-            browser("negative loading")
+            #browser("negative loading")
             if(as.numeric(loadTracker[CaseEnum, LoadEnum]) < 0){
             warning(paste0("WARNING - Negative loading", loadTracker[CaseEnum, LoadEnum]))
             stop(paste0("WARNING - Error in loading:", loadTracker[CaseEnum, LoadEnum]))

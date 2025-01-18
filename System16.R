@@ -274,7 +274,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         }
     }
 
-  browser("geo field added")
+  #browser("geo field added")
   ######################## End Geo ###############################################
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
@@ -365,7 +365,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
           warning(paste0("NBSRowIndex:", NBSRowIndex))
           #if(NBSRowIndex == 76){
-            browser("Abs Row Index")
+            #browser("Abs Row Index")
           #}
           if(length(NBSRowIndex) == 0){
             warning(paste0("NBS without NBS ID"))
@@ -528,7 +528,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       ##############################################################################
 
       if (grepl("_GEO$", sysRowName, ignore.case = TRUE)) {
-        browser("geo cases 1")
+        #browser("geo cases 1")
       glistCount = 1
       while (glistCount <= length(geoColList)) {
         geoColName <- paste0("\\<",geoColList[glistCount][[1]],"\\>")
@@ -543,17 +543,17 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
        y <- x
        glistCount =  glistCount + 1
       }
-       browser("temp1")
+       #browser("temp1")
        rownames(loaddf)[lastrow]  <- sysRowName
 
-      browser("temp2")
+      #browser("temp2")
 
       ###########     ADD VALUES TO THE GEOCASE ############
 
       ## Loop geocases
       glistCount = 1
       while (glistCount <= length(geoColList)) {
-        browser("geo cases 2")
+        #browser("geo cases 2")
         geoColName <- paste0("\\<",geoColList[glistCount][[1]],"\\>")
         #browser("geoCase")
         loadColIndex <- grep(geoColName, colnames(loaddf), ignore.case = TRUE)
@@ -567,7 +567,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
             }
         }
         glistCount <- glistCount + 1}
-
+      #browser("geocases added")
       }
       ######  END ADD GEO_CASES
 
@@ -709,6 +709,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #browser("device name")
         #}
         temp <- NBSDeviceName
+        if(temp == "TorinoGeo1") {
+          browser("test")
+        }
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
         NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
@@ -718,7 +721,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
         ## PRocess a Tank into the NBS and and overflow tank ########################
-        #browser("run Tank")
+        browser("run Tank")
         #FIND THE TANK IN DF SYSTEM TANKS
         CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks), ignore.case = TRUE)
         CaseTank = subset(dfSysTanks, TankCol == sysRowName)

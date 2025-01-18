@@ -232,7 +232,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   # "_geovar_" in the CaseName.
   ###############################################################################
 
-  browser("geo")
+  #browser("geo")
   #Check if there are vars after overlow
     overflowIndex <- grep("overflow", colnames(Systemdf), ignore.case = TRUE)
     geoColName <- colnames(Systemdf[overflowIndex + 1])
@@ -250,16 +250,17 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         geoColLooper <- geoColLooper + 1
       }
 
-
+      #browser("geocollist")
       #for each new loading
       geoColListIndex <- 1
+      loaddf2 <- 0
       while(geoColListIndex <= length(geoColList)) {
   #
 
       #Check the field does not already exist
-        loaddf2 <- 0
-        fieldExists <- lapply(geoColList[colnames(loaddf), grep, pattern=geoColListIndex][[1]], value=TRUE)
-        if (length(fieldExists) < 1) {
+
+        fieldExists <- any(grepl((paste0("\\<",geoColList[geoColListIndex][[1]],"\\>")), colnames(loaddf)))
+        if (fieldExists == FALSE) {
           #Create a blank vector
           newCol <- rep(NA, length(loaddf[,1]))
           # Insert a new loading
@@ -267,13 +268,13 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #Change its name to the Geo loadings name
           names(loaddf2)[names(loaddf2) == 'newCol'] <- geoColList[geoColListIndex]
         }
-        browser("geoColListIndex")
+        #browser("geoColListIndex")
+        if(loaddf2 == 0){}else{loaddf <- loaddf2}
         geoColListIndex <- geoColListIndex + 1
         }
-      if(length(loaddf2) > 1) {loaddf <- loaddf2}
     }
 
-  #browser("geo field added")
+  browser("geo field added")
   ######################## End Geo ###############################################
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
   loadNames <- colnames(loaddf)
@@ -519,18 +520,19 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     XPLStart <- 0
     XPLEnd <- 0
 
-    browser("geo fields")
+    #browser("geo fields")
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
       ##############################################################################
       #    ADD GEO CASES TO loaddf here ############################################
       ##############################################################################
-      if (grepl("_GEO$", sysRowName, ignore.case = TRUE)) {
 
+      if (grepl("_GEO$", sysRowName, ignore.case = TRUE)) {
+        browser("geo cases 1")
       glistCount = 1
       while (glistCount <= length(geoColList)) {
-        geoColName <- geoColList[glistCount]
-        browser("geoCase")
+        geoColName <- paste0("\\<",geoColList[glistCount][[1]],"\\>")
+        #browser("geoCase")
         loadColIndex <- grep(geoColName, colnames(loaddf), ignore.case = TRUE)
         SystemColIndex <- grep(geoColName, colnames(Systemdf), ignore.case = TRUE)
 
@@ -543,8 +545,30 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       }
        browser("temp1")
        rownames(loaddf)[lastrow]  <- sysRowName
-      }
+
       browser("temp2")
+
+      ###########     ADD VALUES TO THE GEOCASE ############
+
+      ## Loop geocases
+      glistCount = 1
+      while (glistCount <= length(geoColList)) {
+        browser("geo cases 2")
+        geoColName <- paste0("\\<",geoColList[glistCount][[1]],"\\>")
+        #browser("geoCase")
+        loadColIndex <- grep(geoColName, colnames(loaddf), ignore.case = TRUE)
+        SystemColIndex <- grep(geoColName, colnames(Systemdf), ignore.case = TRUE)
+
+        # Check if geo col has a value for that rol
+        if(is.na(Systemdf[sysRowIndex, SystemColIndex])){x <- 1}else{
+            if(Systemdf[sysRowIndex, SystemColIndex] == "NA"){x <- 1} else {
+              ## copy value over
+            loaddf[lastrow, loadColIndex] <- Systemdf[sysRowIndex, SystemColIndex]
+            }
+        }
+        glistCount <- glistCount + 1}
+
+      }
       ######  END ADD GEO_CASES
 
 

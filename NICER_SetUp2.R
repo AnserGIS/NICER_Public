@@ -231,21 +231,22 @@ Absdf <<- Absdf
 
 #TEST FOR MALMFORMED FIELD NAMES
 
-loadingFlds <- row.names(loaddf)
+loadingFlds <- colnames(loaddf)
 t <- 1
 #browser("test row names")
 while (t < length(loadingFlds)){
-  rowNameTest <- loadingFlds[1]
-  UTF8 <- iconv(rowNameTest, "UTF-8", "ASCII", sub="A")
+  colNameTest <- loadingFlds[1]
+  UTF8 <- iconv(colNameTest, "UTF-8", "ASCII", sub="A")
   if(grepl("AAA",UTF8) == TRUE){
     warning(paste0("WARNING - UTF8 Detected in loading name"))
     stop(paste0("WARNING - Error in loading"))
   }
-  capTest <- x <- grepl("[A-Z]", rowNameTest)
+  capTest <- x <- grepl("[A-Z]", colNameTest)
   if(capTest == TRUE){
     warning(paste0("WARNING - capital letter detected in loading name"))
     stop(paste0("WARNING - Error in loading:"))
   }
+  t <- t+1
 }
 
 

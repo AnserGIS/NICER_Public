@@ -122,10 +122,13 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
       #browser("temp")
       if (is.na(loadTracker[CaseEnum, LoadEnum])){x <- 1} else {
         if(loadTracker[CaseEnum, LoadEnum] == "NA"){x <- 1} else {
-          if(as.numeric(loadTracker[CaseEnum, LoadEnum]) < 0){
-          #browser("negative loading")
-          warning(paste0("WARNING - Negative loading", loadTracker[CaseEnum, LoadEnum]))
-          stop(paste0("WARNING - Error in loading:", loadTracker[CaseEnum, LoadEnum]))
+          noneNumericStr <- as.numeric(loadTracker[CaseEnum, LoadEnum])
+          if(is.na(noneNumericStr) == TRUE){x <- 1} else {
+            browser("negative loading")
+            if(as.numeric(loadTracker[CaseEnum, LoadEnum]) < 0){
+            warning(paste0("WARNING - Negative loading", loadTracker[CaseEnum, LoadEnum]))
+            stop(paste0("WARNING - Error in loading:", loadTracker[CaseEnum, LoadEnum]))
+            }
           }
         }
       }

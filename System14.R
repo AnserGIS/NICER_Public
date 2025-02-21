@@ -14,9 +14,11 @@
 
 #######################################  SOURCES ###################################
 #source("System14.R")
+#source("~/foobar/NICER/NICER_Main3.R")
+#source("~/foobar/NICER/NICER_SetUp2.R")
+
 source("NICER_Main3.R")
 source("NICER_SetUp2.R")
-
 
 ############################## Report to Excel must be sourced first #############
 
@@ -146,7 +148,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
     else
     {
       usrSystemTbl <- usrSystemTbl
-      browser("name supplied")
+      #browser("name supplied")
       #stop()
     }
 
@@ -249,10 +251,11 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           #browser("Report")
         } else {
-          #browser("RetentionTime")
+          browser("RetentionTime")
           #The ron must be an NBS, so get its retention time
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
+          warning(NBSRowIndex)
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
 
         }
@@ -549,7 +552,7 @@ System14.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
         ## PRocess a Tank into the NBS and and overflow tank ########################
-        browser("run Tank")
+        #browser("run Tank")
         #FIND THE TANK IN DF SYSTEM TANKS
         CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks), ignore.case = TRUE)
         CaseTank = subset(dfSysTanks, TankCol == sysRowName)

@@ -232,7 +232,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   # "_geovar_" in the CaseName.
   ###############################################################################
 
-  #browser("geo")
+  browser("geo")
   #Check if there are vars after overlow
     overflowIndex <- grep("overflow", colnames(Systemdf), ignore.case = TRUE)
     geoColName <- colnames(Systemdf[overflowIndex + 1])
@@ -578,7 +578,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE, ignore.case = TRUE)
-      if (CaseEnum == -1) {browser("CaseEnum 151")}
+      if (CaseEnum == -1) {browser("CaseEnum")}
         #browser("CaseEnum1")
       if(length(CaseEnum)< 1){
         CaseEnum <- -1
@@ -612,7 +612,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       while (TimeStep <= TimeStop ) { #- TimeStart removed as TimeStep not fixed to 1
 
         #Call CaseHandeler,
-        #browser(text = "time step")
+        browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
@@ -709,7 +709,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #browser("device name")
         #}
         temp <- NBSDeviceName
-        if(temp == "TorinoGeo1") {
+        if(temp == "Case_Geo") {
           browser("test")
         }
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
@@ -760,9 +760,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
-          #if(TimeStep == 11){
-            #browser("ts 3")
-          #}
+          if(TimeStep == 1){
+            browser("ts 1")
+          }
           #browser('NBS Calculation Returned')
           #if(temp == "Physical_Filtration_Coconut") {
           #  browser("device name")

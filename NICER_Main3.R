@@ -98,6 +98,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     LoadEnumMax <- ncol(loadTracker)
     LoadEnum <- 1
     #browser("Start Case Load Loop")
+    newLoadingVolumeAdded <- 0
     while (LoadEnum <= (FlowRateIndex -1)) {
     #if(CaseEnum == 151) {
       #if(LoadEnum == 30){ browser("stop")}
@@ -133,7 +134,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         }
       }
 
-
+      if(LoadEnum == 4){browser("BOD")}
       if (grepl("_worst", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
 
 
@@ -141,6 +142,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
           #calculate a random number from normal distribution within the range, then randomly add or minus  this
           #browser("Normal Rand")
           #Parse the string into mean and max-min
+          if(LoadEnum == 4){browser("BOD")}
           testString <- "87.2±3"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
           LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
@@ -282,7 +284,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 
       Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
-
+      if(LoadEnum == 4){"BOD stop"}
       if (length(lastTankRowIndex) > 0) {
         Load2 <- lastTank[[1,2]][[TimeStep, LoadEnum]]
         #if(LoadEnum == 1){
@@ -297,9 +299,13 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         mixedLoading <- mixedLoadList[[1]]
         mixedVol <- mixedLoadList[[2]]
 
-
+        # BOD is being mixed to 15.2 above HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
         loadTracker[CaseEnum, LoadEnum] <- mixedLoading
-        loadTracker[CaseEnum, FlowRateIndex] <- mixedVol
+        if(LoadEnum == (FlowRateIndex -1)){
+          loadTracker[CaseEnum, FlowRateIndex] <- mixedVol  #210225 Only add volume if all loadings are completed
+          newLoadingVolumeAdded <- 1
+          }
+
 
         dfSysTanks[[lastTankRowIndex,2]][TimeStep, LoadEnum] <- mixedLoading
         templist <-  colnames(dfSysTanks[[1,2]])
@@ -623,6 +629,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
                   # Update SysTank
+                  if(mixedLoad == 15.14){browser('stop')}
                   dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1, LoadEnum] <- mixedLoad
 
 
@@ -729,7 +736,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     #browser("cleaning phase 1")
     loadingName <- colnames(CaseLoadM)[LoadEnum]
     loadNameStr <- paste0("^",loadingName,"$")
-    #if(loadingName == "bod"){browser("loadName")}
+    if(loadingName == "bod"){browser("loadName")}
     Absdf_LoadEnum <- grep(loadNameStr,colnames(Absdf), ignore.case = TRUE)
     #browser("Cycle Loop Start")
     if(loadingName == "geoCol1"){
@@ -792,6 +799,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
             if(skipLoading < 1){
               #browser("select filter")
+              if(Absdf_LoadEnum == 2){browser("loadstop")}
             if (NBSDevType == "simple.filter") {
               #browser("Simple Filt")
 
@@ -800,7 +808,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               #}
 
               #Check Select if the laod is a simple, range or errormargin.
-
+              if (Absdf_LoadEnum == 1){browser = "Absdf"}
               if (grepl("±", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a number at random from a normal distribution within the range
 
@@ -1115,7 +1123,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               #Retention time now handled in System16.R
               CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings
-
+              if(CaseLoadM[TimeStep, LoadEnum] == 15.14){browser("stop")}
 
               ################################################################################
               ##################### Bi PRODUCTS   ############################################

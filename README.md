@@ -1,2 +1,0 @@
-# NICE
-NICE Code

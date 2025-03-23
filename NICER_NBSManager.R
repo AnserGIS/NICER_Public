@@ -9,6 +9,8 @@
 #library(jsonlite)
 #install.packages("xlsx")
 
+# USE THIS TO  UPLOAD NEW REGRESSION BASED NBS TO THE DATABASE
+
 NICER_NBSManager.AddRegressionModel <- function(Absdf, regressionType, LoadingName, regressionModel, dependentVarName, DeviceID) {
 
 # # Test Vals
@@ -29,7 +31,7 @@ AbsdfRowIndex <- which(Absdf$nbs_device_id == DeviceID)
 # library(segmented)
 # library(jsonlite)
 
-######################### Make a Regression Model
+######################### Make a Regression Model ###############################
 
 # COD  <- c(0,2,5,8,10,15)
 # BOD  <- c(0,4,8,10,20,30)
@@ -156,7 +158,7 @@ if (regressionClass > 0) {
 
 ########################### write the model to the relevant loading in Absdf
 
-#rename the old table (for safey, deletion must be manual via pgAdmin)
+#rename the old table (for saftey, deletion must be manual via pgAdmin)
 # DBI::dbWriteTable(con,'NBSDevices',Absdf, row.names=FALSE)
 Base <- "ALTER TABLE nbs_device_tbl RENAME TO "
 qTime <- Sys.time()
@@ -451,8 +453,8 @@ OutModel <- readRDS(textConnection(TEXT))
 # testJIO <- toJSON(JList)
 # JListOut <- as.list(fromJSON(testJIO))
 #
-# Absdf$COD[15] <- JListOut$Serialised
-# TEXTGlm <- Absdf$COD[15]
+# Absdf$cod[15] <- JListOut$Serialised
+# TEXTGlm <- Absdf$cod[15]
 # OutModelGlm <- readRDS(textConnection(TEXTGlm))
 #
 #
@@ -522,8 +524,8 @@ OutModel <- readRDS(textConnection(TEXT))
 # testJIO <- toJSON(JList)
 # JListOut <- as.list(fromJSON(testJIO))
 #
-# Absdf$COD[16] <- JListOut$Serialised
-# TEXTSeg <- Absdf$COD[16]
+# Absdf$cod[16] <- JListOut$Serialised
+# TEXTSeg <- Absdf$cod[16]
 # OutModel <- readRDS(textConnection(TEXTSeg))
 #
 #

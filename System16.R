@@ -13,7 +13,7 @@
 #Connect to the CASE table in postgress and read each line in order,
 
 #######################################  SOURCES ###################################
-#source("System14.R")
+#source("System16.R")
 #source("~/foobar/NICER/NICER_Main3.R")
 #source("~/foobar/NICER/NICER_SetUp2.R")
 
@@ -167,6 +167,11 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   browser("START")
   #############################  CHECK IF SINGLE SYSTEM OR LIST ##################
   #usrSystemTbl <- "List&system_small2;system2;system3"
+  #usrSystemTbl <- "List&system_small2"
+  if(is.null(usrSystemTbl)) {
+    #NB cannot run list of tables through R at present
+    usrSystemTbl <- "PlaceHolder"
+  }
   if(grepl("List", usrSystemTbl, ignore.case = TRUE)) {
 
     #Get 1D List
@@ -186,6 +191,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   ################################ Loop List of Systems Start #####################
 
   sysTabIndex <- 1
+
   while(sysTabIndex <= length(usrSystemTblList)){
     usrSystemTbl <- usrSystemTblList[sysTabIndex]
     #browser("Started System Loop")
@@ -198,8 +204,11 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       #Get User Input on the loadings table
       usrSystemTbl <- readline("Enter  System table name")
     }
-    else
-    {
+    else if(usrSystemTbl == "PlaceHolder"){
+      #CodeSection1a
+      #Get User Input on the loadings table
+      usrSystemTbl <- readline("Enter  System table name")
+    } else {
       usrSystemTbl <- usrSystemTbl
       #browser("name supplied")
       warning(paste0("User System Table", usrSystemTbl))
@@ -232,9 +241,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   # "_geovar_" in the CaseName.
   ###############################################################################
 
-  browser("geo")
+  #browser("geo")
   #Check if there are vars after overlow
     overflowIndex <- grep("overflow", colnames(Systemdf), ignore.case = TRUE)
+    if(length(overflowIndex) > length(Systemdf)) {
     geoColName <- colnames(Systemdf[overflowIndex + 1])
     geoColNumber <- ((length(Systemdf[1,])) - (overflowIndex))
     geoColList <-  rep(NA, geoColNumber)
@@ -273,7 +283,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         geoColListIndex <- geoColListIndex + 1
         }
     }
-
+  } #End if overlowIndex not null
   #browser("geo field added")
   ######################## End Geo ###############################################
   FlowRateColIndex <- grep("FlowRate", colnames(loaddf), ignore.case = TRUE)
@@ -472,7 +482,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   LoadingsColName <- "NoName"
 
 
-  browser(text = "SystemSetup")
+  #browser(text = "SystemSetup")
 
   ##############################################################################
   ##### CodeSection2  END Build the Case Output Table Template #################
@@ -612,7 +622,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       while (TimeStep <= TimeStop ) { #- TimeStart removed as TimeStep not fixed to 1
 
         #Call CaseHandeler,
-        browser(text = "time step")
+        #browser(text = "time step")
         #debug(NICE.Main3.CaseHandler)
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
@@ -710,7 +720,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #}
         temp <- NBSDeviceName
         if(temp == "Case_Geo") {
-          browser("test")
+          #browser("test")
         }
         SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
@@ -721,7 +731,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
         ## PRocess a Tank into the NBS and and overflow tank ########################
-        browser("run Tank")
+        #browser("run Tank")
         #FIND THE TANK IN DF SYSTEM TANKS
         CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks), ignore.case = TRUE)
         CaseTank = subset(dfSysTanks, TankCol == sysRowName)
@@ -761,7 +771,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
           if(TimeStep == 1){
-            browser("ts 1")
+            #browser("ts 1")
           }
           #browser('NBS Calculation Returned')
           #if(temp == "Physical_Filtration_Coconut") {
@@ -898,7 +908,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       excelFileName <- ""
       tabName <- ReportNameAll
       if (grepl("Excel", Systemdf[sysRowIndex,NBSDeviceNameIndex], ignore.case = TRUE)){
-        browser("to Excel")
+        #browser("to Excel")
         msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }
@@ -920,7 +930,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     if (grepl("ExportToGIS", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
-      browser("CSV")
+      #browser("CSV")
       warning(paste("Proceeding with Export of Full System CSV for GIS"))
       messageStr <- "NICER Complete on System: "
       messageStrAll <- paste(messageStr, usrSystemTbl)
@@ -1017,7 +1027,7 @@ return(msg)
 
 ######################  Functions #################################################
 
-System16.R.SystemRun()  # For calling function from source. #
+#System16.R.SystemRun()  # For calling function from source Excel #
 
 
 
@@ -1026,5 +1036,5 @@ System16.R.SystemRun()  # For calling function from source. #
 
 }#triggered by source on save. Runs NICER.
 
-#System16.R.SystemRun()  # For calling function from Excel #
+System16.R.SystemRun()  # For calling function from RStudio #
 

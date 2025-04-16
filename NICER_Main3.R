@@ -36,7 +36,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   Remainder <- -1
   Overflow <- -1
   Mixer <- 0
-
+ x <- 1
   #XPL is whatever the base x axis is on a segmented model,
   #which has the break points. In this code it is assumed to be ProcessedLiters
   #returnflow <- FALSE

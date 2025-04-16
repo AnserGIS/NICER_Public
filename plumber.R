@@ -2,10 +2,10 @@
 ##########################################################################################
 # plumber.R
 
-#browser("test")
+
 source("/home/rstudio/foobar/NICER/NICER_SetUp2.R")
 source("/home/rstudio/foobar/NICER/System16.R")
-
+x <- 2
 #pr <- plumb("plumber.R")
 #options("plumber.port" = 8004)
 # get port number from environment variable
@@ -18,7 +18,6 @@ source("/home/rstudio/foobar/NICER/System16.R")
 function(msg=""){
   list(msg = paste0("The message is: '", msg, "'"))
   print(msg)
-  #browser("test")
   retmsg <- System16.R.SystemRun(msg)
   list(msg = paste0("NICER: Run Complete on'",msg, retmsg, "'"))
 }

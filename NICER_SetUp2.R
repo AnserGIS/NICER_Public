@@ -6,6 +6,7 @@ oldw <- getOption("warn")
 options(warn = -1)
 on.exit(options(warn = oldw))
 
+#TEST
 
 ############  DEPENDENCIES ######################################################
 

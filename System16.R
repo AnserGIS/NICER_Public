@@ -164,7 +164,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   # Get the index range for loadings up to FlowRate
   debug(System16.R.SystemRun)
   testRun <- 0
-  browser("START")
+  #browser("START")
   #############################  CHECK IF SINGLE SYSTEM OR LIST ##################
   #usrSystemTbl <- "List&system_small2;system2;system3"
   #usrSystemTbl <- "List&system_small2"
@@ -195,13 +195,14 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   while(sysTabIndex <= length(usrSystemTblList)){
     usrSystemTbl <- usrSystemTblList[sysTabIndex]
     #browser("Started System Loop")
-
+    print(usrSystemTbl)                                                 # SYSTEM TABLE P!
 
   tryCatch({
 
     if(is.null(usrSystemTbl)) {
       #CodeSection1a
       #Get User Input on the loadings table
+      warning(paste("usrSystemTbl:", usrSystemTbl))
       usrSystemTbl <- readline("Enter  System table name")
     }
     else if(usrSystemTbl == "PlaceHolder"){
@@ -216,10 +217,13 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     }
 
     #browser(text = "User Enters System Table Break")
+    warning(paste("usrSystemTbl:", usrSystemTbl))
     Systemdf <- DBI::dbReadTable(con,usrSystemTbl, Systemdf, row.names=FALSE)
     Systemdf <<- Systemdf[,!(names(Systemdf) %in% drop)]
     Systemdf <- Systemdf %>% drop_na(casename)
     Systemdf <<- Systemdf
+    print("!!!!!!!!!!!!!!!!!!!!!!!!!!!! System df from usrSystemTbl!!!!!!!!!!!!!!!!!!!!!")
+    print(Systemdf)
   }, error = function(e) {
     # Custom error handling
     message("The system table entered was not found. ", conditionMessage(e))
@@ -230,7 +234,8 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   })
 
   warning(paste("Proceeding with system", usrSystemTbl))
-
+    print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!system table name:!!!!!!!!!!!!!!!!!!!!!")
+    print(usrSystemTbl)                                                 # SYSTEM TABLE P2
   #browser("loaddf")
 
   ######################## GEO ##################################################
@@ -353,6 +358,11 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         }
 
       }
+      print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!Systemdf$casename[systemdflooper]:!!!!!!!!!!!!!!!!!!!!!")
+      print(Systemdf$casename[systemdflooper])                                                 # SYSTEM TABLE P3
+      print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!Case Index Found:!!!!!!!!!!!!!!!!!!!!!")
+      print(CaseIndex)                                                 # SYSTEM TABLE P5
+
 
     } else {
 
@@ -588,7 +598,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE, ignore.case = TRUE)
-      if (CaseEnum == -1) {browser("CaseEnum")}
+      #if (CaseEnum == -1) {browser("CaseEnum")}
         #browser("CaseEnum1")
       if(length(CaseEnum)< 1){
         CaseEnum <- -1
@@ -627,9 +637,11 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
         warning(paste("Proceeding with Timestep", TimeStep))
-        CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt)
+        CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf)
         dfSysTanks <- CaseOut
         testRun <- "CaseOut"
+        print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!Case Out:!!!!!!!!!!!!!!!!!!!!!")
+        print(CaseOut)                                                 # SYSTEM TABLE P5
 
         #browser(text = "time step done")
 
@@ -683,7 +695,8 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser("tank mix")
         sourceTankName <- sysRowName
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
-
+        print("!!!!!!!!!!!!!!!! targetTankName System 16 line 698 !!!!!!!!!!!!!!!!")
+        print(targetTankName)
         # factor in link time between tanks
 
         linkTimeIndex <- grep("^link_time$", colnames(Systemdf), ignore.case = TRUE)
@@ -716,7 +729,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser("to NBS")
         warning(paste("Proceeding with NBS", NBSDeviceName))
         #if(NBSDeviceName == "Physical_Filtration_Coconut") {
-          #browser("device name")
+          browser("Proceeding with NBS")
         #}
         temp <- NBSDeviceName
         if(temp == "Case_Geo") {
@@ -740,6 +753,14 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #Get the loadings
         CaseLoad <- CaseTank['loadArray'][1,1]
 
+###################################### PRINT TANK VARS FOR PL DEBUG
+        browser("Print Case Load Now")
+        print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!sysRowName:!!!!!!!!!!!!!!!!!!!!!")
+        print(sysRowName)
+        print("!!!!!!!!!!!!!!!!!!!!!!!!!SysTankCaseIndex:!!!!!!!!!!!!!!!!!!!!")
+        print(SysTankCaseIndex)
+        print("!!!!!!!!!!!!!!!!!!!!!!!!!!!CaseLoad Array!!!!!!!!!!!!!!!!!!!!!!")
+        print(CaseLoad)
 
 
 
@@ -767,6 +788,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           x <- 1
           tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
           tankName2 <- Systemdf$output_to[tankNameIndex]
+
+          print("!!!!!!!!!!!!!!!!!!!!!!!!!!!NBS Devlice Index!!!!!!!!!!!!!!!!!!!!!!")
+          print(NBSDeviceIndex)
 
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
@@ -828,6 +852,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser("Update dfSystanks from NBS")
         tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
         tankName <- Systemdf$output_to[tankNameIndex]
+
+        print("!!!!!!!!!!!!!!!! Systemdf$output_to[tankNameIndex] System16 line 855 !!!!!!!!!!!!!!!!")
+        print(tankName )
 
         dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
         dfSysTanks <- dfSysTanksNBSOUT
@@ -1027,7 +1054,7 @@ return(msg)
 
 ######################  Functions #################################################
 
-#System16.R.SystemRun()  # For calling function from source Excel #
+System16.R.SystemRun()  # For calling function from source Excel #
 
 
 
@@ -1036,5 +1063,5 @@ return(msg)
 
 }#triggered by source on save. Runs NICER.
 
-System16.R.SystemRun()  # For calling function from RStudio #
+#System16.R.SystemRun()  # For calling function from RStudio #
 

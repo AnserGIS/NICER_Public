@@ -1,10 +1,13 @@
 ############  SET UP NICER #####################################################
 
 #Disable Warnings During Set Up
-
 oldw <- getOption("warn")
 options(warn = -1)
 on.exit(options(warn = oldw))
+
+if (exists("Systemdf", inherits = TRUE)) {
+  Systemdf <- 9999
+}
 
 #TEST
 
@@ -189,7 +192,7 @@ warning("Packages Checked")
 
 
 
-
+#browser("test")
 #### DEFAULT EXCEL FILE PATH #####################################################
 #excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
 excelFilePath <- "/home/rstudio/foobar/Results/NICER_Output.xlsx"

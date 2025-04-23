@@ -10,9 +10,11 @@
 #This  code will recieve the Case/Tank/NBS from the system and either mix the tanks together
 #or extract some of the pollutants according to which type of NBS selected.
 
-NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt) {
+NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf) {
 
   #Reset  #Parameters
+  sysdf1 <- Systemdf
+  Systemdf <- sysdf1
 
   #Repeated as not passed via plummer. Legacy to be removed??????????????????????
   CaseIndependence <- FALSE
@@ -134,7 +136,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         }
       }
 
-      if(LoadEnum == 4){browser("BOD")}
+      #if(LoadEnum == 4){browser("BOD")}
       if (grepl("_worst", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
 
 
@@ -142,7 +144,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
           #calculate a random number from normal distribution within the range, then randomly add or minus  this
           #browser("Normal Rand")
           #Parse the string into mean and max-min
-          if(LoadEnum == 4){browser("BOD")}
+          #if(LoadEnum == 4){browser("BOD")}
           testString <- "87.2±3"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
           LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
@@ -489,7 +491,9 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
   Absdf <- Absdf1
-  Systedf1 <- Systemdf
+  Systemdf1 <- Systemdf
+  Systemdf <- Systemdf1 # Prevent R looking at any global variable that might have been set by running in R Studio
+
   CaseOutPut1 <- CaseOutPut
   NBSDeviceOutputTo1 <- NBSDeviceOutputTo
   tankName3 <- tankName2
@@ -736,8 +740,12 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     #browser("cleaning phase 1")
     loadingName <- colnames(CaseLoadM)[LoadEnum]
     loadNameStr <- paste0("^",loadingName,"$")
-    if(loadingName == "bod"){browser("loadName")}
+    #if(loadingName == "bod"){browser("loadName")}
     Absdf_LoadEnum <- grep(loadNameStr,colnames(Absdf), ignore.case = TRUE)
+
+    print("!!!!!!!!!!!!!!!! get load Enum from Absdf !!!!!!!!!!!!!!!!")
+    print(Absdf_LoadEnum)
+
     #browser("Cycle Loop Start")
     if(loadingName == "geoCol1"){
       #if(TimeStep == 4) {
@@ -799,7 +807,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
             if(skipLoading < 1){
               #browser("select filter")
-              if(Absdf_LoadEnum == 2){browser("loadstop")}
+              #if(Absdf_LoadEnum == 2){browser("loadstop")}
             if (NBSDevType == "simple.filter") {
               #browser("Simple Filt")
 

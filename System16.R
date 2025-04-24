@@ -164,7 +164,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   # Get the index range for loadings up to FlowRate
   debug(System16.R.SystemRun)
   testRun <- 0
-  #browser("START")
+  browser("START")
   #############################  CHECK IF SINGLE SYSTEM OR LIST ##################
   #usrSystemTbl <- "List&system_small2;system2;system3"
   #usrSystemTbl <- "List&system_small2"
@@ -175,12 +175,12 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   if(grepl("List", usrSystemTbl, ignore.case = TRUE)) {
 
     #Get 1D List
-    usrSystemTblList <- strsplit(usrSystemTbl, split='&')
+    usrSystemTblList <- strsplit(usrSystemTbl, split='~')
     usrSystemTblList <- usrSystemTblList[[1]]
     usrSystemTblList <- usrSystemTblList[2]
     usrSystemTblList <- strsplit(usrSystemTblList, split=';')
     usrSystemTblList <- usrSystemTblList[[1]]
-    #browser("list parse")
+    browser("list parse")
   } else {
     usrSystemTblList <- as.list(usrSystemTbl)
     usrSystemTblList <- usrSystemTblList[[1]]
@@ -341,7 +341,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         if (length(NumberofPeriodsloaddf) < 1) {NumberofPeriodsloaddf <- 1} ############### Hard Coded Default
         if (is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- 1}  ############### Hard Coded Default
         #replace default with time range
-        #browser("timing")
+        browser("timing")
         pStart <- as.numeric(Systemdf$time_start[systemdflooper])
         pStop <- as.numeric(Systemdf$end_time[systemdflooper])
         if(NumberofPeriodsloaddf < (pStop-pStart)){NumberofPeriodsloaddf <- (pStop-pStart) }
@@ -527,8 +527,8 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     systemTypeIndex <- grep("^casename$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex], ignore.case = TRUE)
-    # if(sysRowInt == 98) {
-       #browser("system table row")
+     #if(sysRowInt == 5) {
+    #   browser("system table row")
     # }
 
     ############################################################################
@@ -638,6 +638,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
         warning(paste("Proceeding with Timestep", TimeStep))
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf)
+        #browser("CaseOut")
         dfSysTanks <- CaseOut
         testRun <- "CaseOut"
         print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!Case Out:!!!!!!!!!!!!!!!!!!!!!")

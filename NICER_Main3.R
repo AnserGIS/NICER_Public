@@ -7,7 +7,7 @@
 ###########################################################################
 
 
-#This  code will recieve the Case/Tank/NBS from the system and either mix the tanks together
+#This  code will receive the Case/Tank/NBS from the system and either mix the tanks together
 #or extract some of the pollutants according to which type of NBS selected.
 
 NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf) {
@@ -16,7 +16,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   sysdf1 <- Systemdf
   Systemdf <- sysdf1
 
-  #Repeated as not passed via plummer. Legacy to be removed??????????????????????
+  #Repeated as not passed via plummer. Legacy to be removed???
   CaseIndependence <- FALSE
   DeviceIndependence <- TRUE
   subTankPerPeriod <- TRUE
@@ -80,8 +80,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     CaseSysTankName <- Systemdf[sysRowInt, CaseSysTankNameIndex ] #Get the name of the tank which should receive the effluent
 
 
-    #lastTankName <- dfSysTanks[dfSysTanksIndex, lastTankColIndex]
-    #lastTankSub  <- dfSysTanks[dfSysTanksIndex, lastTankSubIndex]
+    #lastTankName <- dfSysTanks[dfSysTanksIndex, lastTankColIndex] for unit testing
+    #lastTankSub  <- dfSysTanks[dfSysTanksIndex, lastTankSubIndex] for unit testing
     lastTank = subset(dfSysTanks, TankCol == CaseSysTankName)
     lastTankRowIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
 
@@ -103,7 +103,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     newLoadingVolumeAdded <- 0
     while (LoadEnum <= (FlowRateIndex -1)) {
     #if(CaseEnum == 151) {
-      #if(LoadEnum == 30){ browser("stop")}
+      #if(LoadEnum == 30){ browser("stop")}     BREAK FOR SPECIFIC LOADING
     #}
     	warning("load extractor phase")
       #browser("Start Case Load Loop inner")
@@ -117,8 +117,10 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
       testChar0 <- identical(UTF8, character(0))
       if(testChar0 == FALSE) {
         if(grepl("AAA",UTF8) == TRUE){
+          skewTest <- str_detect(loadTracker[CaseEnum, LoadEnum], fixed("("))
+          if(skewTest == FALSE){
           warning(paste0("WARNING - UTF8 Detected in loading:", loadTracker[CaseEnum, LoadEnum]))
-          stop(paste0("WARNING - Error in loading:", loadTracker[CaseEnum, LoadEnum]))
+          stop(paste0("WARNING - Error in loading:", loadTracker[CaseEnum, LoadEnum]))}
         }
       }
 
@@ -136,6 +138,10 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         }
       }
 
+#################################################################################################################
+##############################################  Extract Loading Start ###########################################
+#################################################################################################################
+
       #if(LoadEnum == 4){browser("BOD")}
       if (grepl("_worst", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
 
@@ -145,7 +151,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
           #browser("Normal Rand")
           #Parse the string into mean and max-min
           #if(LoadEnum == 4){browser("BOD")}
-          testString <- "87.2±3"
+          #testString <- "87.2±3"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
           LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
           LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -161,7 +167,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
           #Calculate a random value in the range.
           #browser("Range Rand")
-          testString <- "80:90"
+          #testString <- "80:90"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
           LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
           LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -170,6 +176,19 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
           LoadWorst <- LoadMax
           Load1 <- LoadWorst
 
+        } else if (grepl("(", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+          #Extract a value from a skew-normal distribution
+
+
+          #testString <- "5.8–15.16 (10.45)"
+          LoadStr <- strsplit(loadTracker [CaseEnum, LoadEnum], "[–()]", fixed = FALSE)[[1]]
+          LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+          LoadMax <- as.numeric(str_trim(LoadStr[[2]][1]))
+          LoadMean <- as.numeric(str_trim(LoadStr[[3]][1]))
+
+          LoadWorst <- LoadMax
+          Load1 <- LoadWorst
+          browser('test skewNormal')
         } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])}
 
 
@@ -182,7 +201,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
           #calculate a random number from normal distribution within the range, then randomly add or minus  this
           #browser("Normal Rand")
           #Parse the string into mean and max-min
-          testString <- "87.2±3"
+          #testString <- "87.2±3"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
           LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
           LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -198,7 +217,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
           #Calculate a random value in the range.
           #browser("Range Rand")
-          testString <- "80:90"
+          #testString <- "80:90"
           LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
           LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
           LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -207,6 +226,18 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
           LoadMedian <- (LoadMin + LoadMax) / 2
           Load1 <- LoadMedian
 
+        } else if (grepl("(", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+          #Extract a value from a skew-normal distribution
+
+
+          #testString <- "5.8–15.16 (10.45)"
+          LoadStr <- strsplit(loadTracker [CaseEnum, LoadEnum], "[–()]", fixed = FALSE)[[1]]
+          LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+          LoadMax <- as.numeric(str_trim(LoadStr[[2]][1]))
+          LoadMean <- as.numeric(str_trim(LoadStr[[3]][1]))
+
+          Load1 <- LoadMean
+          browser('test skewNormal')
         } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])}
 
 
@@ -219,7 +250,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
            #calculate a random number from normal distribution within the range, then randomly add or minus  this
            #browser("Normal Rand")
            #Parse the string into mean and max-min
-           testString <- "87.2±3"
+           #testString <- "87.2±3"
            LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
            LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
            LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -234,7 +265,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
          } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
            #Calculate a random value in the range.
            #browser("Range Rand")
-           testString <- "80:90"
+           #testString <- "80:90"
            LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
            LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
            LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -243,7 +274,21 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
            LoadBest <- LoadMin
            Load1 <- LoadBest
 
-         } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])}
+         } else if (grepl("(", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+           #Extract a value from a skew-normal distribution
+
+
+           #testString <- "5.8–15.16 (10.45)"
+           LoadStr <- strsplit(loadTracker [CaseEnum, LoadEnum], "[–()]", fixed = FALSE)[[1]]
+           LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+           LoadMax <- as.numeric(str_trim(LoadStr[[2]][1]))
+           LoadMean <- as.numeric(str_trim(LoadStr[[3]][1]))
+
+           LoadBest <- LoadMin
+           Load1 <- LoadBest
+           browser('test skewNormal')
+         } else
+           {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])}
 
 
         } else if (grepl("_rand", CaseSysTankName, fixed=TRUE, ignore.case = TRUE)) {
@@ -254,7 +299,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
              #calculate a random number from normal distribution within the range, then randomly add or minus  this
              #browser("Normal Rand")
              #Parse the string into mean and max-min
-             testString <- "87.2±3"
+             #testString <- "87.2±3"
              LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], "±", n = Inf, simplify = FALSE)
              LoadMean <- as.numeric(str_trim(LoadStr[[1]][1]))
              LoadRange <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -269,7 +314,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
              } else if (grepl(":", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                #Calculate a random value in the range.
                #browser("Range Rand")
-               testString <- "80:90"
+               #testString <- "80:90"
                LoadStr <- str_split(loadTracker [CaseEnum, LoadEnum], ":", n = Inf, simplify = FALSE)
                LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
                LoadMax <- as.numeric(str_trim(LoadStr[[1]][2]))
@@ -277,13 +322,39 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
                LoadValRand <- runif(1, min=LoadMin, max=LoadMax)
                Load1 <- LoadValRand
 
+               } else if (grepl("(", loadTracker [CaseEnum, LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
+                 #Extract a value from a skew-normal distribution
+
+
+                 #testString <- "5.8–15.16 (10.45)"
+                 LoadStr <- strsplit(loadTracker [CaseEnum, LoadEnum], "[–()]", fixed = FALSE)[[1]]
+                 LoadMin <- as.numeric(str_trim(LoadStr[[1]][1]))
+                 LoadMax <- as.numeric(str_trim(LoadStr[[2]][1]))
+                 LoadMean <- as.numeric(str_trim(LoadStr[[3]][1]))
+
+                 #Get a skewNormal Distribution
+                 browser('test skewNormal')
+                 set.seed(123)
+                 skewNormalDist <- iSkewNormal(
+                   n = 10000,
+                   LoadMean,
+                   LoadMax,
+                   LoadMin  # interpreted as 2.5% quantile
+                      # interpreted as 97.5% quantile
+                 )
+
+                 #pick a random value from skewNormalDist
+
+                 LoadValRand <- sample(skewNormalDist,1)
+                 Load1 <- LoadValRand
+                 browser('test skewNormal')
                } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum])
              }
 
 
           } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum]) }
 
-
+################################### Extract Loading End ####################################################
 
       Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
       if(LoadEnum == 4){"BOD stop"}
@@ -304,7 +375,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         # BOD is being mixed to 15.2 above HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
         loadTracker[CaseEnum, LoadEnum] <- mixedLoading
         if(LoadEnum == (FlowRateIndex -1)){
-          loadTracker[CaseEnum, FlowRateIndex] <- mixedVol  #210225 Only add volume if all loadings are completed
+          loadTracker[CaseEnum, FlowRateIndex] <- mixedVol  #Only add volume if all loadings are completed
           newLoadingVolumeAdded <- 1
           }
 
@@ -316,7 +387,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 
         # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
-        #the flow rate from the new case..
+        #the flow rate from the new case.
         #browser("Case Update System Tanks if load Enum 1")
         if(LoadEnum == 1) #Manage the volum to be added per TIME STEP (NOT PER CASE OR PER LOADING)
         {
@@ -419,55 +490,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 }
 
-#NICE.Main.TimeSteploop <- function(CaseEnum, TimeStart, TimeStep) {
 
-  # #browser(text= 'Timestep')
-  #
-  #
-  # if (Remainder > -1)
-  # {FlowIn <- (Remainder + FlowRateIn)} else {
-  #   FlowIn <- FlowRateIn}
-  #
-  #
-  #
-  # if (FlowIn > FlowCapacity) {
-  #   Overflow <- (FlowIn - FlowCapacity)
-  #   FlowIn <- FlowCapacity
-  #
-  #   # direct the overflow to the the overFlowTank
-  #   LoadEnumMax <- ncol(loadTracker)
-  #   LoadEnum <- 1
-  #
-  #   FlowRateIndex <- grep("FlowRate", colnames(loaddf))
-  #
-  #
-  #   while (LoadEnum <= (FlowRateIndex -1)) {
-  #     #Addthe
-  #     overFlowTank[CaseEnum, LoadEnum] <- loadTracker[CaseEnum, LoadEnum]
-  #     LoadEnum <- (LoadEnum + 1)}
-  #   #Then sum the volume per time step, no need to iMIX as the loadings are the same within Cases
-  #   overFlowTotVolIndex <- grep("^TotalVolume$", colnames(overFlowTank))
-  #   overFlowTank[CaseEnum, overFlowTotVolIndex] <- (overFlowTank[CaseEnum, overFlowTotVolIndex] + FlowIn)
-  # }
-  #
-  # XPLEnd <- XPLStart + FlowIn #For use in Segmented or as condition
-  #
-  #
-  #
-  # #Calculate Change in Loadings
-  #
-  # LoadEnumMax <- ncol(loadTracker)
-  # LoadEnum <- 1
-  #
-  # FlowRateIndex <- grep("FlowRate", colnames(loaddf))
-  #
-  # # CALL Loadloop pass, CaseEnum, TimeStart, TimeStep
-  # #############################################################
-
-
-
-
-#}
 
 NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo, NBSSystemdfIndex,  SysTankCaseIndex, tankName2) {
 
@@ -480,7 +503,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
   if(is.list(CaseLoad)){CaseLoadM <- CaseLoad[[1]]} else {CaseLoadM <- CaseLoad}
 
-  #if(grepl("Coconut", tankName2)){
+  #if(grepl("Coconut", tankName2)){     USE TO BREAK BY NBS NAME
     #browser("coconut")
   #}
 
@@ -499,7 +522,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   tankName3 <- tankName2
 
   #Temporary Hard Code for ReCycles
-  Cycle <- 1 #Take this from System Table  TO DO !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  Cycle <- 1 #Take this from System Table???
 
   #GET THE NBSDev
   AbsdfDevTypeIndex <- grep("^device_type$", colnames(Absdf), ignore.case = TRUE)
@@ -821,7 +844,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 #Calculate a number at random from a normal distribution within the range
 
                 #Parse the string into mean and max-min
-                testString <- "87.2±3"
+                #testString <- "87.2±3"
                 AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "±", n = Inf, simplify = FALSE)
                 AbsMean <- as.numeric(AbsStr[[1]][1])
                 AbsRange <- as.numeric(AbsStr[[1]][2])
@@ -849,7 +872,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               } else if (grepl(":", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a random value in the range.
                 #browser("NBS :")
-                testString <- "80:90"
+                #testString <- "80:90"
                 AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], ":", n = Inf, simplify = FALSE)
                 AbsMin <- as.numeric(str_trim(AbsStr[[1]][1]))
                 AbsMax <- as.numeric(str_trim(AbsStr[[1]][2]))
@@ -873,7 +896,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               } else if(grepl("&", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 # Assume the second term is the actual standard deviation
-                testString <- "80&20.1"
+                #testString <- "80&20.1"
 
                 AbsStr <- str_split(Absdf[NBSDeviceIndex, Absdf_LoadEnum], "&", n = Inf, simplify = FALSE)
                 AbsMean <- as.numeric(AbsStr[[1]][1])
@@ -920,7 +943,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
                 #DEFAULT ConditionsDF
-                #PercentExtN <- c(0)
+                #PercentExtN <- c(0) for unit testing
                 #PercentExtP <- c(0)
                 #PercentExtColoid <- c(0)
                 #FlowCapacityRatio <- c(0.8)
@@ -1009,7 +1032,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 OutModel <- readRDS(textConnection(TEXT))
 
 
-                #DEFAULT ConditionsDF
+                #DEFAULT ConditionsDF for unit testing
                 #PercentExtN <- c(0)
                 #PercentExtP <- c(0)
                 #PercentExtColoid <- c(0)
@@ -1863,7 +1886,7 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
   OutModel <- 0
   RecoveryModel <- 0
 
-#
+#for unit testing
 #   i <- 1
 #   for (i in biModalVector) {
 #
@@ -1872,7 +1895,7 @@ iCWetland.BiModal.Caller  <- function( OutModel, CaseEnum, LoadEnum, loadingName
 #   }
 
 
-#
+#for unit testing
 #   OutModel <- 0
 #   RecoveryModel <- 0
 #
@@ -2000,3 +2023,52 @@ iCWetland.BiModal.Recover <- function(RecoveryModel, CaseModeldf, XPLStart, p) {
 
 
 #}
+
+iSkewNormal <- function(n, LoadMean, LoadMax, LoadMin) {
+
+  # Function to generate skew-normal samples from mean, min, max
+  # where min/max are the 95% confidence limits (2.5% and 97.5% quantiles)
+
+    LoadMax1 <- LoadMax
+    LoadMin1 <- LoadMin
+    LoadMean1 <- LoadMean
+
+    # Objective function to minimize error between target mean/quantiles
+    objective <- function(par) {
+      xi    <- par[1]
+      omega <- abs(par[2])   # scale must be positive
+      alpha <- par[3]
+
+      # Compute mean
+      delta <- alpha / sqrt(1 + alpha^2)
+      mu <- xi + omega * delta * sqrt(2/pi)
+
+      # Compute quantiles
+      q_low  <- qsn(0.025, xi, omega, alpha)  # 2.5%
+      q_high <- qsn(0.975, xi, omega, alpha)  # 97.5%
+
+      # Squared error
+      (mu - mean_val)^2 + (q_low - min_val)^2 + (q_high - max_val)^2
+    }
+browser('init')
+    # Initial guess: (location, scale, skewness)
+
+    init <- c(LoadMean1, abs(LoadMax1 - LoadMin1) / 6, 0)
+
+    # Run optimizer with bounds for stability
+    fit <- optim(init, objective, method = "L-BFGS-B",
+             lower = c(-Inf, 0.001, -10),  # xi, omega, alpha
+             upper = c(Inf, Inf, 10))
+
+    # Extract fitted parameters
+    xi    <- fit$par[1]
+    omega <- abs(fit$par[2])  # ensure positive scale
+    alpha <- fit$par[3]
+
+
+    # Generate samples
+    samples <- rsn(n, xi, omega, alpha)
+
+  return(samples)
+}
+

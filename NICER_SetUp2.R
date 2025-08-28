@@ -81,6 +81,16 @@ if(pckgTest == ""){
   library(segmented)
 }
 
+pckgTest <- 0
+pckgTest <- system.file(package="sn")
+if(pckgTest == ""){
+  install.packages("sn", dependencies = TRUE)
+  library(sn)
+} else {
+  library(sn)
+}
+
+
 #pckgTest <- 0
 #pckgTest <- system.file(package='stats')
 #if(pckgTest == ""){

@@ -122,10 +122,6 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
 ############################# END REPORTTO EXCEL #################################
 
 
-##### CLASSES
-#setClass("NICE.System", list(name="SimpleSUD1", id="numeric", contact="character"))
-
-
 #Hard Coded Variables and Switches
 #browser("API Test")
 FlowRateIn <- 1000
@@ -133,7 +129,7 @@ FlowCapacity <- 1000
 
 tankName <- NULL
 aTank <- NULL
-#NBSDeviceID <- "Device5" #The ID of the device to find it in the Abstractions table.
+
 #Switches
 recirculate <- TRUE
 FirstPass <- 0
@@ -151,7 +147,7 @@ MixSwitch <- FALSE #True if the influent is to be mixed with any existing water 
 aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the system. #0 switches off code #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Hard Coded - To be controlled from setup.
 
 # Pre Allocation ################################################################
-
+# For unit testing
 
 #BiPRatioTable <- array(c(1:9),dim=c(5,4),dimnames= list(rnames, bipcnames)) #BiProductRatioTable
 #dfSystanksOld <- dfSysTanks
@@ -166,11 +162,12 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   testRun <- 0
   browser("START")
   #############################  CHECK IF SINGLE SYSTEM OR LIST ##################
+  #For unit testing
   #usrSystemTbl <- "List&system_small2;system2;system3"
   #usrSystemTbl <- "List&system_small2"
   if(is.null(usrSystemTbl)) {
     #NB cannot run list of tables through R at present
-    usrSystemTbl <- "PlaceHolder"
+    usrSystemTbl <- "List~system_smallskew"
   }
   if(grepl("List", usrSystemTbl, ignore.case = TRUE)) {
 
@@ -180,7 +177,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     usrSystemTblList <- usrSystemTblList[2]
     usrSystemTblList <- strsplit(usrSystemTblList, split=';')
     usrSystemTblList <- usrSystemTblList[[1]]
-    browser("list parse")
+    #browser("list parse")
   } else {
     usrSystemTblList <- as.list(usrSystemTbl)
     usrSystemTblList <- usrSystemTblList[[1]]
@@ -338,10 +335,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         PeriodIndexLoaddf <- grep("Periods", colnames(loaddf), ignore.case = TRUE)
         CaseIndex <- which(rownames(loaddf) == Systemdf$casename[systemdflooper])
         NumberofPeriodsloaddf <-  as.integer(loaddf[CaseIndex, PeriodIndexLoaddf])
-        if (length(NumberofPeriodsloaddf) < 1) {NumberofPeriodsloaddf <- 1} ############### Hard Coded Default
-        if (is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- 1}  ############### Hard Coded Default
+        if (length(NumberofPeriodsloaddf) < 1) {NumberofPeriodsloaddf <- 1} ############### Hard Coded Default for unit testing
+        if (is.na(NumberofPeriodsloaddf)) {NumberofPeriodsloaddf <- 1}  ############### Hard Coded Default for unit testing
         #replace default with time range
-        browser("timing")
+        #browser("timing")
         pStart <- as.numeric(Systemdf$time_start[systemdflooper])
         pStop <- as.numeric(Systemdf$end_time[systemdflooper])
         if(NumberofPeriodsloaddf < (pStop-pStart)){NumberofPeriodsloaddf <- (pStop-pStart) }
@@ -439,7 +436,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
 
-  #loadP <- rep("P", 11)   #OLD, Hard Coded to fix number of time steps at 11.
+  #loadP <- rep("P", 11)   #OLD, Hard Coded to fix number of time steps at 11 for unit testing
   #loadN <- c(1:11)
   warning(paste0("system end time:", systemEndTime))
   loadP <- rep("P", systemEndTime)
@@ -513,7 +510,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   ##### CodeSection3  START For  each Row in the System Table  #################
   ##############################################################################
 
-  #NB NO TRY CATCH HERE, Each if esle directs to NICER_Main3 so catch errors there.
+  #NB NO TRY CATCH HERE, Each if else directs to NICER_Main3 so catch errors there.
 
   sysRowIndex <- 1
 
@@ -703,7 +700,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         linkTimeIndex <- grep("^link_time$", colnames(Systemdf), ignore.case = TRUE)
         timelag <- as.numeric(Absdf[NBSDeviceIndex, linkTimeIndex])
 
-        timelag <- 0 # !!!!!!!!!!!!!!!!!!!!! Hard Coded Temp Var !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        timelag <- 0 # !!!!!!!!!!!!!!!!!!!!! Hard Coded Temp Var for unit testing now replaced by link time
         TankMixOut <- Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, timelag)
         dfSysTanks <- TankMixOut
         # Loopd through tank 1 to provide loadings INTO tank 2
@@ -730,7 +727,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser("to NBS")
         warning(paste("Proceeding with NBS", NBSDeviceName))
         #if(NBSDeviceName == "Physical_Filtration_Coconut") {
-          browser("Proceeding with NBS")
+          #browser("Proceeding with NBS")
         #}
         temp <- NBSDeviceName
         if(temp == "Case_Geo") {
@@ -755,7 +752,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         CaseLoad <- CaseTank['loadArray'][1,1]
 
 ###################################### PRINT TANK VARS FOR PL DEBUG
-        browser("Print Case Load Now")
+        #browser("Print Case Load Now")
         print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!sysRowName:!!!!!!!!!!!!!!!!!!!!!")
         print(sysRowName)
         print("!!!!!!!!!!!!!!!!!!!!!!!!!SysTankCaseIndex:!!!!!!!!!!!!!!!!!!!!")
@@ -1055,7 +1052,7 @@ return(msg)
 
 ######################  Functions #################################################
 
-System16.R.SystemRun()  # For calling function from source Excel #
+#System16.R.SystemRun()  # For calling function from source Excel #
 
 
 
@@ -1064,5 +1061,5 @@ System16.R.SystemRun()  # For calling function from source Excel #
 
 }#triggered by source on save. Runs NICER.
 
-#System16.R.SystemRun()  # For calling function from RStudio #
+System16.R.SystemRun()  # For calling function from RStudio #
 

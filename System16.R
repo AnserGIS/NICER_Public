@@ -32,7 +32,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   tempPath <- "d"
   warning(paste("temp path is", tempPath))
   warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
-  #browser("SourceTank")
+  browser("SourceTank")
   warning(paste("excelFileName Is", excelFileName))
   warning(paste("excelFilePath Is", excelFilePath))
 
@@ -168,6 +168,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   if(is.null(usrSystemTbl)) {
     #NB cannot run list of tables through R at present
     usrSystemTbl <- "List~system_smallskew"
+    usrSystemTbl <- "List~system_geo1"#"List~system_small2"
   }
   if(grepl("List", usrSystemTbl, ignore.case = TRUE)) {
 
@@ -246,7 +247,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   #browser("geo")
   #Check if there are vars after overlow
     overflowIndex <- grep("overflow", colnames(Systemdf), ignore.case = TRUE)
-    if(length(overflowIndex) > length(Systemdf)) {
+    if(length(overflowIndex) < length(Systemdf)) {
     geoColName <- colnames(Systemdf[overflowIndex + 1])
     geoColNumber <- ((length(Systemdf[1,])) - (overflowIndex))
     geoColList <-  rep(NA, geoColNumber)
@@ -543,10 +544,11 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       ##############################################################################
       #    ADD GEO CASES TO loaddf here ############################################
       ##############################################################################
-
+      #browser("geo fields")
       if (grepl("_GEO$", sysRowName, ignore.case = TRUE)) {
         #browser("geo cases 1")
       glistCount = 1
+      #browser("geo fields")
       while (glistCount <= length(geoColList)) {
         geoColName <- paste0("\\<",geoColList[glistCount][[1]],"\\>")
         #browser("geoCase")
@@ -964,7 +966,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 
       for (sysRowIndexPrint in rownames(Systemdf)) {
-        #browser("report3")
+        browser("report3")
 
         if (as.integer(sysRowIndexPrint) < 2) {
           #Append

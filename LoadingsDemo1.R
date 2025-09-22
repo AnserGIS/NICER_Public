@@ -1,24 +1,26 @@
 
 iNewSystem <- function(){
 
+
+
   #Create a new system bycopying Systemdf
 
-  new_system <- Systemdf[0, ]
+  new_system <<- Systemdf[0, ]
 
   #create a new Case row
-
+  #browser("new system")
   new_row <- data.frame(
     casename      = "Case0Background",
-    nbs_device_id = "NA",
+    nbs_device_id = "",
     time_start    = "1",
     end_time      = "2",
     link_time     = 0,
-    output_to     = "Tank_Case0Background",
+    output_to     = "Tank_Discharge",
     stringsAsFactors = FALSE
   )
-
+  #browser("new system")
   # Append the Case row to the new system
-  new_system <- rbind(new_system, new_row)
+  new_system <<- rbind(new_system, new_row)
   return(new_system)
 
 }
@@ -62,16 +64,17 @@ iHousehold_Single_7Day <- function() {
 
 ################## This function creates a set of seven different tanks ##########
 ################## Create 7 Days with a base load ################################
+
   #create a new Case row
   caseNameIn <- paste0("Case_Domestic_UK_Single", 1)
-  caseNameOut <- paste0(caseNameIn, "_worst")
+  caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
   new_row <- data.frame(
     casename      = caseNameIn,
-    nbs_device_id = "NA",
+    nbs_device_id = "",
     time_start    = 1,
     end_time      = 8,
     link_time     = 0,
-    output_to     = caseNameIn,
+    output_to     = caseNameOut,
     stringsAsFactors = FALSE
   )
 
@@ -87,8 +90,8 @@ iHousehold_Single_7Day <- function() {
   # Add Laundry
   MaxDays <- 8
   MinDays <- 1
-  MaxLaundryDone <- 2
-  iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDone,caseNameOut)
+  MaxLaundryDays <- 2
+  iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDays,caseNameOut)
 }
 
 iHousehold_family_7Day <- function() {
@@ -109,7 +112,7 @@ iHousehold_family_7Day <- function() {
     loaddf <- rbind(loaddf, "Case_Domestic_UK_family4" = new_case)
 
     #Add the new FlowRate for the type of household
-    loaddf["Case_Domestic_UK_family4", "flowrate"] <- 110
+    loaddf["Case_Domestic_UK_family4", "flowrate"] <- 306
     #Set the id
     max_id <- max(loaddf$id, na.rm = TRUE)
     max_id <- max_id + 1
@@ -131,14 +134,14 @@ iHousehold_family_7Day <- function() {
   ################## Create 7 Days with a base load ################################
   #create a new Case row
   caseNameIn <- paste0("Case_Domestic_UK_family4", 1)
-  caseNameOut <- paste0(caseNameIn, "_worst")
+  caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
   new_row <- data.frame(
     casename      = caseNameIn,
-    nbs_device_id = "NA",
+    nbs_device_id = "",
     time_start    = 1,
     end_time      = 8,
     link_time     = 0,
-    output_to     = caseNameIn,
+    output_to     = caseNameOut,
     stringsAsFactors = FALSE
   )
 
@@ -153,8 +156,75 @@ iHousehold_family_7Day <- function() {
   # Add Laundry
   MaxDays <- 8
   MinDays <- 1
-  MaxLaundryDone <- 4
-  iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDone,caseNameOut)
+  MaxLaundryDays <- 4
+  iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDays,caseNameOut)
+
+}
+
+iHousehold_shared4_7Day <- function() {
+
+  ###################### Create a baseload case with flowrate for single person household #####
+  # Assume new_case is a one-row data frame with a column 'casename'
+  case_name_to_add <- "Case_Domestic_UK_Shared4"
+
+  # Check if the row already exists in loaddf
+  if (!case_name_to_add %in% loaddf$casename) {
+    # Append new_case to loaddf
+    #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+    #Copy the Case for the baseload
+    new_case <- loaddf["Case_Domestic_UK", , drop = FALSE]
+
+    #Append a new row with this case
+    loaddf <- rbind(loaddf, "Case_Domestic_UK_Shared4" = new_case)
+
+    #Add the new FlowRate for the type of household
+    loaddf["Case_Domestic_UK_Shared4", "flowrate"] <- 400
+    #Set the id
+    max_id <- max(loaddf$id, na.rm = TRUE)
+    max_id <- max_id + 1
+    loaddf["Case_Domestic_UK_Shared4", "id"] <- max_id
+
+    #Set the Case name
+    loaddf["Case_Domestic_UK_Shared4", "BookEndRef"] <- "Case_Domestic_UK_Shared4"
+
+
+
+    ## !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+  } else {
+    message("Row already exists, not appending.")
+  }
+
+
+  ################## This function creates a set of seven different tanks ##########
+  ################## Create 7 Days with a base load ################################
+  #create a new Case row
+  caseNameIn <- paste0("Case_Domestic_UK_Shared4", 1)
+  caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
+  new_row <- data.frame(
+    casename      = caseNameIn,
+    nbs_device_id = "",
+    time_start    = 1,
+    end_time      = 8,
+    link_time     = 0,
+    output_to     = caseNameOut,
+    stringsAsFactors = FALSE
+  )
+
+  # Append the Case row to the new system
+  new_system <<- rbind(new_system, new_row)
+
+  #Add Showers
+  MaxDays <- 8
+  MinDays <- 1
+  MaxShowersTaken <- 7
+  iHousehold_AddShower(MaxDays,MinDays,MaxShowersTaken,caseNameOut)
+  # Add Laundry
+  MaxDays <- 8
+  MinDays <- 1
+  MaxLaundryDays <- 7
+  iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDays,caseNameOut)
 
 }
 
@@ -181,7 +251,7 @@ iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
 
     new_row <- data.frame(
       casename      = "Case_BathOrShower_Vol_Denmark",
-      nbs_device_id = "NA",
+      nbs_device_id = "",
       time_start    = v,
       end_time      = v,
       link_time     = 0,
@@ -195,18 +265,20 @@ iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
 
 }
 
-iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDone,caseNameOut){
+iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDays,caseNameOut) {
 
-  ################## This adds showever N times during the week ##########
-  #MaxDays <- 8
-  #MinDays <- 1
-  #LaundryDone <- 0
-  #MaxLaundryDone <- 2
+  ################## This adds laundry day N times during the week ##########
+  ################ Adjust per type of household #############################
+  MaxDays <- 8
+  MinDays <- 1
+  ShowerDay <- "X"
+  ShowersTaken <- 0
+  MaxLaundryDays <- 7
 
   # Create a vector of unique random draw from week days
 
-  #set.seed(243)  # optional, for reproducibility
-  vec <- sample(MinDays:MaxDays, MaxLaundryDone, replace = FALSE)
+  #set.seed(123)  # optional, for reproducibility
+  vec <- sample(MinDays:MaxDays, MaxLaundryDays, replace = FALSE)
   vec
 
   #loop over the vector and add a showever to each selected day
@@ -215,8 +287,8 @@ iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDone,caseNameOut){
     #create a new Case row
 
     new_row <- data.frame(
-      casename      = "Case_Laundry_Vol_Holland",
-      nbs_device_id = "NA",
+      casename      = "Case_BathOrShower_Vol_Denmark",
+      nbs_device_id = "",
       time_start    = v,
       end_time      = v,
       link_time     = 0,
@@ -229,3 +301,272 @@ iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDone,caseNameOut){
   }
 
 }
+
+iAddNBS <- function(tankPair,caseNameIn,caseNameOut){
+
+#caseNameIn <- "Case_Domestic_UK_Single1_worst"
+new_row <- data.frame(
+  casename      = caseNameIn,
+  nbs_device_id = "",
+  time_start    = "",
+  end_time      = "",
+  link_time     = 0,
+  output_to     = "LommaGW1",
+  stringsAsFactors = FALSE
+)
+
+# Append the Case row to the new system
+new_system <<- rbind(new_system, new_row)
+
+#Now Add a row to Run the NBS
+caseNameOut <- paste0(caseNameIn, "_LGW1_worst")
+new_row <- data.frame(
+  casename      =  "LommaGW1",
+  nbs_device_id = "LGW1",
+  time_start    = "",
+  end_time      = "",
+  link_time     = 0,
+  output_to     = caseNameOut,
+  stringsAsFactors = FALSE
+)
+
+# Append the Case row to the new system
+new_system <<- rbind(new_system, new_row)
+
+
+}
+
+iAddReporting <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
+
+  #Put the last Tank in to Tank Discharge
+  caseNameIn <- "Tank_LommaGW1_worst"
+  caseNameOut <- paste0("Tank_Discharge")
+    new_row <- data.frame(
+    casename      = caseNameIn,
+    nbs_device_id = "LGW1",
+    time_start    = "",
+    end_time      = "",
+    link_time     = 0,
+    output_to     = caseNameOut,
+    stringsAsFactors = FALSE
+  )
+
+  # Report to Console
+  new_system <<- rbind(new_system, new_row)
+  caseNameIn <- "ReportAll"
+  caseNameOut <- paste0("")
+  new_row <- data.frame(
+    casename      = caseNameIn,
+    nbs_device_id = "LGW1",
+    time_start    = "",
+    end_time      = "",
+    link_time     = 0,
+    output_to     = caseNameOut,
+    stringsAsFactors = FALSE
+  )
+
+  # Append the Case row to the new system
+  new_system <<- rbind(new_system, new_row)
+
+
+}
+
+iAddReportingforSystem2 <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
+ #browser("report 2")
+  # Report to Console
+  caseNameIn <- "Tank_Discharge"
+  caseNameOut <- "Report"
+  new_row <- data.frame(
+    casename      = caseNameIn,
+    nbs_device_id = "",
+    time_start    = "",
+    end_time      = "",
+    link_time     = 0,
+    output_to     = caseNameOut,
+    stringsAsFactors = FALSE
+  )
+
+  # Append the Case row to the new system
+  new_system <<- rbind(new_system, new_row)
+
+  # Report to Console
+  caseNameIn <- "ReportAll"
+  caseNameOut <- "ReportExcel"
+  new_row <- data.frame(
+    casename      = caseNameIn,
+    nbs_device_id = "",
+    time_start    = "",
+    end_time      = "",
+    link_time     = 0,
+    output_to     = caseNameOut,
+    stringsAsFactors = FALSE
+  )
+
+  # Append the Case row to the new system
+  #new_system <<- rbind(new_system, new_row)  #ONLY FOR EXCEL
+
+
+}
+
+iBuildSystem2 <- function(){
+
+  #set if worst, best, avrg or rand case
+  WBAR <<- "_worst"
+
+  #Create a blank system
+  iNewSystem()
+
+  #Create Household Tanks
+  iHousehold_Single_7Day()
+  iHousehold_family_7Day()
+  iHousehold_shared4_7Day ()
+
+
+  #Calc number of each type of household
+  #browser("test")
+  N <- 100 # number of people
+  Single <- 50 # number of single people
+  Shared <- 25 # number of people in shared house of 4
+  Family <- 25 # number of people in family of 4
+
+  FamilyP <- round(Family / 4)
+  SharedP <- round(Shared / 4)
+
+  tHouse <- sum(Single, FamilyP, SharedP)
+
+  #binary switch for output tank
+  outTank <- 1
+
+  #Create vector of random vals without replacement
+  vec <- sample(0:tHouse, tHouse, replace = FALSE)
+  vec
+
+
+  for (i in vec){
+    #choose a case
+    #if value is less than X create a case for a single household
+    #if value is less than X2 create a case for a family household
+    #if velue is less than x3 creatre a case for a shared household
+
+    #if i is odd then its time for a new output tank.
+
+    if (i < Single) {caseIn <- "Tank_Case_Domestic_UK_Single1_worst"}
+    else if (i < (Single + Family)) {caseIn <- "Tank_Case_Domestic_UK_family41_worst"}
+    else {caseIn <- "Tank_Case_Domestic_UK_Shared41_worst"}
+
+
+
+    #set the output to previous tank if i is even.
+    if(i %% 2 == 0) {
+      caseNameOut <- paste0("Tank_Pair", i, WBAR)
+      v <- i
+    } else {
+    caseNameOut <- paste0("Tank_Pair", i-1, WBAR)
+    v <- i -1
+    }
+      new_row <- data.frame(
+      casename      = caseIn,
+      nbs_device_id = "",
+      time_start    = "",#v,
+      end_time      = "",#v,
+      link_time     = 0,
+      output_to     = caseNameOut,
+      stringsAsFactors = FALSE
+    )
+
+    # Append the Case row to the new system
+    new_system <<- rbind(new_system, new_row)
+    #Next i
+  }
+
+  #browser("Append Case")
+  #Now, for each unique tank, put it into an NBS
+  df <- new_system
+  df_subset <- df[grepl("Pair", df$output_to), ]
+  uniqueTanks <- unique(df_subset$output_to)
+  for(t in uniqueTanks){
+    if(t != "Tank_Discharge") {
+      caseNameIn <- t
+      caseNameOut <- paste0("LommaGW1")
+      iAddNBS(tankPair = t,caseNameIn,caseNameOut)
+    }
+  }
+
+
+  #Now filter to only rows with LommaGW1 as casename.
+  #Create a vector with every tank from Output
+
+  df_subset2 <<- new_system[grepl("LGW1", new_system$output_to), ]
+  #subnewSys <<- new_system[new_system$output_to == "LommaGW1", ]
+  #subSysUnique <<- subnewSys[!duplicated(subnewSys$output_to), ]
+
+  #put each into a new tank 5 at a time.
+  #put each tank into a new Green Wall
+#browser("5th")
+    x <- nrow(df_subset2)
+    caseNameOut <- paste0(df_subset2$output_to[1], "5th",WBAR)
+    for (v in 1:x){
+
+
+      #browser("5th to LommaGW1")
+      caseIn <- df_subset2$output_to[v]
+      new_row <- data.frame(
+        casename      = caseIn,
+        nbs_device_id = "",
+        time_start    = "",#v,
+        end_time      = "",#v,
+        link_time     = 0,
+        output_to     = caseNameOut,
+        stringsAsFactors = FALSE
+      )
+      # Append the Case row to the new system
+      new_system <<- rbind(new_system, new_row)
+      #
+      #set new output tank for every 5th tank.
+      if(v %% 5 == 0) {
+        caseNameOut <- paste0(df_subset2$output_to[v], "5th",WBAR)
+        tankPair <- df_subset$output_to[v]
+        iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
+        #browser("group to 5")
+      }
+
+      #Next v
+    }
+    #Create one final NBS for any remaining Cases not in set of 5
+    if(v %% 5 == 0) {
+      dummy <- 1
+    }else {
+      caseNameOut <- paste0(df_subset2$output_to[v], "5th",WBAR)
+      tankPair <- df_subset$output_to[v]
+      iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
+      #browser("group to 5")
+    }
+
+    #Get all the tanks with "5th" in their name
+    #subnewSys <<- new_system[new_system$casename == "5th", ]
+    #x <- nrow(subnewSys)
+    #for (v in 1:x){
+
+    #}
+
+   #Put final effluent into discharge tank
+    df_subset3 <<- new_system[grepl("worst5th_worst_LGW1_worst", new_system$output_to), ]
+    x <- nrow(df_subset3)
+    for (v in 1:x){
+      #browser("5th to LommaGW1")
+      caseIn <- df_subset3[v,6]
+      new_row <- data.frame(
+        casename      = caseIn,
+        nbs_device_id = "",
+        time_start    = "",#v,
+        end_time      = "",#v,
+        link_time     = 0,
+        output_to     = "Tank_Discharge",
+        stringsAsFactors = FALSE
+      )
+      # Append the Case row to the new system
+      new_system <<- rbind(new_system, new_row)
+    }
+    #report to Console
+    iAddReportingforSystem2()
+  }

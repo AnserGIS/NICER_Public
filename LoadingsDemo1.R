@@ -1,4 +1,10 @@
-
+############################################################################
+############################################################################
+###                                                                      ###
+### LoadingsDemo1.R: Builds a System table with 500 inputs, paird to NBS ###
+###                  Each group of 5 pairs has a further NBS step        ###
+############################################################################
+############################################################################
 iNewSystem <- function(){
 
 
@@ -405,7 +411,7 @@ iAddReportingforSystem2 <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
 
   # Report to Console
   caseNameIn <- "ReportAll"
-  caseNameOut <- "ReportExcel"
+  caseNameOut <- "Graphs"
   new_row <- data.frame(
     casename      = caseNameIn,
     nbs_device_id = "",
@@ -418,7 +424,7 @@ iAddReportingforSystem2 <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
   )
 
   # Append the Case row to the new system
-  #new_system <<- rbind(new_system, new_row)  #ONLY FOR EXCEL
+  new_system <<- rbind(new_system, new_row)
 
 
 }
@@ -555,7 +561,7 @@ iBuildSystem2 <- function(){
 
       #Next v
     }
-    browser("remainder")
+    #browser("remainder")
     #Create one final NBS for any remaining Cases not in set of 5
     if(v %% 5 == 0) {
       dummy <- 1

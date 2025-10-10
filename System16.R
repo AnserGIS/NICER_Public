@@ -119,6 +119,76 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   msg <- "Output Exported to Excel"
   return(msg)} #End iReporttoExcel
 
+iReporttoGraph <- function(df) {
+ browser("graph")
+ #df <- na.omit(df)
+  # Load necessary library
+  library(ggplot2)
+
+  # -----------------------------
+  # Step 2: Assume clean data frame 'df'
+  # Last column is TotalVolume
+  # -----------------------------
+
+  # Assign row names P1, P2, ... (optional)
+  rownames(df) <- paste0("P", 1:nrow(df))
+
+  # Identify concentration columns
+  conc_cols <- setdiff(names(df), "TotalVolume")
+  weights <- df$TotalVolume
+
+  # -----------------------------
+  # Step 3: Compute summary statistics
+  # -----------------------------
+
+  # Weighted averages
+  weighted_avg <- colSums(df[, conc_cols] * weights, na.rm = TRUE) / sum(weights, na.rm = TRUE)
+
+  # Maximum values
+    max_values <- apply(df[, conc_cols], 2, max, na.rm = TRUE)
+
+  # Total dry weight
+  total_dry_weight <- colSums(df[, conc_cols] * weights, na.rm = TRUE)
+
+  # Combine into summary table with
+  result <- data.frame(
+    Loading = conc_cols,
+    Weighted_Avg = weighted_avg,
+    Max_Value = max_values,
+    Total_Dry_Weight = total_dry_weight,
+    row.names = NULL
+  )
+
+  print(result)
+
+  # -----------------------------
+  # Step 4: Create separate bar graphs
+  # -----------------------------
+
+  # Weighted Average
+  p <- ggplot(result, aes(x = Loading, y = Weighted_Avg)) +
+    geom_col(fill = "steelblue") +
+    labs(title = "Weighted Average per Loading", x = "Loading", y = "Weighted Average") +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  print(p)
+  # Maximum Value
+  p <- ggplot(result, aes(x = Loading, y = Max_Value)) +
+    geom_col(fill = "darkorange") +
+    labs(title = "Maximum Value per Loading", x = "Loading", y = "Max Value") +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  print(p)
+  # Total Dry Weight
+  p <- ggplot(result, aes(x = Loading, y = Total_Dry_Weight)) +
+    geom_col(fill = "forestgreen") +
+    labs(title = "Total Dry Weight per Loading", x = "Loading", y = "Total Dry Weight") +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  print(p)
+
+}
+
 ############################# END REPORTTO EXCEL #################################
 
 
@@ -239,7 +309,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   warning(paste("Proceeding with system", usrSystemTbl))
     print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!system table name:!!!!!!!!!!!!!!!!!!!!!")
     print(usrSystemTbl)                                                 # SYSTEM TABLE P2
-  browser("loaddf")
+  #browser("loaddf")
 
   ######################## GEO ##################################################
   # This section adds the columns to loaddf which are after the overflow column in the
@@ -606,7 +676,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser("CaseEnum1")
       if(length(CaseEnum)< 1){
         CaseEnum <- -1
-        browser("CaseEnum")
+        #browser("CaseEnum")
       }
 
       PeriodIndexSystemdf <- 0
@@ -643,7 +713,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         warning(paste("Proceeding with Timestep", TimeStep))
         if(exists("CaseEnum") == FALSE) {
           CaseEnum <- -1
-          browser("NO CASE")
+          #browser("NO CASE")
         }
 
           #browser("NO CASE")
@@ -792,7 +862,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
         NBSDeviceOutputTo <- Systemdf$overflow[SystemdfDeviceNameIndex ]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
         NBSSystemdfIndex <- sysRowInt+1
-        if(NBSSystemdfIndex == 179){browser()}
+        #if(NBSSystemdfIndex == 179){browser()}
         TimeStop <- TimeStart + NumberofPeriodsloaddf
         TimeStep <- 1
 
@@ -924,7 +994,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
     #if (Systemdf[sysRowIndex,NBSDeviceNameIndex] == "ReportAll")
     #browser("ReportAll")
-    warning(paste("If ReportAll..."))
+    warning(paste("ReportAll..."))
     if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
       browser("temp")
@@ -949,6 +1019,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       ###################### EXPORT REPORT ##################################
       #######################################################################
 
+      msg <- messageStrAll
 
       browser("report")
       ReportNameStart <- "System_Discharge_"
@@ -961,11 +1032,23 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }
+      browser("graphs")
 
+      ##############################################################################
+      ################ GRAPH RESULTS ###############################################
+      ##############################################################################
+      browser("Graph")
+      x <- dfSysTanks[[2]]
+      x <- dfSysTanks[[2]][1]
+      x <- x[[1]]
 
+      df <- as.data.frame(x)
+      view(df)
+      df <- as.data.frame(x[1:9,])
+      view(df)
+      iReporttoGraph(df)
 
-
-
+      ################ END GRAPH RESULTS ############################################
 
 
 
@@ -1049,9 +1132,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       #print(iSysRow)
     }
 
-    #############################################################################
     ########################### END FULL SYSTEM CSV EXPORT ######################
-    #############################################################################
+if(sysRowIndex == length(Systemdf[,1])){
+  browser("End")
+}
 
   SysRowIndex <- 0
 
@@ -1086,4 +1170,5 @@ return(msg)
 }#triggered by source on save. Runs NICER.
 
 System16.R.SystemRun()  # For calling function from RStudio #
+
 

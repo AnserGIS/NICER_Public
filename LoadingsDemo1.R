@@ -16,6 +16,7 @@ iNewSystem <- function(){
     end_time      = "2",
     link_time     = 0,
     output_to     = "Tank_Discharge",
+    overflow     = "",
     stringsAsFactors = FALSE
   )
   #browser("new system")
@@ -35,12 +36,12 @@ iHousehold_Single_7Day <- function() {
   if (!case_name_to_add %in% loaddf$casename) {
     #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-
+      #browser("add case")
       #Copy the Case for the baseload
       new_case <- loaddf["Case_Domestic_UK", , drop = FALSE]
 
       #Append a new row with this case
-      loaddf <- rbind(loaddf, "Case_Domestic_UK_Single" = new_case)
+      loaddf <<- rbind(loaddf, "Case_Domestic_UK_Single" = new_case)
 
       #Add the new FlowRate for the type of household
       loaddf["Case_Domestic_UK_Single", "flowrate"] <- 52
@@ -66,8 +67,8 @@ iHousehold_Single_7Day <- function() {
 ################## Create 7 Days with a base load ################################
 
   #create a new Case row
-  caseNameIn <- paste0("Case_Domestic_UK_Single", 1)
-  caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
+  caseNameIn <- paste0("Case_Domestic_UK")
+  caseNameOut <- paste0("Tank_", caseNameIn,"_Single", WBAR)
   new_row <- data.frame(
     casename      = caseNameIn,
     nbs_device_id = "",
@@ -75,6 +76,7 @@ iHousehold_Single_7Day <- function() {
     end_time      = 8,
     link_time     = 0,
     output_to     = caseNameOut,
+    overflow     = "",
     stringsAsFactors = FALSE
   )
 
@@ -98,7 +100,7 @@ iHousehold_family_7Day <- function() {
 
   ###################### Create a baseload case with flowrate for single person household #####
   # Assume new_case is a one-row data frame with a column 'casename'
-  case_name_to_add <- "Case_Domestic_UK_Single"
+  case_name_to_add <- "Case_Domestic_UK_family4"
 
   # Check if the row already exists in loaddf
   if (!case_name_to_add %in% loaddf$casename) {
@@ -108,18 +110,18 @@ iHousehold_family_7Day <- function() {
     #Copy the Case for the baseload
     new_case <- loaddf["Case_Domestic_UK", , drop = FALSE]
 
-    #Append a new row with this case
-    loaddf <- rbind(loaddf, "Case_Domestic_UK_family4" = new_case)
+    #Temporarily Append a new row with this case
+    loaddf <<- rbind(loaddf, "Case_Domestic_UK_family4" = new_case)
 
     #Add the new FlowRate for the type of household
-    loaddf["Case_Domestic_UK_family4", "flowrate"] <- 306
+    loaddf["Case_Domestic_UK_family4", "flowrate"] <<- 306
     #Set the id
     max_id <- max(loaddf$id, na.rm = TRUE)
     max_id <- max_id + 1
-    loaddf["Case_Domestic_UK_family4", "id"] <- max_id
+    loaddf["Case_Domestic_UK_family4", "id"] <<- max_id
 
     #Set the Case name
-    loaddf["Case_Domestic_UK_Single", "BookEndRef"] <- "Case_Domestic_UK_family4"
+    loaddf["Case_Domestic_UK_Single", "BookEndRef"] <<- "Case_Domestic_UK_family4"
 
 
 
@@ -133,7 +135,7 @@ iHousehold_family_7Day <- function() {
   ################## This function creates a set of seven different tanks ##########
   ################## Create 7 Days with a base load ################################
   #create a new Case row
-  caseNameIn <- paste0("Case_Domestic_UK_family4", 1)
+  caseNameIn <- paste0("Case_Domestic_UK_family4")
   caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
   new_row <- data.frame(
     casename      = caseNameIn,
@@ -142,6 +144,7 @@ iHousehold_family_7Day <- function() {
     end_time      = 8,
     link_time     = 0,
     output_to     = caseNameOut,
+    overflow     = "",
     stringsAsFactors = FALSE
   )
 
@@ -176,17 +179,17 @@ iHousehold_shared4_7Day <- function() {
     new_case <- loaddf["Case_Domestic_UK", , drop = FALSE]
 
     #Append a new row with this case
-    loaddf <- rbind(loaddf, "Case_Domestic_UK_Shared4" = new_case)
+    loaddf <<- rbind(loaddf, "Case_Domestic_UK_Shared4" = new_case)
 
     #Add the new FlowRate for the type of household
-    loaddf["Case_Domestic_UK_Shared4", "flowrate"] <- 400
+    loaddf["Case_Domestic_UK_Shared4", "flowrate"] <<- 400
     #Set the id
     max_id <- max(loaddf$id, na.rm = TRUE)
     max_id <- max_id + 1
-    loaddf["Case_Domestic_UK_Shared4", "id"] <- max_id
+    loaddf["Case_Domestic_UK_Shared4", "id"] <<- max_id
 
     #Set the Case name
-    loaddf["Case_Domestic_UK_Shared4", "BookEndRef"] <- "Case_Domestic_UK_Shared4"
+    loaddf["Case_Domestic_UK_Shared4", "BookEndRef"] <<- "Case_Domestic_UK_Shared4"
 
 
 
@@ -200,7 +203,7 @@ iHousehold_shared4_7Day <- function() {
   ################## This function creates a set of seven different tanks ##########
   ################## Create 7 Days with a base load ################################
   #create a new Case row
-  caseNameIn <- paste0("Case_Domestic_UK_Shared4", 1)
+  caseNameIn <- paste0("Case_Domestic_UK_Shared4")
   caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
   new_row <- data.frame(
     casename      = caseNameIn,
@@ -209,6 +212,7 @@ iHousehold_shared4_7Day <- function() {
     end_time      = 8,
     link_time     = 0,
     output_to     = caseNameOut,
+    overflow     = "",
     stringsAsFactors = FALSE
   )
 
@@ -256,6 +260,7 @@ iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
       end_time      = v,
       link_time     = 0,
       output_to     = caseNameOut,
+      overflow     = "",
       stringsAsFactors = FALSE
     )
 
@@ -293,6 +298,7 @@ iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDays,caseNameOut) {
       end_time      = v,
       link_time     = 0,
       output_to     = caseNameOut,
+      overflow     = "",
       stringsAsFactors = FALSE
     )
 
@@ -312,6 +318,7 @@ new_row <- data.frame(
   end_time      = "",
   link_time     = 0,
   output_to     = "LommaGW1",
+  overflow     = "",
   stringsAsFactors = FALSE
 )
 
@@ -319,14 +326,18 @@ new_row <- data.frame(
 new_system <<- rbind(new_system, new_row)
 
 #Now Add a row to Run the NBS
+x <- paste0(sample(letters, 3, replace = TRUE), collapse = "")
+caseNameRand <- paste0("LommaGW1", x)
 caseNameOut <- paste0(caseNameIn, "_LGW1_worst")
 new_row <- data.frame(
-  casename      =  "LommaGW1",
+  #casename      =  "LommaGW1",
+  casename      =  caseNameRand,
   nbs_device_id = "LGW1",
   time_start    = "",
   end_time      = "",
   link_time     = 0,
   output_to     = caseNameOut,
+  overflow     = "Tank_Discharge",
   stringsAsFactors = FALSE
 )
 
@@ -343,11 +354,12 @@ iAddReporting <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
   caseNameOut <- paste0("Tank_Discharge")
     new_row <- data.frame(
     casename      = caseNameIn,
-    nbs_device_id = "LGW1",
+    nbs_device_id = "",
     time_start    = "",
     end_time      = "",
     link_time     = 0,
     output_to     = caseNameOut,
+    overflow     = "Tank_Discharge",
     stringsAsFactors = FALSE
   )
 
@@ -362,6 +374,7 @@ iAddReporting <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
     end_time      = "",
     link_time     = 0,
     output_to     = caseNameOut,
+    overflow     = "Tank_Discharge",
     stringsAsFactors = FALSE
   )
 
@@ -375,7 +388,7 @@ iAddReportingforSystem2 <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
  #browser("report 2")
   # Report to Console
   caseNameIn <- "Tank_Discharge"
-  caseNameOut <- "Report"
+  caseNameOut <- "ReportAll"
   new_row <- data.frame(
     casename      = caseNameIn,
     nbs_device_id = "",
@@ -383,6 +396,7 @@ iAddReportingforSystem2 <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
     end_time      = "",
     link_time     = 0,
     output_to     = caseNameOut,
+    overflow     = "",
     stringsAsFactors = FALSE
   )
 
@@ -399,6 +413,7 @@ iAddReportingforSystem2 <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
     end_time      = "",
     link_time     = 0,
     output_to     = caseNameOut,
+    overflow     = "",
     stringsAsFactors = FALSE
   )
 
@@ -407,6 +422,11 @@ iAddReportingforSystem2 <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
 
 
 }
+
+iUpploadTabletoDb <- function(tableName, dataFrame) {
+  DBI::dbWriteTable(con,tableName,dataFrame, row.names=FALSE, overwrite=TRUE)
+}
+
 
 iBuildSystem2 <- function(){
 
@@ -441,7 +461,7 @@ iBuildSystem2 <- function(){
   vec <- sample(0:tHouse, tHouse, replace = FALSE)
   vec
 
-
+  ##################### Build Pairs to share an NBS #############################
   for (i in vec){
     #choose a case
     #if value is less than X create a case for a single household
@@ -450,9 +470,9 @@ iBuildSystem2 <- function(){
 
     #if i is odd then its time for a new output tank.
 
-    if (i < Single) {caseIn <- "Tank_Case_Domestic_UK_Single1_worst"}
-    else if (i < (Single + Family)) {caseIn <- "Tank_Case_Domestic_UK_family41_worst"}
-    else {caseIn <- "Tank_Case_Domestic_UK_Shared41_worst"}
+    if (i < Single) {caseIn <- "Tank_Case_Domestic_UK_Single_worst"}
+    else if (i < (Single + Family)) {caseIn <- "Tank_Case_Domestic_UK_family4_worst"}
+    else {caseIn <- "Tank_Case_Domestic_UK_Shared4_worst"}
 
 
 
@@ -467,10 +487,11 @@ iBuildSystem2 <- function(){
       new_row <- data.frame(
       casename      = caseIn,
       nbs_device_id = "",
-      time_start    = "",#v,
-      end_time      = "",#v,
+      time_start    = "1",#v,
+      end_time      = "8",#v,
       link_time     = 0,
       output_to     = caseNameOut,
+      overflow     = "",
       stringsAsFactors = FALSE
     )
 
@@ -502,7 +523,8 @@ iBuildSystem2 <- function(){
 
   #put each into a new tank 5 at a time.
   #put each tank into a new Green Wall
-#browser("5th")
+
+  #browser("5th")
     x <- nrow(df_subset2)
     caseNameOut <- paste0(df_subset2$output_to[1], "5th",WBAR)
     for (v in 1:x){
@@ -513,10 +535,11 @@ iBuildSystem2 <- function(){
       new_row <- data.frame(
         casename      = caseIn,
         nbs_device_id = "",
-        time_start    = "",#v,
-        end_time      = "",#v,
+        time_start    = "1",#v,
+        end_time      = "8",#v,
         link_time     = 0,
         output_to     = caseNameOut,
+        overflow     = "",
         stringsAsFactors = FALSE
       )
       # Append the Case row to the new system
@@ -524,22 +547,23 @@ iBuildSystem2 <- function(){
       #
       #set new output tank for every 5th tank.
       if(v %% 5 == 0) {
-        caseNameOut <- paste0(df_subset2$output_to[v], "5th",WBAR)
         tankPair <- df_subset$output_to[v]
         iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
         #browser("group to 5")
+        caseNameOut <- paste0(df_subset2$output_to[v+1], "5th",WBAR)
       }
 
       #Next v
     }
+    browser("remainder")
     #Create one final NBS for any remaining Cases not in set of 5
     if(v %% 5 == 0) {
       dummy <- 1
     }else {
-      caseNameOut <- paste0(df_subset2$output_to[v], "5th",WBAR)
+      #caseNameOut <- paste0(df_subset2$output_to[v], "5th",WBAR)
       tankPair <- df_subset$output_to[v]
       iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
-      #browser("group to 5")
+
     }
 
     #Get all the tanks with "5th" in their name
@@ -562,6 +586,7 @@ iBuildSystem2 <- function(){
         end_time      = "",#v,
         link_time     = 0,
         output_to     = "Tank_Discharge",
+        overflow     = "",
         stringsAsFactors = FALSE
       )
       # Append the Case row to the new system
@@ -569,4 +594,6 @@ iBuildSystem2 <- function(){
     }
     #report to Console
     iAddReportingforSystem2()
+    tableName <- "demo_system2"
+    iUpploadTabletoDb(tableName, new_system)
   }

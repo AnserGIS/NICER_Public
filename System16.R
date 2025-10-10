@@ -1,7 +1,7 @@
 ###########################################################################
 ###########################################################################
 ###                                                                     ###
-### System14.R: Reads the NBS System Table and directs code flow        ###
+### System16.R: Reads the NBS System Table and directs code flow        ###
 ###                                                                     ###
 ###########################################################################
 ###########################################################################
@@ -18,7 +18,7 @@
 #source("~/foobar/NICER/NICER_SetUp2.R")
 
 source("/home/rstudio/foobar/NICER/NICER_Main3.R")
-source("/home/rstudio/foobar/NICER/NICER_SetUp2.R")
+#source("/home/rstudio/foobar/NICER/NICER_SetUp2.R")  #Comment Out to run without database
 
 ############################## Report to Excel must be sourced first #############
 
@@ -32,7 +32,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   tempPath <- "d"
   warning(paste("temp path is", tempPath))
   warning(paste("Proceeding with report to Excel", excelFilePath, excelFileName, tabName))
-  browser("SourceTank")
+  #browser("SourceTank")
   warning(paste("excelFileName Is", excelFileName))
   warning(paste("excelFilePath Is", excelFilePath))
 
@@ -161,14 +161,16 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   debug(System16.R.SystemRun)
   testRun <- 0
   browser("START")
+
   #############################  CHECK IF SINGLE SYSTEM OR LIST ##################
   #For unit testing
   #usrSystemTbl <- "List&system_small2;system2;system3"
   #usrSystemTbl <- "List&system_small2"
   if(is.null(usrSystemTbl)) {
     #NB cannot run list of tables through R at present
-    usrSystemTbl <- "List~system_smallskew"
-    usrSystemTbl <- "List~system_geo1"#"List~system_small2"
+
+    usrSystemTbl <- "List~system_small2"
+    #usrSystemTbl <- "List~system_geo1"#"List~system_small2"
   }
   if(grepl("List", usrSystemTbl, ignore.case = TRUE)) {
 
@@ -189,11 +191,14 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   ################################ Loop List of Systems Start #####################
 
   sysTabIndex <- 1
-
   while(sysTabIndex <= length(usrSystemTblList)){
     usrSystemTbl <- usrSystemTblList[sysTabIndex]
     #browser("Started System Loop")
     print(usrSystemTbl)                                                 # SYSTEM TABLE P!
+
+
+  ############################## HARD CODE SWITCH FOR R-STUDIO ONLY ##############
+    usrSystemTbl <- NULL #Comment out to use API
 
   tryCatch({
 
@@ -234,7 +239,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   warning(paste("Proceeding with system", usrSystemTbl))
     print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!system table name:!!!!!!!!!!!!!!!!!!!!!")
     print(usrSystemTbl)                                                 # SYSTEM TABLE P2
-  #browser("loaddf")
+  browser("loaddf")
 
   ######################## GEO ##################################################
   # This section adds the columns to loaddf which are after the overflow column in the
@@ -247,7 +252,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   #browser("geo")
   #Check if there are vars after overlow
     overflowIndex <- grep("overflow", colnames(Systemdf), ignore.case = TRUE)
-    if(length(overflowIndex) < length(Systemdf)) {
+    if(overflowIndex < length(Systemdf)) {
     geoColName <- colnames(Systemdf[overflowIndex + 1])
     geoColNumber <- ((length(Systemdf[1,])) - (overflowIndex))
     geoColList <-  rep(NA, geoColNumber)
@@ -263,7 +268,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         geoColLooper <- geoColLooper + 1
       }
 
-      #browser("geocollist")
+      browser("geocollist")
       #for each new loading
       geoColListIndex <- 1
       loaddf2 <- 0
@@ -601,7 +606,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser("CaseEnum1")
       if(length(CaseEnum)< 1){
         CaseEnum <- -1
-        #browser("CaseEnum")
+        browser("CaseEnum")
       }
 
       PeriodIndexSystemdf <- 0
@@ -636,6 +641,15 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
 
         warning(paste("Proceeding with Timestep", TimeStep))
+        if(exists("CaseEnum") == FALSE) {
+          CaseEnum <- -1
+          browser("NO CASE")
+        }
+
+          #browser("NO CASE")
+
+
+
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf)
         #browser("CaseOut")
         dfSysTanks <- CaseOut
@@ -692,7 +706,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       if (grepl("^TANK", NBSDeviceName, ignore.case = TRUE)) { # Just Mix the tanks
         warning(paste("Proceeding with Tank", NBSDeviceName))
-        #browser("tank mix")
+
         sourceTankName <- sysRowName
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
         print("!!!!!!!!!!!!!!!! targetTankName System 16 line 698 !!!!!!!!!!!!!!!!")
@@ -701,7 +715,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
         linkTimeIndex <- grep("^link_time$", colnames(Systemdf), ignore.case = TRUE)
         timelag <- as.numeric(Absdf[NBSDeviceIndex, linkTimeIndex])
-
+        #browser("tank mix")
         timelag <- 0 # !!!!!!!!!!!!!!!!!!!!! Hard Coded Temp Var for unit testing now replaced by link time
         TankMixOut <- Nice.Main3.TankMixer(sourceTankName, targetTankName, dfSysTanks, timelag)
         dfSysTanks <- TankMixOut
@@ -735,9 +749,12 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         if(temp == "Case_Geo") {
           #browser("test")
         }
-        SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
+        #SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
+        SystemdfDeviceNameIndex <- which(grepl(NBSDeviceName, Systemdf$casename, ignore.case = TRUE, fixed = TRUE))[1]
+        if(length(SystemdfDeviceNameIndex) > 1){SystemdfDeviceNameIndex <- SystemdfDeviceNameIndex[1]}
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
         NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
+        if(length(NBSDeviceIndex) > 1){NBSDeviceIndex <- NBSDeviceIndex[1]}
 
 
         #Else Assume its an NBS Unit
@@ -755,12 +772,12 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
 ###################################### PRINT TANK VARS FOR PL DEBUG
         #browser("Print Case Load Now")
-        print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!sysRowName:!!!!!!!!!!!!!!!!!!!!!")
-        print(sysRowName)
-        print("!!!!!!!!!!!!!!!!!!!!!!!!!SysTankCaseIndex:!!!!!!!!!!!!!!!!!!!!")
-        print(SysTankCaseIndex)
-        print("!!!!!!!!!!!!!!!!!!!!!!!!!!!CaseLoad Array!!!!!!!!!!!!!!!!!!!!!!")
-        print(CaseLoad)
+        #print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!sysRowName:!!!!!!!!!!!!!!!!!!!!!")
+        #print(sysRowName)
+        #print("!!!!!!!!!!!!!!!!!!!!!!!!!SysTankCaseIndex:!!!!!!!!!!!!!!!!!!!!")
+        #print(SysTankCaseIndex)
+        #print("!!!!!!!!!!!!!!!!!!!!!!!!!!!CaseLoad Array!!!!!!!!!!!!!!!!!!!!!!")
+        #print(CaseLoad)
 
 
 
@@ -775,7 +792,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
         NBSDeviceOutputTo <- Systemdf$overflow[SystemdfDeviceNameIndex ]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
         NBSSystemdfIndex <- sysRowInt+1
-
+        if(NBSSystemdfIndex == 179){browser()}
         TimeStop <- TimeStart + NumberofPeriodsloaddf
         TimeStep <- 1
 
@@ -786,12 +803,15 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #if (TimeStep > 1) {dfSysTanks <- CaseOut} #rbind(df1, df2)
           #browser("TimeStep Loop")
           x <- 1
-          tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
-          tankName2 <- Systemdf$output_to[tankNameIndex]
+          #tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
+          #tankName2 <- Systemdf$output_to[tankNameIndex]
 
-          print("!!!!!!!!!!!!!!!!!!!!!!!!!!!NBS Devlice Index!!!!!!!!!!!!!!!!!!!!!!")
+          tankName2 <- Systemdf$casename[SystemdfDeviceNameIndex]
+
+          print("!!!!!!!!!!!!!!!!!!!!!!!!!!!NBS Device Index!!!!!!!!!!!!!!!!!!!!!!")
           print(NBSDeviceIndex)
-
+          #if(NBSDeviceIndex == 76) {browser("LGW1")}
+          if(is.list(NBSDeviceOutputTo)) {browser(" list")}
           NBSCalcOutList <- NICE.Main3.NBSImpactCalc(CaseLoad, TimeStart, TimeStep, NBSDeviceIndex, Absdf, Systemdf, dfSysTanks, CaseOutPut, NBSDeviceOutputTo,NBSSystemdfIndex,  SysTankCaseIndex, tankName2)
           #CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loadsf, Absdf)
           if(TimeStep == 1){
@@ -850,12 +870,14 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         Vol1 <- 0
         LoadEnum <- 1
         #browser("Update dfSystanks from NBS")
-        tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
-        tankName <- Systemdf$output_to[tankNameIndex]
+        #tankNameIndex <- which(Systemdf$casename == Systemdf$output_to[sysRowInt])
+        #tankName <- Systemdf$output_to[tankNameIndex]
 
+        #GET THE OUTPUT TANK FROM THE NEXT ROW
+        tankName <- Systemdf$output_to[sysRowInt+1]
         print("!!!!!!!!!!!!!!!! Systemdf$output_to[tankNameIndex] System16 line 855 !!!!!!!!!!!!!!!!")
         print(tankName )
-
+        tankReport <<- tankName
         dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
         dfSysTanks <- dfSysTanksNBSOUT
         #Get Row in dfSy
@@ -905,7 +927,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     warning(paste("If ReportAll..."))
     if (grepl("^ReportAll", Systemdf[sysRowIndex,1], ignore.case = TRUE))
     {
-      #browser("temp")
+      browser("temp")
       warning(paste("Proceeding with ReportAll"))
       messageStr <- "NICER Complete on System New: "
       messageStrAll <- paste(messageStr, usrSystemTbl)
@@ -928,7 +950,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       #######################################################################
 
 
-      #browser("report")
+      browser("report")
       ReportNameStart <- "System_Discharge_"
       ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 

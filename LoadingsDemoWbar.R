@@ -1,8 +1,10 @@
 ############################################################################
 ############################################################################
 ###                                                                      ###
-### LoadingsDemo1.R: Builds a System table with 500 inputs, paird to NBS ###
-###                  Each group of 5 pairs has a further NBS step        ###
+### LoadingsDemoWbar.R builds an NBS System tables programatically       ###
+###                                                                      ###
+### EXAMPLE CODE!! Uses RStudio Environmental variables and hard coded   ###
+### variables!!                                                          ###
 ############################################################################
 ############################################################################
 iNewSystem <- function(){
@@ -32,7 +34,9 @@ iNewSystem <- function(){
 
 }
 
-iHousehold_Single_7Day <- function() {
+############### SET BASIC LOADING PATTERN FOR DIFFERENT TYPES OF HOUSE
+
+iHousehold_Single_7Day <- function(nExamples) {
 
 ###################### Create a baseload case with flowrate for single person household #####
   # Assume new_case is a one-row data frame with a column 'casename'
@@ -69,37 +73,53 @@ iHousehold_Single_7Day <- function() {
 
 #
 
-################## This function creates a set of seven different tanks ##########
+################## This function creates a tank with 7 time points (days) ##########
 ################## Create 7 Days with a base load ################################
+  #browser("n examples")
+  n <- 1L
 
-  #create a new Case row
-  caseNameIn <- paste0("Case_Domestic_UK")
-  caseNameOut <- paste0("Tank_", caseNameIn,"_Single", WBAR)
-  new_row <- data.frame(
-    casename      = caseNameIn,
-    nbs_device_id = "",
-    time_start    = 1,
-    end_time      = 8,
-    link_time     = 0,
-    output_to     = caseNameOut,
-    overflow     = "",
-    stringsAsFactors = FALSE
-  )
+    #browser("n examples")
+    while (n <= nExamples) {
 
-  # Append the Case row to the new system
-  new_system <<- rbind(new_system, new_row)
+      #create a new Case row
+      caseNameIn <- paste0("Case_Domestic_UK")
+      if(nExamples == 1){caseNameOut <- paste0("Tank_", caseNameIn,"_Single", WBAR)} else {
+        caseNameOut <- paste0("Tank_", caseNameIn,"_Single",n, WBAR)
+      }
+
+      caseNameOut <- paste0("Tank_", caseNameIn,"_Single", n, WBAR)
+      new_row <- data.frame(
+        casename      = caseNameIn,
+        nbs_device_id = "",
+        time_start    = 1,
+        end_time      = 8,
+        link_time     = 0,
+        output_to     = caseNameOut,
+        overflow     = "",
+        stringsAsFactors = FALSE
+      )
+
+      # Append the Case row to the new system
+      new_system <<- rbind(new_system, new_row)
+      if(is.numeric(n)){n <- n+1}
+
+      #Add Showers
+      MaxDays <- 8
+      MinDays <- 1
+      MaxShowersTaken <- 5
+      iHousehold_AddShower(MaxDays,MinDays,MaxShowersTaken,caseNameOut)
+      #browser("after shower")
+      # Add Laundry
+      MaxDays <- 8
+      MinDays <- 1
+      MaxLaundryDays <- 2
+      iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDays,caseNameOut)
+    } # End nExamples
 
 
-  #Add Showers
-  MaxDays <- 8
-  MinDays <- 1
-  MaxShowersTaken <- 5
-  iHousehold_AddShower(MaxDays,MinDays,MaxShowersTaken,caseNameOut)
-  # Add Laundry
-  MaxDays <- 8
-  MinDays <- 1
-  MaxLaundryDays <- 2
-  iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDays,caseNameOut)
+
+
+
 }
 
 iHousehold_family_7Day <- function() {
@@ -239,18 +259,20 @@ iHousehold_shared4_7Day <- function() {
 
 }
 
+#################### ADDITIONAL LOADINGS ########################################
+
 iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
 
   ################## This adds showever N times during the week ##########
   ################ Adjust per type of household ##########################
-  MaxDays <- 8
-  MinDays <- 1
-  ShowerDay <- "X"
-  ShowersTaken <- 0
-  MaxShowersTaken <- 7
+  #MaxDays <- 8
+  #MinDays <- 1
+  #ShowerDay <- "X"
+  #ShowersTaken <- 0
+  #MaxShowersTaken <- 7
 
   # Create a vector of unique random draw from week days
-  #browser()
+  #rowser()
   #set.seed(123)  # optional, for reproducibility
   vec <- sample(MinDays:MaxDays, MaxShowersTaken, replace = FALSE)
   vec
@@ -259,7 +281,7 @@ iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
   for (v in vec) {
 
     #create a new Case row
-
+#testx <- paste0("Case_BathOrShower_Vol_Denmark_",v)
     new_row <- data.frame(
       casename      = "Case_BathOrShower_Vol_Denmark",
       nbs_device_id = "",
@@ -274,18 +296,18 @@ iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
   }
-
+  #browser()
 }
 
 iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDays,caseNameOut) {
 
   ################## This adds laundry day N times during the week ##########
   ################ Adjust per type of household #############################
-  MaxDays <- 8
-  MinDays <- 1
+  #MaxDays <- 8
+  #MinDays <- 1
   ShowerDay <- "X"
   ShowersTaken <- 0
-  MaxLaundryDays <- 7
+  #MaxLaundryDays <- 7
 
   # Create a vector of unique random draw from week days
 
@@ -299,7 +321,7 @@ iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDays,caseNameOut) {
     #create a new Case row
 
     new_row <- data.frame(
-      casename      = "Case_BathOrShower_Vol_Denmark",
+      casename      = "Case_Laundry_Vol_Denmark",
       nbs_device_id = "",
       time_start    = v,
       end_time      = v,
@@ -314,6 +336,8 @@ iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDays,caseNameOut) {
   }
 
 }
+
+#################### INCLUDE NBS ###############################################
 
 iAddNBS <- function(tankPair,caseNameIn,caseNameOut){
 
@@ -353,6 +377,8 @@ new_system <<- rbind(new_system, new_row)
 
 
 }
+
+############################# REPORTING AND DATA MANAGEMENT #######################
 
 iAddReporting <- function(MaxDays,MinDays,caseNameIn,caseNameOut){
 
@@ -436,22 +462,36 @@ iUpploadTabletoDb <- function(tableName, dataFrame) {
 
 
 
+###################################### NBS SYSTEM BUILDING CODE #################
+
 
 ibuildSystem1WBAR <- function(){
+  ######################### DESCRIPTION #######################################
+  ################# Creates 100 houses for three different types of household
+  ## Type of house hold affects the basedload and the pattern of showers
+  ## and laundry runs.
+  ## WBAR sets Worst Best Average or Random for all elements, so each additional
+  ## element has a random compondent if this selected.
+  ## Each type of house is identical to the others in its type class
+  ## Each NBS is the same type, but performance per house may vary if _Rand set.
+  #############################################################################
+  #############################################################################
+
   #set if worst, best, avrg or rand case
   WBAR <<- "_worst"
-  #browser("demo2")
+  browser("demo2")
   #Create a blank system
   iNewSystem()
+  nExamples <<- 10  #The number of variants of a specific household type to create
 
   #Create Household Tanks
-  iHousehold_Single_7Day()
+  iHousehold_Single_7Day(nExamples)
   iHousehold_family_7Day()
   iHousehold_shared4_7Day()
 
 
   #Calc number of each type of household
-  #browser("test")
+  browser("test")
   N <- 100 # number of people
   Single <- 50 # number of single people
   Shared <- 25 # number of people in shared house of 4
@@ -469,16 +509,21 @@ ibuildSystem1WBAR <- function(){
   vec <- sample(0:tHouse, tHouse, replace = FALSE)
   vec
 
+
   for (i in vec){
 
-    #if i is odd then its time for a new output tank.
+    #Check if more than one example per type available and select
+    if(nExamples > 1){
+      nExampleSelected <- sample(1:nExamples,1)
+    } else {nExampleSelected <- ""}
 
+    #Create a new case,type determined by the number of each type of household
     if (i < Single) {
-      caseIn <- paste0("Tank_Case_Domestic_UK_Single", WBAR)
+      caseIn <- paste0("Tank_Case_Domestic_UK_Single",nExampleSelected, WBAR)
     } else if (i < (Single + Family)) {
-      caseIn <- paste0("Tank_Case_Domestic_UK_family4", WBAR)
+      caseIn <- paste0("Tank_Case_Domestic_UK_family4",nExampleSelected, WBAR)
     } else {
-      caseIn <- paste0("Tank_Case_Domestic_UK_Shared4", WBAR)
+      caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",nExampleSelected, WBAR)
     }
 
       #browser("Add a new Case")
@@ -509,9 +554,23 @@ ibuildSystem1WBAR <- function(){
   tableName <- "demo_system1"
   iUpploadTabletoDb(tableName, new_system)
 
-}
+} #SIMPLE 1:1 house:NBS. fixed timing per type.
 
 iBuildSystem2aWBAR <- function(){
+
+  ######################### DESCRIPTION #######################################
+  ################# Creates 100 houses for three different types of household
+  ## Type of house hold affects the basedload and the pattern of showers
+  ## and laundry runs.
+  ## WBAR sets Worst Best Average or Random for all elements, so each additional
+  ## element has a random compondent if this selected.
+  ## Each type of house is identical to the others in its type class
+  ## Each NBS is the same type, but performance per house may vary if _Rand set.
+  ##
+  ## Pairs of houses feed into 1 NBS, oveflow is direct to discharge.
+  ## Sets of four NBS feed into 2nd NBS, overlow is direct to discharge.
+  #############################################################################
+  #############################################################################
 
   #set if worst, best, avrg or rand case
   WBAR <<- "_worst"
@@ -681,10 +740,22 @@ iBuildSystem2aWBAR <- function(){
   iAddReportingforSystem1_2()
   tableName <- "demo_system2"
   iUpploadTabletoDb(tableName, new_system)
-}
+} #2:1+4:1 house:NBS. fixed timing, per type
 
 iBuildSystem2bWBAR <- function(){
-
+  ######################### DESCRIPTION #######################################
+  ################# Creates 100 houses for three different types of household
+  ## Type of house hold affects the basedload and the pattern of showers
+  ## and laundry runs.
+  ## WBAR sets Worst Best Average or Random for all elements, so each additional
+  ## element has a random compondent if this selected.
+  ## Each type of house is identical to the others in its type class
+  ## Each NBS is the same type, but performance per house may vary if _Rand set.
+  ##
+  ## Pairs of houses feed into 1 NBS, oveflow is direct into 2nd NBS.
+  ## Sets of four NBS feed into 2nd NBS, overlow is direct to discharge.
+  #############################################################################
+  #############################################################################
   #set if worst, best, avrg or rand case
   WBAR <<- "_worst"
   #browser("demo2")
@@ -882,4 +953,6 @@ iBuildSystem2bWBAR <- function(){
   iAddReportingforSystem1_2()
   tableName <- "demo_system2b"
   iUpploadTabletoDb(tableName, new_system)
-}
+} # 2:1+4:1 house:NBS, chained overflow, fixed timing, per type
+
+

@@ -11,6 +11,7 @@
 #or extract some of the pollutants according to which type of NBS selected.
 
 NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf) {
+#CaseOutPut[1,] <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf) {
 
   #Reset  #Parameters
   sysdf1 <- Systemdf
@@ -92,8 +93,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     #Check available volume in lastTank
     AddFromaTank <- 0
 
-    FlowRateIndex <- grep("^FlowRate$", colnames(loadTracker), ignore.case = TRUE)
-    #browser("Case Independence")
+    FlowRateIndex <- grep("^flowrate$", colnames(loadTracker), ignore.case = TRUE)
+    #
 
 
     # Loop over the loadings in loadtracker and mix with the tank water
@@ -422,7 +423,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
         loadTracker[CaseEnum, FlowRateIndex] <- Vol1
-
+        loadTest <<- Load1
+        CaseOutTankIndexTest <<-CaseOutTankIndex
         dfSysTanks[[CaseOutTankIndex,2]][TimeStep, LoadEnum] <- Load1
         templist <-  colnames(dfSysTanks[[1,2]])
         aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
@@ -511,7 +513,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
   #browser("FlowRate Grepper")
-  FlowRateIndex <- grep("^FlowRate$", colnames(CaseLoadM), ignore.case = TRUE)
+
+  FlowRateIndex <- grep("^flowrate$", colnames(CaseLoadM), ignore.case = TRUE)
   Absdf1 <- Absdf
   Absdf <- Absdf1
   Systemdf1 <- Systemdf
@@ -551,6 +554,10 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #  browser("tankName")
   #}
   #debug(iTank)
+ if(tankName == "Tank_Pair6_worst_LGW1_worst") {
+   x <- 1
+   browser("tn")
+   }
 
   Load1 <- 0
   Vol1 <- 0
@@ -617,6 +624,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               Vol1 <- overflowvol
               if(exists("CaseEnum") == FALSE) {
                 CaseEnum <- -1
+                #browser("NO CASE")
+                warning("No Overflow Tank Specified")
               }
               #browser("overflow")
               dfSysTanksPlusoverflow <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
@@ -757,6 +766,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   # XPLEnd <<- XPLStart + CaseLoadMVol
   # #------------------------------------------------------------------------------
   filterApplied <- 0
+  if(length(FlowRateIndex) < 1) {browser()}
 
   while (LoadEnum <= (FlowRateIndex -1)) {    #LOADING LOOP for NBSImpactCalc
     warning(paste0("cleaning phase load", LoadEnum))
@@ -1326,7 +1336,19 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
   sourceTankIndex <- which(dfSysTanks$TankCol == sourceTankName)
   targetTankIndex <- which(dfSysTanks$TankCol == targetTankName)
 
-  if( (length(sourceTankIndex))+(length(targetTankIndex)) < 2) {} else {
+  if( (length(sourceTankIndex))+(length(targetTankIndex)) < 2) {
+    if(length(sourceTankIndex)==1) {
+      #browser("tank renaming")  #########  IMPORTANT - THIS DOES NOT RESPECT LINK TIME !!
+      #Copy the tank whole
+      sourceTankCopy <- dfSysTanks[sourceTankIndex,]
+      dfSysTanks <- rbind(dfSysTanks, sourceTankCopy)
+      sysTankRLen <- nrow(dfSysTanks)
+      #give it the new name
+      TankColIndex <- grep("TankCol", colnames(dfSysTanks), ignore.case = TRUE)
+      dfSysTanks[sysTankRLen, TankColIndex] <- targetTankName
+      }
+
+  } else {
 
     # TANK 2 IS THE TARGET
 
@@ -1377,6 +1399,7 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
             Vol1 <-  tank1CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex]
             if(exists("CaseEnum") == FALSE) {
               CaseEnum <- -1
+              #browser("NO CASE")
             }
 
             #Add the time lag because we are mixing tanks that could have a link time. Time step applies the current loading to the new tank at the
@@ -1465,6 +1488,7 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
   dfSysTanks <- dfSysTanks
   aTank = subset(dfSysTanks, TankCol == tankName)
+
 
 
   TankColIndex <- grep("TankCol", colnames(dfSysTanks), ignore.case = TRUE)

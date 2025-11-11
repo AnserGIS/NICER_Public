@@ -87,7 +87,7 @@ iHousehold_Single_7Day <- function(nExamples) {
         caseNameOut <- paste0("Tank_", caseNameIn,"_Single",n, WBAR)
       }
 
-      caseNameOut <- paste0("Tank_", caseNameIn,"_Single", n, WBAR)
+      #### caseNameOut <- paste0("Tank_", caseNameIn,"_Single", n, WBAR)
       new_row <- data.frame(
         casename      = caseNameIn,
         nbs_device_id = "",
@@ -102,7 +102,7 @@ iHousehold_Single_7Day <- function(nExamples) {
       # Append the Case row to the new system
       new_system <<- rbind(new_system, new_row)
       if(is.numeric(n)){n <- n+1}
-
+      #browser("newrow")
       #Add Showers
       MaxDays <- 8
       MinDays <- 1
@@ -479,10 +479,10 @@ ibuildSystem1WBAR <- function(){
 
   #set if worst, best, avrg or rand case
   WBAR <<- "_worst"
-  browser("demo2")
+  #browser("demo1")
   #Create a blank system
   iNewSystem()
-  nExamples <<- 10  #The number of variants of a specific household type to create
+  nExamples <<- 1  #The number of variants of a specific household type to create
 
   #Create Household Tanks
   iHousehold_Single_7Day(nExamples)
@@ -491,7 +491,7 @@ ibuildSystem1WBAR <- function(){
 
 
   #Calc number of each type of household
-  browser("test")
+  #browser("test")
   N <- 100 # number of people
   Single <- 50 # number of single people
   Shared <- 25 # number of people in shared house of 4
@@ -553,7 +553,7 @@ ibuildSystem1WBAR <- function(){
   iAddReportingforSystem1_2()
   tableName <- "demo_system1"
   iUpploadTabletoDb(tableName, new_system)
-
+  view(new_system)
 } #SIMPLE 1:1 house:NBS. fixed timing per type.
 
 iBuildSystem2aWBAR <- function(){
@@ -577,9 +577,12 @@ iBuildSystem2aWBAR <- function(){
   #browser("demo2")
   #Create a blank system
   iNewSystem()
+  #Create a blank system
+  iNewSystem()
+  nExamples <<- 2  #The number of variants of a specific household type to create
 
   #Create Household Tanks
-  iHousehold_Single_7Day()
+  iHousehold_Single_7Day(nExamples)
   iHousehold_family_7Day()
   iHousehold_shared4_7Day()
 
@@ -762,8 +765,12 @@ iBuildSystem2bWBAR <- function(){
   #Create a blank system
   iNewSystem()
 
+  #Create a blank system
+  iNewSystem()
+  nExamples <<- 2  #The number of variants of a specific household type to create
+
   #Create Household Tanks
-  iHousehold_Single_7Day()
+  iHousehold_Single_7Day(nExamples)
   iHousehold_family_7Day()
   iHousehold_shared4_7Day()
 

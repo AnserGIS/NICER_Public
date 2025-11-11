@@ -122,7 +122,7 @@ iHousehold_Single_7Day <- function(nExamples) {
 
 }
 
-iHousehold_family_7Day <- function() {
+iHousehold_family_7Day <- function(nExamples) {
 
   ###################### Create a baseload case with flowrate for single person household #####
   # Assume new_case is a one-row data frame with a column 'casename'
@@ -138,7 +138,7 @@ iHousehold_family_7Day <- function() {
 
     #Temporarily Append a new row with this case
     loaddf <<- rbind(loaddf, "Case_Domestic_UK_family4" = new_case)
-
+    #browser("family 4 add load df")
     #Add the new FlowRate for the type of household
     loaddf["Case_Domestic_UK_family4", "flowrate"] <<- (306 / 12)
     #Set the id
@@ -160,9 +160,19 @@ iHousehold_family_7Day <- function() {
 
   ################## This function creates a set of seven different tanks ##########
   ################## Create 7 Days with a base load ################################
+  #browser("n examples")
+  n <- 1L
+
+  #browser("n examples")
+  while (n <= nExamples) {
+
+    #create a new Case row
+    caseNameIn <- paste0("Case_Domestic_UK_family4")
+    if(nExamples == 1){caseNameOut <- paste0("Tank_", caseNameIn, WBAR)} else {
+      caseNameOut <- paste0("Tank_", caseNameIn, n, WBAR)
+    }
+
   #create a new Case row
-  caseNameIn <- paste0("Case_Domestic_UK_family4")
-  caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
   new_row <- data.frame(
     casename      = caseNameIn,
     nbs_device_id = "",
@@ -176,7 +186,7 @@ iHousehold_family_7Day <- function() {
 
   # Append the Case row to the new system
   new_system <<- rbind(new_system, new_row)
-
+  if(is.numeric(n)){n <- n+1}
   #Add Showers
   MaxDays <- 8
   MinDays <- 1
@@ -187,10 +197,10 @@ iHousehold_family_7Day <- function() {
   MinDays <- 1
   MaxLaundryDays <- 4
   iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDays,caseNameOut)
-
+  }#End n Examples
 }
 
-iHousehold_shared4_7Day <- function() {
+iHousehold_shared4_7Day <- function(nExamples) {
 
   ###################### Create a baseload case with flowrate for single person household #####
   # Assume new_case is a one-row data frame with a column 'casename'
@@ -229,23 +239,40 @@ iHousehold_shared4_7Day <- function() {
 
   ################## This function creates a set of seven different tanks ##########
   ################## Create 7 Days with a base load ################################
-  #create a new Case row
-  caseNameIn <- paste0("Case_Domestic_UK_Shared4")
-  caseNameOut <- paste0("Tank_", caseNameIn, WBAR)
-  new_row <- data.frame(
-    casename      = caseNameIn,
-    nbs_device_id = "",
-    time_start    = 1,
-    end_time      = 8,
-    link_time     = 0,
-    output_to     = caseNameOut,
-    overflow     = "",
-    stringsAsFactors = FALSE
-  )
+
+  #browser("n examples")
+  n <- 1L
+
+  #browser("n examples")
+  while (n <= nExamples){
+
+    #create a new Case row
+    caseNameIn <- paste0("Case_Domestic_UK_Shared4")
+    if(nExamples == 1){caseNameOut <- paste0("Tank_", caseNameIn, WBAR)} else {
+      caseNameOut <- paste0("Tank_", caseNameIn, n, WBAR)
+    }
+
+    #create a new Case row
+    new_row <- data.frame(
+      casename      = caseNameIn,
+      nbs_device_id = "",
+      time_start    = 1,
+      end_time      = 8,
+      link_time     = 0,
+      output_to     = caseNameOut,
+      overflow     = "",
+      stringsAsFactors = FALSE
+    )
+
+    # Append the Case row to the new system
+    new_system <<- rbind(new_system, new_row)
+    if(is.numeric(n)){n <- n+1}
+
+
 
   # Append the Case row to the new system
   new_system <<- rbind(new_system, new_row)
-
+  if(is.numeric(n)){n <- n+1}
   #Add Showers
   MaxDays <- 8
   MinDays <- 1
@@ -256,7 +283,7 @@ iHousehold_shared4_7Day <- function() {
   MinDays <- 1
   MaxLaundryDays <- 7
   iHousehold_AddLaundry(MaxDays,MinDays,MaxLaundryDays,caseNameOut)
-
+  } #end nExamples
 }
 
 #################### ADDITIONAL LOADINGS ########################################
@@ -471,7 +498,7 @@ ibuildSystem1WBAR <- function(){
   ## Type of house hold affects the basedload and the pattern of showers
   ## and laundry runs.
   ## WBAR sets Worst Best Average or Random for all elements, so each additional
-  ## element has a random compondent if this selected.
+  ## element has a random component if this selected.
   ## Each type of house is identical to the others in its type class
   ## Each NBS is the same type, but performance per house may vary if _Rand set.
   #############################################################################
@@ -549,6 +576,31 @@ ibuildSystem1WBAR <- function(){
       #Next v
   }
 
+  ####################### Put all results from LGW1 into Discharge Tank
+
+  #Put final effluent into discharge tank
+  #Tank_Case_Domestic_UK_Single_worst29_worst_LGW1_worst
+  grepStr <- paste0(WBAR,"_LGW1", WBAR)
+  #df_subset3 <<- new_system[grepl("worst4th_worst_LGW1_worst", new_system$output_to), ]
+  df_subset3 <<- new_system[grepl(grepStr, new_system$output_to), ]
+  x <- nrow(df_subset3)
+  for (v in 1:x){
+    #browser("4th to LommaGW1")
+    caseIn <- df_subset3[v,6]
+    new_row <- data.frame(
+      casename      = caseIn,
+      nbs_device_id = "",
+      time_start    = "",#v,
+      end_time      = "",#v,
+      link_time     = 0,
+      output_to     = "Tank_Discharge",
+      overflow     = "",
+      stringsAsFactors = FALSE
+    )
+    # Append the Case row to the new system
+    new_system <<- rbind(new_system, new_row)
+  }
+
   #report to Console
   iAddReportingforSystem1_2()
   tableName <- "demo_system1"
@@ -583,12 +635,12 @@ iBuildSystem2aWBAR <- function(){
 
   #Create Household Tanks
   iHousehold_Single_7Day(nExamples)
-  iHousehold_family_7Day()
-  iHousehold_shared4_7Day()
+  iHousehold_family_7Day(nExamples)
+  iHousehold_shared4_7Day(nExamples)
 
 
   #Calc number of each type of household
-  #browser("test")
+  browser("test")
   N <- 100 # number of people
   Single <- 50 # number of single people
   Shared <- 25 # number of people in shared house of 4
@@ -608,19 +660,21 @@ iBuildSystem2aWBAR <- function(){
 
   ##################### Build Pairs to share an NBS #############################
   for (i in vec){
+    #browser("i")
     #choose a case
     #if value is less than X create a case for a single household
     #if value is less than X2 create a case for a family household
     #if value is less than x3 create a case for a shared household
 
+    #Select a variant at random
+    n <- 1L
+    if(nExamples > 1) {n <- sample(1:nExamples)} else {n <- ""}
+
+    if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single",n, WBAR)}
+    else if (i < (Single + Family)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
+    else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",n, WBAR)}
+
     #if i is odd then its time for a new output tank.
-
-    if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single", WBAR)}
-    else if (i < (Single + Family)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4", WBAR)}
-    else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4", WBAR)}
-
-
-
     #set the output to previous tank if i is even.
     if(i %% 2 == 0) {
       caseNameOut <- paste0("Tank_Pair", i, WBAR)
@@ -661,7 +715,7 @@ iBuildSystem2aWBAR <- function(){
 
   #Now filter to only rows with LommaGW1 as casename.
   #Create a vector with every tank from Output
-  ##################### Build 5s to share an NBS #############################
+  ##################### Build 5s to share an NB #############################
   df_subset2 <<- new_system[grepl("LGW1", new_system$output_to), ]
   #subnewSys <<- new_system[new_system$output_to == "LommaGW1", ]
   #subSysUnique <<- subnewSys[!duplicated(subnewSys$output_to), ]
@@ -741,7 +795,7 @@ iBuildSystem2aWBAR <- function(){
   }
   #report to Console
   iAddReportingforSystem1_2()
-  tableName <- "demo_system2"
+  tableName <- "demo_system2a"
   iUpploadTabletoDb(tableName, new_system)
 } #2:1+4:1 house:NBS. fixed timing, per type
 

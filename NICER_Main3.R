@@ -358,7 +358,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 ################################### Extract Loading End ####################################################
 
       Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
-      if(LoadEnum == 4){"BOD stop"}
+      #if(LoadEnum == 4){"BOD stop"}
       if (length(lastTankRowIndex) > 0) {
         Load2 <- lastTank[[1,2]][[TimeStep, LoadEnum]]
         #if(LoadEnum == 1){

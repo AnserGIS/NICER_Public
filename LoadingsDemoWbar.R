@@ -366,7 +366,7 @@ iHousehold_AddLaundry <- function(MaxDays,MinDays,MaxLaundryDays,caseNameOut) {
 
 #################### INCLUDE NBS ###############################################
 
-iAddNBS <- function(tankPair,caseNameIn,caseNameOut){
+iAddNBS <- function(tankPair,caseNameIn,caseNameOut, overflowTank){
 
 #caseNameIn <- "Case_Domestic_UK_Single1_worst"
 new_row <- data.frame(
@@ -395,7 +395,7 @@ new_row <- data.frame(
   end_time      = "",
   link_time     = 0,
   output_to     = caseNameOut,
-  overflow     = "Tank_Discharge",
+  overflow     = overflowTank,
   stringsAsFactors = FALSE
 )
 
@@ -571,7 +571,8 @@ ibuildSystem1WBAR <- function(){
 
       ###################### ADD AN NBS #######################
       NBSName <- "LommaGW1"
-      iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
+      overflowTank <- "Tank_Discharge"
+      iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut,overflowTank)
 
       #Next v
   }
@@ -708,7 +709,8 @@ iBuildSystem2aWBAR <- function(){
     if(t != "Tank_Discharge") {
       caseNameIn <- t
       caseNameOut <- paste0("LommaGW1")
-      iAddNBS(tankPair = t,caseNameIn,caseNameOut)
+      overflowTank <- "Tank_Discharge"
+      iAddNBS(tankPair = t,caseNameIn,caseNameOut, overflowTank)
     }
   }
 
@@ -747,7 +749,7 @@ iBuildSystem2aWBAR <- function(){
     #set new output tank for every 4th tank.
     if(v %% 5 == 0) {
       tankPair <- df_subset$output_to[v]
-      iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
+      iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut, overflowTank)
       #browser("group to 5")
       caseNameOut <- paste0(df_subset2$output_to[v+1], "4th",WBAR)
     }
@@ -761,7 +763,7 @@ iBuildSystem2aWBAR <- function(){
   }else {
     #caseNameOut <- paste0(df_subset2$output_to[v], "4th",WBAR)
     tankPair <- df_subset$output_to[v]
-    iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
+    iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut, overflowTank)
 
   }
 
@@ -825,8 +827,8 @@ iBuildSystem2bWBAR <- function(){
 
   #Create Household Tanks
   iHousehold_Single_7Day(nExamples)
-  iHousehold_family_7Day()
-  iHousehold_shared4_7Day()
+  iHousehold_family_7Day(nExamples)
+  iHousehold_shared4_7Day(nExamples)
 
 
   #Calc number of each type of household
@@ -857,9 +859,13 @@ iBuildSystem2bWBAR <- function(){
 
     #if i is odd then its time for a new output tank.
 
-    if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single", WBAR)}
-    else if (i < (Single + Family)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4", WBAR)}
-    else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4", WBAR)}
+    #Select a variant at random
+    n <- 1L
+    if(nExamples > 1) {n <- sample(1:nExamples)} else {n <- ""}
+
+    if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single",n, WBAR)}
+    else if (i < (Single + Family)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
+    else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",n, WBAR)}
 
 
 
@@ -871,6 +877,7 @@ iBuildSystem2bWBAR <- function(){
       caseNameOut <- paste0("Tank_Pair", i-1, WBAR)
       v <- i -1
     }
+
     new_row <- data.frame(
       casename      = caseIn,
       nbs_device_id = "",
@@ -888,15 +895,37 @@ iBuildSystem2bWBAR <- function(){
   }
 
   #browser("Append Case")
-  #Now, for each unique tank, put it into an NBS
+  #Now, for each unique tank, add the overflow back and put it into an NBS
   df <- new_system
   df_subset <- df[grepl("Pair", df$output_to), ]
   uniqueTanks <- unique(df_subset$output_to)
   for(t in uniqueTanks){
     if(t != "Tank_Discharge") {
+
+      #add the overflow back
+      caseNameIn <- t
+      caseNameOut <- paste0(t,"_of")
+      new_row <- data.frame(
+        casename      = caseIn,
+        nbs_device_id = "",
+        time_start    = "1",#v,
+        end_time      = "8",#v,
+        link_time     = 0,
+        output_to     = caseNameOut,
+        overflow     = "",
+        stringsAsFactors = FALSE
+      )
+
+      # Append the Case row to the new system
+      new_system <<- rbind(new_system, new_row)
+      #Next i
+
+
+      # put the combined treated and overflow effluent into the next NBS
       caseNameIn <- t
       caseNameOut <- paste0("LommaGW1")
-      iAddNBS(tankPair = t,caseNameIn,caseNameOut)
+      overflowTank <- paste0(caseNameIn, "_of")
+      iAddNBS(tankPair = t,caseNameIn,caseNameOut, overflowTank)
     }
   }
 
@@ -912,9 +941,9 @@ iBuildSystem2bWBAR <- function(){
   # get the rows to change.
   rows <- which(new_system$nbs_device_id == "LGW1")
   #browser("overflow")
-  for (rnum in rows){
-    new_system$overflow[rnum] <<- new_system$output_to[rnum]
-  }
+  #for (rnum in rows){
+  #  new_system$overflow[rnum] <<- new_system$output_to[rnum]
+  #}
 
 ########################### END link overflow to next NBS ######################
 ################################################################################
@@ -953,7 +982,7 @@ iBuildSystem2bWBAR <- function(){
     #set new output tank for every 4th tank.
     if(v %% 5 == 0) {
       tankPair <- df_subset$output_to[v]
-      iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
+      iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut, overflowTank = "Tank_Discharge")
       #browser("group to 5")
       caseNameOut <- paste0(df_subset2$output_to[v+1], "4th",WBAR)
     }
@@ -967,7 +996,7 @@ iBuildSystem2bWBAR <- function(){
   }else {
     #caseNameOut <- paste0(df_subset2$output_to[v], "4th",WBAR)
     tankPair <- df_subset$output_to[v]
-    iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut)
+    iAddNBS(tankPair = caseNameOut,caseNameOut,caseNameOut, overflowTank = "Tank_Discharge")
 
   }
 
@@ -999,15 +1028,6 @@ iBuildSystem2bWBAR <- function(){
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
   }
-
-##########################################################################
-################ Route Overflow Through Second NBS #######################
-
-## Before completing the system we did not know the names of the NBS output tanks ##
-## from the first row of NBS into which we need to add the overflow in order for it to
-## be treated in the second NBS. Now we do it is to simply replace the relevant overflow
-## entries for each NBS output tank.
-
 
 
   #report to Console

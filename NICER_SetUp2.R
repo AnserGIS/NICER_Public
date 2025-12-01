@@ -1,3 +1,11 @@
+################################################################################
+### THIS SCRIPT CHECKS FOR AND ENSURES DEPENDENT PACKAGE AVAILABILITY        ###
+### CONNECTS R STUDIO TO THE NICER DATABASE AND DEFINES DATAFRAMES BASED ON  ###
+### THE lOADING AND NBS UNIT TABLES IN THAT DATABASE                         ###
+###                                                                          ###
+### COMMENTED OUT CODE ALLOWS UPLOAD OF EXCEL FILES TO THE DATABASE          ###
+################################################################################
+
 ############  SET UP NICER #####################################################
 
 #Disable Warnings During Set Up
@@ -165,7 +173,7 @@ warning("Packages Checked")
 #
 # DBI::dbWriteTable(con,'bip_ratio_tbl',BiPRatioTable, row.names=TRUE)
 # DBI::dbWriteTable(con,'system_small2',Systemdf, row.names=FALSE)
-# DBI::dbWriteTable(con,'loadingsnew_tbl',loaddf, row.names=FALSE)
+# DBI::dbWriteTable(con,'loadingsnew_tbl',loadingsPG, row.names=FALSE, overwrite=TRUE)
 # DBI::dbWriteTable(con,'nbs_device_tbl',Absdf, row.names=FALSE)
 
 #Upload Systems From Excel
@@ -228,6 +236,8 @@ loaddf = loadingsPG[,!(names(loadingsPG) %in% drop)]
 #loaddf <- loaddf %>% remove_rownames %>% column_to_rownames("...1")
 loaddf <- loaddf %>% remove_rownames %>% column_to_rownames("casename")
 loaddf <- loaddf[order(row.names(loaddf)), ]
+
+############################### loadings ###########################################
 
 AbdsfPG <- DBI::dbReadTable(con,'nbs_device_tbl', NBSDevicesTable, row.names=FALSE)
 #AbdsfPG <- DBI::dbReadTable(con,'NBSDevices', NBSDevicesTable, row.names=FALSE)

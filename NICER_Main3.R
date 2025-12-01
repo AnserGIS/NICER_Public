@@ -17,7 +17,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   sysdf1 <- Systemdf
   Systemdf <- sysdf1
 
-  #Repeated as not passed via plummer. Legacy to be removed???
+  #Repeated as not passed via plummer. Legacy?
   CaseIndependence <- FALSE
   DeviceIndependence <- TRUE
   subTankPerPeriod <- TRUE
@@ -62,7 +62,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     }
 
   IOSwitch <- 0
-  if(IOSwitch == 0){  #legacy !!!!!!!!!REMOVE!!!!!!!!!!!
+  if(IOSwitch == 0){  #legacy!
 
 
     #Vol 1 from Loadings
@@ -94,8 +94,6 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     AddFromaTank <- 0
 
     FlowRateIndex <- grep("^flowrate$", colnames(loadTracker), ignore.case = TRUE)
-    #
-
 
     # Loop over the loadings in loadtracker and mix with the tank water
     LoadEnumMax <- ncol(loadTracker)
@@ -355,6 +353,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
           } else {Load1 <- as.numeric(loadTracker [CaseEnum, LoadEnum]) }
 
+
 ################################### Extract Loading End ####################################################
 
       Vol1 <- as.numeric(loadTracker[CaseEnum, FlowRateIndex])
@@ -462,6 +461,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
   }
   #browser("LoadLoopEnd")
+
+
   ############ NBS Device Setup ##################################################
 
   if (DeviceIndependence == TRUE){XLPStart <- 0} else {XLPStart <- XLPEnd}
@@ -509,6 +510,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
     #browser("coconut")
   #}
 
+
+  ##Check capacity of NBS
 
 
 
@@ -635,7 +638,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
               dfSysTanksLength <- length(dfSysTanks[,1])
               dfSysTanksPlusoverflowlength <- length(dfSysTanksPlusoverflow[,1])
               if(is.null(dfSysTanksLength)){
-                #Both are null so make the asame as a new row
+                #Both are null so make the same as a new row
                 dfSysTanksLength <- 0
                 dfSysTanksPlusoverflowlength <- 1
               }
@@ -836,6 +839,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
 
 
+
             ################## END TEST FOR MALFORMED NBS Params #########################
 
             if(skipLoading < 1){
@@ -848,7 +852,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 #browser("t = 11")
               #}
 
-              #Check Select if the laod is a simple, range or errormargin.
+              #Check Select if the laod is a simple, range or error margin.
               if (Absdf_LoadEnum == 1){browser = "Absdf"}
               if (grepl("±", Absdf[NBSDeviceIndex, Absdf_LoadEnum] , fixed=TRUE, ignore.case = TRUE)) {
                 #Calculate a number at random from a normal distribution within the range
@@ -933,7 +937,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
                 #browser("simple extract stop")
             }
 
-
+            #Check NBS type
 
             if (NBSDevType == "lm.filter") {
               #browser("linear filter")
@@ -1172,6 +1176,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               #browser("BiP")
               #Output BiProducts
+              BiPRatSwitch <- FALSE # BiProduct support is not included at v1.0
               if(BiPRatSwitch <- TRUE) {
 
 
@@ -1533,12 +1538,12 @@ iTank <- function(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTank
 
 
     #get the volume of any existing water in the tank at that time step
-    #NB!!!!! It does not matter if there is existing water at PREVIOUS time steps
-    #WATER IN TANKS IS PER TIME STEP, WATER COLLECTED IN OVERFLOW TANKS IS MIXED ON RELEASE!!!!
+
+    #WATER IN TANKS IS PER TIME STEP, WATER COLLECTED IN OVERFLOW TANKS IS MIXED ON RELEASE to Discharge!!!!
     Load2 <- dfSysTanks[[dfSysTanksIndex,2]][TimeStep,  LoadEnum]
     Vol2 <-  dfSysTanks[[dfSysTanksIndex,2]][TimeStep,  dfSysTotVolIndex]
 
-    #If either the loading or the volume alreadyt there is zero set both vol and load to zero
+    #If either the loading or the volume already there is zero set both vol and load to zero
     if(is.na(Load2)) {Vol2 <- 0} else {if(Load2 == 0) {Vol2 <- 0}}
 
 

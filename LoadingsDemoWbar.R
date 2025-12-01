@@ -242,7 +242,7 @@ iHousehold_shared4_7Day <- function(nExamples) {
 
   #browser("n examples")
   n <- 1L
-
+  #browser("n examples shared 4")
   #browser("n examples")
   while (n <= nExamples){
 
@@ -263,12 +263,6 @@ iHousehold_shared4_7Day <- function(nExamples) {
       overflow     = "",
       stringsAsFactors = FALSE
     )
-
-    # Append the Case row to the new system
-    new_system <<- rbind(new_system, new_row)
-    if(is.numeric(n)){n <- n+1}
-
-
 
   # Append the Case row to the new system
   new_system <<- rbind(new_system, new_row)
@@ -513,8 +507,8 @@ ibuildSystem1WBAR <- function(){
 
   #Create Household Tanks
   iHousehold_Single_7Day(nExamples)
-  iHousehold_family_7Day()
-  iHousehold_shared4_7Day()
+  iHousehold_family_7Day(nExamples)
+  iHousehold_shared4_7Day(nExamples)
 
 
   #Calc number of each type of household
@@ -547,10 +541,11 @@ ibuildSystem1WBAR <- function(){
     #Create a new case,type determined by the number of each type of household
     if (i < Single) {
       caseIn <- paste0("Tank_Case_Domestic_UK_Single",nExampleSelected, WBAR)
-    } else if (i < (Single + Family)) {
+    } else if (i < (Single + FamilyP)) {
       caseIn <- paste0("Tank_Case_Domestic_UK_family4",nExampleSelected, WBAR)
     } else {
       caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",nExampleSelected, WBAR)
+      #browser("Shared")
     }
 
       #browser("Add a new Case")
@@ -624,7 +619,7 @@ iBuildSystem2aWBAR <- function(){
   ## Sets of four NBS feed into 2nd NBS, overlow is direct to discharge.
   #############################################################################
   #############################################################################
-
+  #browser("iBuildSystem2aWBAR")
   #set if worst, best, avrg or rand case
   WBAR <<- "_worst"
   #browser("demo2")
@@ -641,7 +636,7 @@ iBuildSystem2aWBAR <- function(){
 
 
   #Calc number of each type of household
-  browser("test")
+  #browser("test")
   N <- 100 # number of people
   Single <- 50 # number of single people
   Shared <- 25 # number of people in shared house of 4
@@ -660,7 +655,9 @@ iBuildSystem2aWBAR <- function(){
   vec
 
   ##################### Build Pairs to share an NBS #############################
-  for (i in vec){
+  vecRow <- 1
+  while (vecRow < (length(vec))){
+    i <- vec[vecRow]
     #browser("i")
     #choose a case
     #if value is less than X create a case for a single household
@@ -669,19 +666,19 @@ iBuildSystem2aWBAR <- function(){
 
     #Select a variant at random
     n <- 1L
-    if(nExamples > 1) {n <- sample(1:nExamples)} else {n <- ""}
+    if(nExamples > 1) {n <- sample(1:nExamples,1)} else {n <- ""}
 
     if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single",n, WBAR)}
-    else if (i < (Single + Family)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
+    else if (i < (Single + FamilyP)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
     else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",n, WBAR)}
 
     #if i is odd then its time for a new output tank.
     #set the output to previous tank if i is even.
-    if(i %% 2 == 0) {
-      caseNameOut <- paste0("Tank_Pair", i, WBAR)
+    if(vecRow %% 2 == 0) {
+      caseNameOut <- paste0("Tank_Pair", vecRow, WBAR)
       v <- i
     } else {
-      caseNameOut <- paste0("Tank_Pair", i-1, WBAR)
+      caseNameOut <- paste0("Tank_Pair", vecRow-1, WBAR)
       v <- i -1
     }
     new_row <- data.frame(
@@ -698,13 +695,14 @@ iBuildSystem2aWBAR <- function(){
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
     #Next i
-  }
+    vecRow <- vecRow + 1
+   }
 
-  #browser("Append Case")
-  #Now, for each unique tank, put it into an NBS
-  df <- new_system
-  df_subset <- df[grepl("Pair", df$output_to), ]
-  uniqueTanks <- unique(df_subset$output_to)
+#browser("Append Case")
+#Now, for each unique tank, put it into an NBS
+df <- new_system
+df_subset <- df[grepl("Pair", df$output_to), ]
+uniqueTanks <- unique(df_subset$output_to)
   for(t in uniqueTanks){
     if(t != "Tank_Discharge") {
       caseNameIn <- t
@@ -851,33 +849,32 @@ iBuildSystem2bWBAR <- function(){
   vec
 
   ##################### Build Pairs to share an NBS #############################
-  for (i in vec){
+  vecRow <- 1
+  while (vecRow < (length(vec))){
+    i <- vec[vecRow]
+    #browser("i")
     #choose a case
     #if value is less than X create a case for a single household
     #if value is less than X2 create a case for a family household
     #if value is less than x3 create a case for a shared household
 
-    #if i is odd then its time for a new output tank.
-
     #Select a variant at random
     n <- 1L
-    if(nExamples > 1) {n <- sample(1:nExamples)} else {n <- ""}
+    if(nExamples > 1) {n <- sample(1:nExamples,1)} else {n <- ""}
 
     if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single",n, WBAR)}
-    else if (i < (Single + Family)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
+    else if (i < (Single + FamilyP)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
     else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",n, WBAR)}
 
-
-
+    #if i is odd then its time for a new output tank.
     #set the output to previous tank if i is even.
-    if(i %% 2 == 0) {
-      caseNameOut <- paste0("Tank_Pair", i, WBAR)
+    if(vecRow %% 2 == 0) {
+      caseNameOut <- paste0("Tank_Pair", vecRow, WBAR)
       v <- i
     } else {
-      caseNameOut <- paste0("Tank_Pair", i-1, WBAR)
+      caseNameOut <- paste0("Tank_Pair", vecRow-1, WBAR)
       v <- i -1
     }
-
     new_row <- data.frame(
       casename      = caseIn,
       nbs_device_id = "",
@@ -892,6 +889,7 @@ iBuildSystem2bWBAR <- function(){
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
     #Next i
+    vecRow <- vecRow + 1
   }
 
   #browser("Append Case")

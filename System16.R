@@ -22,6 +22,73 @@ source("/home/rstudio/foobar/NICER/NICER_Main3.R")
 
 ############################## Report to Excel must be sourced first #############
 
+
+iStoreGraphs <- function(p){
+
+  library(ggplot2)
+  browser("store graph")
+  # Initialize empty list to store plots
+  if (!exists("plotList", envir = .GlobalEnv)) {
+    plotList <<- list()
+  }
+
+  # Append `p`
+  plotList[[length(plotList) + 1]] <<- p
+  # END store graphs
+}
+
+iPlotStoredGraphs <- function(){
+  if (!is.null(dev.list()["RStudioGD"])) dev.off(dev.list()["RStudioGD"])
+  library(ggplot2)
+
+  # Make sure plotList exists
+  if (exists("plotList", envir = .GlobalEnv) && length(plotList) > 0) {
+
+    # Extract titles (the part after the colon ":")
+    titles <- sapply(plotList, function(p) {
+      fullTitle <- p$labels$title
+      # Split at ":" and take the last part, trimmed
+      trimws(tail(strsplit(fullTitle, ":", fixed = TRUE)[[1]], 1))
+    })
+
+    uniqueTitles <- unique(titles)  # preserves first appearance order
+
+    # Compute YMax per title group
+    YMaxByTitle <- list()
+    for (t in uniqueTitles) {
+      plotsGroup <- plotList[titles == t]
+
+      # Max Y across all layers in all plots of this group
+      YMax <- max(sapply(plotsGroup, function(p) {
+        layers_data <- ggplot_build(p)$data
+        max(sapply(layers_data, function(layer) max(layer$y, na.rm = TRUE)), na.rm = TRUE)
+      }), na.rm = TRUE)
+
+      # Round up for nice tick marks
+      YMaxByTitle[[t]] <- ceiling(YMax / 10) * 10
+    }
+
+    # Optional: define number of ticks
+    nTicks <- 5
+
+    # Standardize Y axis per group and plot
+    for (t in uniqueTitles) {
+      plotsGroup <- plotList[titles == t]
+      YMax <- YMaxByTitle[[t]]
+      tickMarks <- seq(0, YMax, length.out = nTicks)
+
+      for (i in seq_along(plotsGroup)) {
+        p <- plotsGroup[[i]] + scale_y_continuous(limits = c(0, YMax), breaks = tickMarks)
+        print(p)
+      }
+    }
+
+  } else {
+    message("No plots found in plotList.")
+  }
+
+}
+
 iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
 
   #library(xlsx)
@@ -119,7 +186,7 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   msg <- "Output Exported to Excel"
   return(msg)} #End iReporttoExcel
 
-iReporttoGraph <- function(df) {
+iReporttoGraph <- function(df, usrSystemTbl) {
  browser("graph")
  #df <- na.omit(df)
   # Load necessary library
@@ -159,35 +226,63 @@ iReporttoGraph <- function(df) {
     row.names = NULL
   )
 
+  resultStr <- paste0(usrSystemTbl, ": Results")
+  print(resultStr)
   print(result)
 
   # -----------------------------
   # Step 4: Create separate bar graphs
   # -----------------------------
 
+  #Get the maxmimum value - Set in Enviroment so the same can be used for later plots.
+  if(!exists("YMaxWA",  envir = .GlobalEnv)){YMaxWA <- 0}
+  YMaxWA1 <<- max(result$Weighted_Avg, na.rm = TRUE)
+  if(YMaxWA < YMaxWA1){YMaxWA <<- YMaxWA1}
+  titleStr <- paste0(usrSystemTbl, ":", "Volume Weighted Average")
   # Weighted Average
   p <- ggplot(result, aes(x = Loading, y = Weighted_Avg)) +
     geom_col(fill = "steelblue") +
-    labs(title = "Weighted Average per Loading", x = "Loading", y = "Weighted Average") +
+    labs(title = titleStr, x = "Loading", y = "Weighted Average") +
     theme_minimal() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
+    coord_cartesian(ylim = c(0, YMaxWA))
   print(p)
+  iStoreGraphs(p)
+
   # Maximum Value
+  #Get the maxmimum value - Set in Enviroment so the same can be used for later plots.
+  if(!exists("YMaxMV",  envir = .GlobalEnv)){YMaxMV <- 0}
+  YMaxMV1 <<- max(result$Max_Value, na.rm = TRUE)
+  if(YMaxMV < YMaxMV1){YMaxMV <<- YMaxMV1}
+  titleStr <- paste0(usrSystemTbl, ":", "Maximum Value")
   p <- ggplot(result, aes(x = Loading, y = Max_Value)) +
     geom_col(fill = "darkorange") +
-    labs(title = "Maximum Value per Loading", x = "Loading", y = "Max Value") +
+    labs(title = titleStr, x = "Loading", y = "Max Value") +
     theme_minimal() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
+    coord_cartesian(ylim = c(0, YMaxMV))
   print(p)
+  iStoreGraphs(p)
   # Total Dry Weight
+  #Get the maxmimum value - Set in Enviroment so the same can be used for later plots.
+  if(!exists("YMaxDW",  envir = .GlobalEnv)){YMaxDW <- 0}
+  YMaxDW1 <<- max(result$total_dry_weight, na.rm = TRUE)
+  if(YMaxDW < YMaxDW1){YMaxDW <<- YMaxDW1}
+  titleStr <- paste0(usrSystemTbl, ":", "Total Dry Weight")
   p <- ggplot(result, aes(x = Loading, y = Total_Dry_Weight)) +
     geom_col(fill = "forestgreen") +
-    labs(title = "Total Dry Weight per Loading", x = "Loading", y = "Total Dry Weight") +
+    labs(title = titleStr, x = "Loading", y = "Total Dry Weight") +
     theme_minimal() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
+    coord_cartesian(ylim = c(0, YMaxDW))
   print(p)
+  iStoreGraphs(p)
 
+  ###### Extra Code to print plots on standard Y Axes
+  iPlotStoredGraphs()
 }
+
+
 
 ############################# END REPORTTO EXCEL #################################
 
@@ -216,14 +311,8 @@ IOSwitch <- 0 #0 for inlwo, 1 for outflow
 MixSwitch <- FALSE #True if the influent is to be mixed with any existing water FALSE if to go into new subtank.
 aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the system. #0 switches off code #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Hard Coded - To be controlled from setup.
 
-# Pre Allocation ################################################################
-# For unit testing
 
-#BiPRatioTable <- array(c(1:9),dim=c(5,4),dimnames= list(rnames, bipcnames)) #BiProductRatioTable
-#dfSystanksOld <- dfSysTanks
-
-
-#############################Functions Calls ######################################
+############################# Functions Calls ######################################
 
 System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   #Define Case Output Table
@@ -399,9 +488,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     #If the row is a case
 
 
-    if(grepl("Case", Systemdf$casename[systemdflooper], ignore.case = TRUE)) { # fixed=TRUE,
+    if(grepl("^Case", Systemdf$casename[systemdflooper], ignore.case = TRUE)) { # fixed=TRUE,
       #If there is a field in Systemdf called "periods" then use this to caclculate maximum time step.
-      #browser("CASE ")
+      #if(systemdflooper > 37) {browser("CASE ")}
       PeriodIndexSystemdf <- 0
       PeriodIndexSystemdf <- grep("Periods", colnames(Systemdf), ignore.case = TRUE)
 
@@ -446,7 +535,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       #if(grepl("Case", Systemdf$casename[systemdflooper] , fixed=TRUE)) {} else {
 
-      if(grepl("Tank", Systemdf$casename[systemdflooper] , ignore.case = TRUE)) {} else {#fixed=TRUE,
+      if(grepl("^Tank", Systemdf$casename[systemdflooper] , ignore.case = TRUE)) {} else {#fixed=TRUE,
 
         if(grepl("Report", Systemdf$casename[systemdflooper], ignore.case = TRUE)) {#fixed=TRUE,
 
@@ -457,7 +546,8 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           NBSRetentionTimeIndex <- grep("retention_time", colnames(Absdf), ignore.case = TRUE)
           NBSRowIndex <- which(Absdf$nbs_device_id == Systemdf$nbs_device_id[systemdflooper])
           warning(paste0("NBSRowIndex:", NBSRowIndex))
-          #if(NBSRowIndex == 76){
+          #if(NBSRowIndex == 76){8
+
             #browser("Abs Row Index")
           #}
           if(length(NBSRowIndex) == 0){
@@ -600,9 +690,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     systemTypeIndex <- grep("^casename$", colnames(Systemdf), ignore.case = TRUE)
     sysRowName <- iSysRow[systemTypeIndex]
     testforCase <- grepl("^Case$", iSysRow[systemTypeIndex], ignore.case = TRUE)
-     #if(sysRowInt == 5) {
-    #   browser("system table row")
-    # }
 
     ############################################################################
     #                   XPL - RESET BETWEEN NBS                                #
@@ -619,11 +706,11 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       ##############################################################################
       #    ADD GEO CASES TO loaddf here ############################################
       ##############################################################################
-      #browser("geo fields")
+
       if (grepl("_GEO$", sysRowName, ignore.case = TRUE)) {
         #browser("geo cases 1")
       glistCount = 1
-      #browser("geo fields")
+
       while (glistCount <= length(geoColList)) {
         geoColName <- paste0("\\<",geoColList[glistCount][[1]],"\\>")
         #browser("geoCase")
@@ -637,10 +724,8 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
        y <- x
        glistCount =  glistCount + 1
       }
-       #browser("temp1")
-       rownames(loaddf)[lastrow]  <- sysRowName
 
-      #browser("temp2")
+       rownames(loaddf)[lastrow]  <- sysRowName
 
       ###########     ADD VALUES TO THE GEOCASE ############
 
@@ -649,7 +734,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       while (glistCount <= length(geoColList)) {
         #browser("geo cases 2")
         geoColName <- paste0("\\<",geoColList[glistCount][[1]],"\\>")
-        #browser("geoCase")
+
         loadColIndex <- grep(geoColName, colnames(loaddf), ignore.case = TRUE)
         SystemColIndex <- grep(geoColName, colnames(Systemdf), ignore.case = TRUE)
 
@@ -665,8 +750,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       }
       ######  END ADD GEO_CASES
 
-
-
       x <- 1
       # IF the  row is a case,
       # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
@@ -676,7 +759,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #browser("CaseEnum1")
       if(length(CaseEnum)< 1){
         CaseEnum <- -1
-        #browser("CaseEnum")
+        browser("CaseEnum")
       }
 
       PeriodIndexSystemdf <- 0
@@ -716,10 +799,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #browser("NO CASE")
         }
 
-          #browser("NO CASE")
-
-
-
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf)
         #browser("CaseOut")
         dfSysTanks <- CaseOut
@@ -732,11 +811,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #Remainder <- -1
         FirstPass <- 0
 
-
-
-
         #CaseOutPut [CaseEnum, 5] <- CaseEnum
-
 
         FirstPass <- 1
         TimeStep = TimeStep + 1
@@ -744,13 +819,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #To reset device state use a new CASE.
 
       }
-
-
-      #MIX in any prior overflow up to capacity of the new NBS.
-      #from the CaseLoop
-
-      #run the new case
-      # From the Time step loop
 
       #Out put from the NBSDevice is MIXED into the tank in THE APPROPRIATE TIME UNIT
 
@@ -781,6 +849,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         targetTankName <- Systemdf[sysRowIndex, NBSDeviceNameIndex]
         print("!!!!!!!!!!!!!!!! targetTankName System 16 line 698 !!!!!!!!!!!!!!!!")
         print(targetTankName)
+        #if(targetTankName == "Tank_Pair48_worst") {browser("target Tank")}
         # factor in link time between tanks
 
         linkTimeIndex <- grep("^link_time$", colnames(Systemdf), ignore.case = TRUE)
@@ -819,7 +888,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         if(temp == "Case_Geo") {
           #browser("test")
         }
-        #SystemdfDeviceNameIndex <-  which(Systemdf$casename == NBSDeviceName)
+
         SystemdfDeviceNameIndex <- which(grepl(NBSDeviceName, Systemdf$casename, ignore.case = TRUE, fixed = TRUE))[1]
         if(length(SystemdfDeviceNameIndex) > 1){SystemdfDeviceNameIndex <- SystemdfDeviceNameIndex[1]}
         NBSDeviceName <- Systemdf$nbs_device_id[SystemdfDeviceNameIndex]
@@ -836,11 +905,11 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         CaseTankColIndex <- grep("^TankCol$", colnames(dfSysTanks), ignore.case = TRUE)
         CaseTank = subset(dfSysTanks, TankCol == sysRowName)
         SysTankCaseIndex <- which(dfSysTanks$TankCol == sysRowName)
-
+        if(length(SysTankCaseIndex) < 1){ browser("No Case Tank")}
         #Get the loadings
         CaseLoad <- CaseTank['loadArray'][1,1]
 
-###################################### PRINT TANK VARS FOR PL DEBUG
+        ############################### PRINT TANK VARS FOR PL DEBUG
         #browser("Print Case Load Now")
         #print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!sysRowName:!!!!!!!!!!!!!!!!!!!!!")
         #print(sysRowName)
@@ -848,10 +917,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         #print(SysTankCaseIndex)
         #print("!!!!!!!!!!!!!!!!!!!!!!!!!!!CaseLoad Array!!!!!!!!!!!!!!!!!!!!!!")
         #print(CaseLoad)
-
-
-
-
+        ############################### END VARS FOR PL DEBUG
 
         # #Get the NBS Device
         # #browser(text = "Get NBS Device for Tank")
@@ -860,9 +926,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         # ##NBSDevice = subset(Absdf, nbs_device_id == NBSDeviceName) #Subset the NBSDevdf to only the NBS Device tp be used.
         # NBSDeviceIndex <- which(Absdf$nbs_device_id == NBSDeviceName)
 
-        NBSDeviceOutputTo <- Systemdf$overflow[SystemdfDeviceNameIndex ]  #RULE NBS MUST be the next row to the input Tank. Overflow must be the next row to its own NBS.
+        NBSDeviceOutputTo <- Systemdf$overflow[SystemdfDeviceNameIndex ]  #RULE NBS MUST be the next row to the input Tank.
         NBSSystemdfIndex <- sysRowInt+1
-        #if(NBSSystemdfIndex == 179){browser()}
+
         TimeStop <- TimeStart + NumberofPeriodsloaddf
         TimeStep <- 1
 
@@ -911,11 +977,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           #if(TimeStep == 4){browser("TimeStep")}
         }
 
-        #if(temp == "Physical_Filtration_Coconut") {
-        #  browser("device name")
-        #}
-        # Write the treated water into the OUTPUT tank of the NBS
-        #browser("retention time")
         NBSRetentionFldIndex <- grep("^retention_time$", colnames(Absdf), ignore.case = TRUE)
 
         NBSRetentionTime <- as.numeric(Absdf[NBSDeviceIndex, NBSRetentionFldIndex])
@@ -945,8 +1006,9 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
         #GET THE OUTPUT TANK FROM THE NEXT ROW
         tankName <- Systemdf$output_to[sysRowInt+1]
-        print("!!!!!!!!!!!!!!!! Systemdf$output_to[tankNameIndex] System16 line 855 !!!!!!!!!!!!!!!!")
+        print("!!!!!!!!!!!!!!!! System16 line 855 !!!!!!!!!!!!!!!!")
         print(tankName )
+
         tankReport <<- tankName
         dfSysTanksNBSOUT <- iTank(tankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
         dfSysTanks <- dfSysTanksNBSOUT
@@ -1043,10 +1105,10 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       x <- x[[1]]
 
       df <- as.data.frame(x)
-      view(df)
       df <- as.data.frame(x[1:9,])
-      view(df)
-      iReporttoGraph(df)
+      df.output.per.time.step <- df
+      view(df.output.per.time.step)
+      iReporttoGraph(df, usrSystemTbl)
 
       ################ END GRAPH RESULTS ############################################
 
@@ -1161,9 +1223,6 @@ return(msg)
 ######################  Functions #################################################
 
 #System16.R.SystemRun()  # For calling function from source Excel #
-
-
-
 
   #END of functions
 

@@ -484,6 +484,7 @@ iUpploadTabletoDb <- function(tableName, dataFrame) {
 
 ###################################### NBS SYSTEM BUILDING CODE #################
 
+#Create a set of compound cases, store in newSystemStart dataframe
 iBuildSystem0WBAR <- function(){
   ######################### DESCRIPTION #######################################
   ################# Creates 100 houses for three different types of household
@@ -571,10 +572,7 @@ iBuildSystem0WBAR <- function(){
 
 
 } #END System0 Creates a system without NBS
-
-
-
-
+#Create a set of compound cases, store in newSystemStart dataframe
 iBuildSystem0_Start_WBAR <- function(){
   ######################### DESCRIPTION #######################################
   ## Adds Cases only
@@ -651,6 +649,8 @@ iBuildSystem0_Start_WBAR <- function(){
   newSystemStart <<- newSystemStart
 
 } # System0Start Creates a system without NBS or reporting
+
+#Add reporting without NBS treatment
 iBuildSystem0_End_WBAR<- function(){
   new_system <<- newSystemStart
   #browser("")
@@ -685,7 +685,7 @@ iBuildSystem0_End_WBAR<- function(){
   view(new_system)
 } # Adds reporting
 
-
+#Add altnernative treatment Networks
 ibuildSystem01_End_WBAR <- function(){
   ######################### DESCRIPTION #######################################
   ## Adds an NBS per house
@@ -736,104 +736,55 @@ ibuildSystem01_End_WBAR <- function(){
   iUpploadTabletoDb(tableName, new_system)
   view(new_system)
 
-} #END System0End Adds NBS per house and reporting
-
-iBuildSystem2aWBAR <- function(){
+}      #System0End Adds NBS per house and reporting
+iBuildSystem02aWBAR_End_WBAR <- function(){
 
   ######################### DESCRIPTION #######################################
-  ################# Creates 100 houses for three different types of household
-  ## Type of house hold affects the basedload and the pattern of showers
-  ## and laundry runs.
-  ## WBAR sets Worst Best Average or Random for all elements, so each additional
-  ## element has a random compondent if this selected.
-  ## Each type of house is identical to the others in its type class
-  ## Each NBS is the same type, but performance per house may vary if _Rand set.
-  ##
-  ## Pairs of houses feed into 1 NBS, oveflow is direct to discharge.
-  ## Sets of four NBS feed into 2nd NBS, overlow is direct to discharge.
+  ## Pairs of houses feed into 1 NBS, overflow is direct to discharge.
+  ## Sets of Pairs of 1st level NBS feed into 2nd level NBS, overflow is direct to discharge.
   #############################################################################
   #############################################################################
-  #browser("iBuildSystem2aWBAR")
-  #set if worst, best, avrg or rand case
-  WBAR <<- "_worst"
-  #browser("demo2")
-  #Create a blank system
-  iNewSystem()
-  #Create a blank system
-  iNewSystem()
-  nExamples <<- 2  #The number of variants of a specific household type to create
 
-  #Create Household Tanks
-  iHousehold_Single_7Day(nExamples)
-  iHousehold_family_7Day(nExamples)
-  iHousehold_shared4_7Day(nExamples)
-
-
-  #Calc number of each type of household
-  #browser("test")
-  N <- 100 # number of people
-  Single <- 50 # number of single people
-  Shared <- 25 # number of people in shared house of 4
-  Family <- 25 # number of people in family of 4
-
-  FamilyP <- round(Family / 4)
-  SharedP <- round(Shared / 4)
-
-  tHouse <- sum(Single, FamilyP, SharedP)
-
-  #binary switch for output tank
-  outTank <- 1
-
-  #Create vector of random vals without replacement
-  vec <- sample(0:tHouse, tHouse, replace = FALSE)
-  vec
-
+  new_system <<- newSystemStart
   ##################### Build Pairs to share an NBS #############################
-  vecRow <- 1
-  while (vecRow < (length(vec))){
-    i <- vec[vecRow]
-    #browser("i")
-    #choose a case
-    #if value is less than X create a case for a single household
-    #if value is less than X2 create a case for a family household
-    #if value is less than x3 create a case for a shared household
 
-    #Select a variant at random
-    n <- 1L
-    if(nExamples > 1) {n <- sample(1:nExamples,1)} else {n <- ""}
-
-    if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single",n, WBAR)}
-    else if (i < (Single + FamilyP)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
-    else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",n, WBAR)}
-
-    #if i is odd then its time for a new output tank.
-    #set the output to previous tank if i is even.
-    if(vecRow %% 2 == 0) {
-      caseNameOut <- paste0("Tank_Pair", vecRow, WBAR)
-      v <- i
-    } else {
-      caseNameOut <- paste0("Tank_Pair", vecRow-1, WBAR)
-      v <- i -1
-    }
-    new_row <- data.frame(
-      casename      = caseIn,
-      nbs_device_id = "",
-      time_start    = "1",#v,
-      end_time      = "8",#v,
-      link_time     = 0,
-      output_to     = caseNameOut,
-      overflow     = "",
-      stringsAsFactors = FALSE
-    )
-
-    # Append the Case row to the new system
-    new_system <<- rbind(new_system, new_row)
-    #Next i
-    vecRow <- vecRow + 1
-  }
+  df <- new_system
+  df_subset <- df[grepl("Tank_Case_Domestic", df$output_to), ]
+  uniqueTanks <- unique(df_subset$output_to)
 
   #browser("Append Case")
-  #Now, for each unique tank, put it into an NBS
+  #Now, for each unique tank, put it into a PAIRED Tank
+  x <- 1
+  for(t in uniqueTanks){
+    if(t != "Tank_Discharge") {
+
+      #if i is odd then its time for a new output tank.
+      #set the output to previous tank if i is even.
+      if(x %% 2 == 0) {
+        caseNameOut <- paste0("Tank_Pair", x, WBAR)
+      } else {
+        caseNameOut <- paste0("Tank_Pair", x-1, WBAR)
+      }
+      x <- x + 1
+      caseIn <- t
+      new_row <- data.frame(
+        casename      = caseIn,
+        nbs_device_id = "",
+        time_start    = "1",#v,
+        end_time      = "8",#v,
+        link_time     = 0,
+        output_to     = caseNameOut,
+        overflow     = "",
+        stringsAsFactors = FALSE
+      )
+
+      # Append the Case row to the new system
+      new_system <<- rbind(new_system, new_row)
+      #Next t
+    }
+  }
+
+## Put each tank pair into an NBS
   df <- new_system
   df_subset <- df[grepl("Pair", df$output_to), ]
   uniqueTanks <- unique(df_subset$output_to)
@@ -846,6 +797,7 @@ iBuildSystem2aWBAR <- function(){
       iAddNBS(rowInput = t, nbsName,caseNameOut , NBSID = "LGW1", overflowTank)
     }
   }
+
 
 
   #Now filter to only rows with LommaGW1 as casename.
@@ -930,102 +882,56 @@ iBuildSystem2aWBAR <- function(){
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
   }
+
   #report to Console
   iAddReportingforSystem1_2()
-  tableName <- "demo_system2a"
+  tableName <- "demo_system02a"
   iUpploadTabletoDb(tableName, new_system)
+  view(new_system)
 } #System0End Adds Paired NBS as per 2a and reporting
-iBuildSystem2bWBAR <- function(){
+iBuildSystem02bWBAR_End_WBAR <- function(){
   ######################### DESCRIPTION #######################################
-  ################# Creates 100 houses for three different types of household
-  ## Type of house hold affects the basedload and the pattern of showers
-  ## and laundry runs.
-  ## WBAR sets Worst Best Average or Random for all elements, so each additional
-  ## element has a random compondent if this selected.
-  ## Each type of house is identical to the others in its type class
-  ## Each NBS is the same type, but performance per house may vary if _Rand set.
-  ##
   ## Pairs of houses feed into 1 NBS, oveflow is direct into 2nd NBS.
   ## Sets of four NBS feed into 2nd NBS, overlow is direct to discharge.
   #############################################################################
   #############################################################################
-  #set if worst, best, avrg or rand case
-  WBAR <<- "_worst"
-  #browser("demo2")
-  #Create a blank system
-  iNewSystem()
+  new_system <<- newSystemStart
+  ##################### Build Pairs to share an NBS ###########################
 
-  #Create a blank system
-  iNewSystem()
-  nExamples <<- 2  #The number of variants of a specific household type to create
+  df <- new_system
+  df_subset <- df[grepl("Tank_Case_Domestic", df$output_to), ]
+  uniqueTanks <- unique(df_subset$output_to)
 
-  #Create Household Tanks
-  iHousehold_Single_7Day(nExamples)
-  iHousehold_family_7Day(nExamples)
-  iHousehold_shared4_7Day(nExamples)
+  #browser("Append Case")
+  #Now, for each unique tank, put it into a PAIRED Tank
+  x <- 1
+  for(t in uniqueTanks){
+    if(t != "Tank_Discharge") {
 
+      #if i is odd then its time for a new output tank.
+      #set the output to previous tank if i is even.
+      if(x %% 2 == 0) {
+        caseNameOut <- paste0("Tank_Pair", x, WBAR)
+      } else {
+        caseNameOut <- paste0("Tank_Pair", x-1, WBAR)
+      }
+      x <- x + 1
+      caseIn <- t
+      new_row <- data.frame(
+        casename      = caseIn,
+        nbs_device_id = "",
+        time_start    = "1",#v,
+        end_time      = "8",#v,
+        link_time     = 0,
+        output_to     = caseNameOut,
+        overflow     = "",
+        stringsAsFactors = FALSE
+      )
 
-  #Calc number of each type of household
-  #browser("test")
-  N <- 100 # number of people
-  Single <- 50 # number of single people
-  Shared <- 25 # number of people in shared house of 4
-  Family <- 25 # number of people in family of 4
-
-  FamilyP <- round(Family / 4)
-  SharedP <- round(Shared / 4)
-
-  tHouse <- sum(Single, FamilyP, SharedP)
-
-  #binary switch for output tank
-  outTank <- 1
-
-  #Create vector of random vals without replacement
-  vec <- sample(0:tHouse, tHouse, replace = FALSE)
-  vec
-
-  ##################### Build Pairs to share an NBS #############################
-  vecRow <- 1
-  while (vecRow < (length(vec))){
-    i <- vec[vecRow]
-    #browser("i")
-    #choose a case
-    #if value is less than X create a case for a single household
-    #if value is less than X2 create a case for a family household
-    #if value is less than x3 create a case for a shared household
-
-    #Select a variant at random
-    n <- 1L
-    if(nExamples > 1) {n <- sample(1:nExamples,1)} else {n <- ""}
-
-    if (i < Single) {caseIn <- paste0("Tank_Case_Domestic_UK_Single",n, WBAR)}
-    else if (i < (Single + FamilyP)) {caseIn <- paste0("Tank_Case_Domestic_UK_family4",n, WBAR)}
-    else {caseIn <- paste0("Tank_Case_Domestic_UK_Shared4",n, WBAR)}
-
-    #if i is odd then its time for a new output tank.
-    #set the output to previous tank if i is even.
-    if(vecRow %% 2 == 0) {
-      caseNameOut <- paste0("Tank_Pair", vecRow, WBAR)
-      v <- i
-    } else {
-      caseNameOut <- paste0("Tank_Pair", vecRow-1, WBAR)
-      v <- i -1
+      # Append the Case row to the new system
+      new_system <<- rbind(new_system, new_row)
+      #Next t
     }
-    new_row <- data.frame(
-      casename      = caseIn,
-      nbs_device_id = "",
-      time_start    = "1",#v,
-      end_time      = "8",#v,
-      link_time     = 0,
-      output_to     = caseNameOut,
-      overflow     = "",
-      stringsAsFactors = FALSE
-    )
-
-    # Append the Case row to the new system
-    new_system <<- rbind(new_system, new_row)
-    #Next i
-    vecRow <- vecRow + 1
   }
 
   #browser("Append Case")
@@ -1051,17 +957,11 @@ iBuildSystem2bWBAR <- function(){
       iAddNBS(rowInput = caseNameOut,nbsName,caseNameIn, NBSID = "LGW1", overflowTank)
     }
   }
-
-
-  ##################################### END Paired Tanks to NBS 1 ###################
-
   ###############################################################################
   #         THIS CODE LINKS THE OVERFLOW FROM THE FIRST NBS TO THE COMMON SECOND NBS
   #         BY DIRECTING IT INTO THE SAME TANK AS THE TREATED WATER FROM EACH NBS
   #         SO IF YOU WANTED TO GET OUTPUT ON THE EFFECTIVENESS OF THE FIRST ROW OF NBS
   #         THAT WOULD NEED TO BE DONE BEFORE THIS PROCESS
-  #
-  #         NOTE THAT THIS COULD HAVE BEEN DONE BY iAddNBS INSTEAD
   ################################################################################
 
   # get the rows to change.
@@ -1093,6 +993,9 @@ iBuildSystem2bWBAR <- function(){
   ########################### END link overflow to next NBS ######################
   ################################################################################
 
+  ########################### END link overflow to next NBS ######################
+  ################################################################################
+
   #Now filter to only rows with LommaGW1 as casename.
   #Create a vector with every tank from Output
   ##################### Build pairs to share an NBS #############################
@@ -1103,12 +1006,10 @@ iBuildSystem2bWBAR <- function(){
   #put each into a new tank 2 at a time.
   #put each new tank into a new Green Wall
 
-  #browser("4th")
+  browser("4th")
   x <- nrow(df_subset2)
   caseNameOut <- paste0(df_subset2$output_to[1], "4th",WBAR)
   for (v in 1:x){
-
-
     #browser("4th to LommaGW1")
     caseIn <- df_subset2$output_to[v]
     new_row <- data.frame(
@@ -1180,12 +1081,13 @@ iBuildSystem2bWBAR <- function(){
 
   #report to Console
   iAddReportingforSystem1_2()
-  tableName <- "demo_system2b"
+  tableName <- "demo_system20b"
   iUpploadTabletoDb(tableName, new_system)
   view(new_system)
 } #System0End Adds Paired NBS as per 2b reporting
 
 
+#Altnernative Complete Systems (new Cases and pairings for each generated system)
 ibuildSystem1WBAR <- function(){
   ######################### DESCRIPTION #######################################
   ################# Creates 100 houses for three different types of household
@@ -1305,7 +1207,6 @@ ibuildSystem1WBAR <- function(){
   view(new_system)
 
 } #SIMPLE 1:1 house:NBS. fixed timing per type.
-
 iBuildSystem2aWBAR <- function(){
 
   ######################### DESCRIPTION #######################################
@@ -1503,7 +1404,6 @@ uniqueTanks <- unique(df_subset$output_to)
   tableName <- "demo_system2a"
   iUpploadTabletoDb(tableName, new_system)
 } #2:1+4:1 house:NBS. fixed timing, per type
-
 iBuildSystem2bWBAR <- function(){
   ######################### DESCRIPTION #######################################
   ################# Creates 100 houses for three different types of household
@@ -1693,7 +1593,7 @@ iBuildSystem2bWBAR <- function(){
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
     #browser("4th")
-    #set new output tank for every 4th tank.
+    #set new output tank for every 2nd tank.
     if(v %% 2 == 0) {
       #rowInput <- df_subset$output_to[v]
       iAddNBS(rowInput = caseNameOut,nbsName ="LommaGW6",caseNameOut, NBSID = "LGW6", overflowTank = "Tank_Discharge")
@@ -1708,7 +1608,7 @@ iBuildSystem2bWBAR <- function(){
 
   #browser("remainder")
   #Create one final NBS for any remaining Cases not in set of 2
-  if(v %% 4 == 0) {
+  if(v %% 2 == 0) {
     dummy <- 1
   }else {
     #caseNameOut <- paste0(df_subset2$output_to[v], "4th",WBAR)

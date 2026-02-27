@@ -17,7 +17,6 @@ if (exists("Systemdf", inherits = TRUE)) {
   Systemdf <- 9999
 }
 
-#TEST
 
 ############  DEPENDENCIES ######################################################
 
@@ -98,16 +97,6 @@ if(pckgTest == ""){
   library(sn)
 }
 
-
-#pckgTest <- 0
-#pckgTest <- system.file(package='stats')
-#if(pckgTest == ""){
-#  install.packages("stats")
-#  library(Lm)
-#} else {
-#  library(Lm)
-#}
-
 pckgTest <- 0
 pckgTest <- system.file(package='readxl')
 if(pckgTest == ""){
@@ -161,8 +150,8 @@ warning("Packages Checked")
 #
 #
 #
-# Absdf <- as.data.frame(NBSDevExcelDevices)
-# loaddf <- as.data.frame(NBSDevExcelloadings)
+## Absdf <- as.data.frame(NBSDevExcelDevices)
+## loaddf <- as.data.frame(NBSDevExcelloadings)
 
 
 #SystemTableExcel <- read_xlsx("~/foobar/NICERExcel.xlsx", "system_Case1_5_hf1to4_97")
@@ -211,19 +200,21 @@ warning("Packages Checked")
 
 
 #browser("test")
+
 #### DEFAULT EXCEL FILE PATH #####################################################
-#excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
+
+##excelFilePath <- "~/foobar/NICERExcel_Demo.xlsx"
 excelFilePath <- "/home/rstudio/foobar/Results/NICER_Output.xlsx"
 
 ####################### CONNECT TO DATA BSED AND READ IN TABLES ##################
 
-#Default CSV file path
+##Default CSV file path
 csvFilePath <- "/home/rstudio/foobar/Results/NICER_Output.csv"
 
-# Connect to the database
+## Connect to the database
 con <- DBI::dbConnect(drv = RPostgres::Postgres(),dbname = "NICER",  host = "db", user = "nice", password = "pass", port = 5432)
 warning("Database Connected")
-
+##sytem_small2 check
 Systemdf <- DBI::dbReadTable(con,'system_small2', Systemdf, row.names=FALSE)
 drop <- c('row_names')
 Systemdf = Systemdf[,!(names(Systemdf) %in% drop)]

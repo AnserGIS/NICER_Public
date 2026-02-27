@@ -1,10 +1,9 @@
 ############################################################################
 ############################################################################
+### LoadingsDemoWbar.R builds NBS System tables programatically          ###
 ###                                                                      ###
-### LoadingsDemoWbar.R builds an NBS System tables programatically       ###
-###                                                                      ###
-### EXAMPLE CODE. Uses RStudio Environment  variables and hard coded     ###
-### variables!                                                           ###
+### EXAMPLE CODE!!Uses RStudio Environment  variables an  hard coded     ###
+### variables! (i.e. as if commands entered via console)                 ###
 ############################################################################
 ############################################################################
 iNewSystem <- function(){
@@ -32,9 +31,9 @@ iNewSystem <- function(){
   new_system <<- rbind(new_system, new_row)
   return(new_system)
 
-}
+} #Creates a blank system template
 
-############### SET BASIC LOADING PATTERN FOR DIFFERENT TYPES OF HOUSE
+############### SET BASIC LOADING PATTERN FOR DIFFERENT TYPES OF HOUSE ###########
 
 iHousehold_Single_7Day <- function(nExamples) {
 
@@ -44,7 +43,7 @@ iHousehold_Single_7Day <- function(nExamples) {
 
   # Check if the row already exists in loaddf
   if (!case_name_to_add %in% loaddf$casename) {
-    #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!
 
       #browser("add case")
       #Copy the Case for the baseload
@@ -87,7 +86,6 @@ iHousehold_Single_7Day <- function(nExamples) {
         caseNameOut <- paste0("Tank_", caseNameIn,"_Single",n, WBAR)
       }
 
-      #### caseNameOut <- paste0("Tank_", caseNameIn,"_Single", n, WBAR)
       new_row <- data.frame(
         casename      = caseNameIn,
         nbs_device_id = "",
@@ -102,13 +100,13 @@ iHousehold_Single_7Day <- function(nExamples) {
       # Append the Case row to the new system
       new_system <<- rbind(new_system, new_row)
       if(is.numeric(n)){n <- n+1}
-      #browser("newrow")
+
       #Add Showers
       MaxDays <- 8
       MinDays <- 1
       MaxShowersTaken <- 5
       iHousehold_AddShower(MaxDays,MinDays,MaxShowersTaken,caseNameOut)
-      #browser("after shower")
+
       # Add Laundry
       MaxDays <- 8
       MinDays <- 1
@@ -127,7 +125,7 @@ iHousehold_family_7Day <- function(nExamples) {
   # Check if the row already exists in loaddf
   if (!case_name_to_add %in% loaddf$casename) {
     # Append new_case to loaddf
-    #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!!!
 
     #Copy the Case for the baseload
     new_case <- loaddf["Case_Domestic_UK", , drop = FALSE]
@@ -147,7 +145,7 @@ iHousehold_family_7Day <- function(nExamples) {
 
 
 
-    ## !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    ## !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
   } else {
     message("Row already exists, not appending.")
@@ -159,7 +157,6 @@ iHousehold_family_7Day <- function(nExamples) {
   #browser("n examples")
   n <- 1L
 
-  #browser("n examples")
   while (n <= nExamples) {
 
     #create a new Case row
@@ -205,7 +202,7 @@ iHousehold_shared4_7Day <- function(nExamples) {
   # Check if the row already exists in loaddf
   if (!case_name_to_add %in% loaddf$casename) {
     # Append new_case to loaddf
-    #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    #!!!!!!!!!!!!!!!!!! ONLY DO THIS IF THE CASE DOES NOT EXIST !!!!!!!!!!!!!!!!!!!!
 
     #Copy the Case for the baseload
     new_case <- loaddf["Case_Domestic_UK", , drop = FALSE]
@@ -225,9 +222,6 @@ iHousehold_shared4_7Day <- function(nExamples) {
     loaddf["Case_Domestic_UK_Shared4", "BookEndRef"] <<- "Case_Domestic_UK_Shared4"
 
 
-
-    ## !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
   } else {
     message("Row already exists, not appending.")
   }
@@ -239,7 +233,7 @@ iHousehold_shared4_7Day <- function(nExamples) {
   #browser("n examples")
   n <- 1L
   #browser("n examples shared 4")
-  #browser("n examples")
+
   while (n <= nExamples){
 
     #create a new Case row
@@ -289,7 +283,8 @@ iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
   #MaxShowersTaken <- 7
 
   # Create a vector of unique random draw from week days
-  #rowser()
+  #browser()
+
   #set.seed(123)  # optional, for reproducibility
   vec <- sample(MinDays:MaxDays, MaxShowersTaken, replace = FALSE)
   vec
@@ -298,7 +293,7 @@ iHousehold_AddShower <- function(MaxDays,MinDays,MaxShowersTaken,caseNameOut) {
   for (v in vec) {
 
     #create a new Case row
-#testx <- paste0("Case_BathOrShower_Vol_Denmark_",v)
+
     new_row <- data.frame(
       casename      = "Case_BathOrShower_Vol_Denmark",
       nbs_device_id = "",
@@ -595,10 +590,10 @@ iBuildSystem0_Start_WBAR <- function(){
 
   #Calc number of each type of household
   #browser("test")
-  N <- 100 # number of people
-  Single <- 50 # number of single people
-  Shared <- 25 # number of people in shared house of 4
-  Family <- 25 # number of people in family of 4
+  N <- 100
+  Single <- 50 # number of single households
+  Shared <- 25 # number of shared households of 4
+  Family <- 25 # number of families of 4
 
   FamilyP <- round(Family / 4)
   SharedP <- round(Shared / 4)
@@ -638,7 +633,6 @@ iBuildSystem0_Start_WBAR <- function(){
       time_start    = "1",
       end_time      = "8",
       link_time     = 0,
-      #output_to     = caseNameOut,
       output_to     = caseNameOut,
       overflow     = "",
       stringsAsFactors = FALSE
@@ -710,7 +704,7 @@ ibuildSystem01_End_WBAR <- function(){
   ####################### Put all results from LGW1 into Discharge Tank
 
   grepStr <- paste0(WBAR,"LommaGW1")
-  #df_subset3 <<- new_system[grepl("worst4th_worst_LGW1_worst", new_system$output_to), ]
+
   df_subset3 <<- new_system[grepl(grepStr, new_system$output_to), ]
   x <- nrow(df_subset3)
   for (v in 1:x){
@@ -719,8 +713,8 @@ ibuildSystem01_End_WBAR <- function(){
     new_row <- data.frame(
       casename      = caseIn,
       nbs_device_id = "",
-      time_start    = "",#v,
-      end_time      = "",#v,
+      time_start    = "",
+      end_time      = "",
       link_time     = 0,
       output_to     = "Tank_Discharge",
       overflow     = "",
@@ -770,8 +764,8 @@ iBuildSystem02aWBAR_End_WBAR <- function(){
       new_row <- data.frame(
         casename      = caseIn,
         nbs_device_id = "",
-        time_start    = "1",#v,
-        end_time      = "8",#v,
+        time_start    = "1",
+        end_time      = "8",
         link_time     = 0,
         output_to     = caseNameOut,
         overflow     = "",
@@ -802,14 +796,10 @@ iBuildSystem02aWBAR_End_WBAR <- function(){
 
   #Now filter to only rows with LommaGW1 as casename.
   #Create a vector with every tank from Output
-  ##################### Build 5s to share an NB #############################
+  ##################### Build Pairs to share an NBS #############################
   grepString <- paste0(WBAR, nbsName) #eg worstLommaGW1
   df_subset2 <<- new_system[grepl(grepString , new_system$output_to), ]
 
-  #subnewSys <<- new_system[new_system$output_to == "LommaGW1", ]
-  #subSysUnique <<- subnewSys[!duplicated(subnewSys$output_to), ]
-
-  #put each into a new tank 5 at a time.
   #put each new tank into a new Green Wall
 
   #browser("4th")
@@ -832,7 +822,7 @@ iBuildSystem02aWBAR_End_WBAR <- function(){
     )
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
-    #
+
     #set new output tank for every 4th tank.
     if(v %% 2 == 0) {
       rowInput <- df_subset$output_to[v]
@@ -854,16 +844,9 @@ iBuildSystem02aWBAR_End_WBAR <- function(){
 
   }
 
-  #Get all the tanks with "4th" in their name
-  #subnewSys <<- new_system[new_system$casename == "4th", ]
-  #x <- nrow(subnewSys)
-  #for (v in 1:x){
-
-  #}
-  #browser("subset 3")
   #Put final effluent into discharge tank
   grepStr <- paste0("4th",WBAR,nbsName) #e.g. 4th_worstLommaGW1
-  #df_subset3 <<- new_system[grepl("worst4th_worst_LGW1_worst", new_system$output_to), ]
+
   df_subset3 <<- new_system[grepl(grepStr, new_system$output_to), ]
   x <- nrow(df_subset3)
   for (v in 1:x){
@@ -920,8 +903,8 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
       new_row <- data.frame(
         casename      = caseIn,
         nbs_device_id = "",
-        time_start    = "1",#v,
-        end_time      = "8",#v,
+        time_start    = "1",
+        end_time      = "8",
         link_time     = 0,
         output_to     = caseNameOut,
         overflow     = "",
@@ -947,10 +930,195 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
       #if(t == "Tank_Pair54_worst"){browser("stop")}
       caseNameOut <- paste0(t)
 
+      # put the effluent into the NBS
+
+      caseNameIn <- t
+      nbsName<- paste0("LommaGW1")
+      overflowTank <- paste0(caseNameIn, "_of")
+      iAddNBS(rowInput = caseNameOut,nbsName,caseNameIn, NBSID = "LGW1", overflowTank)
+    }
+  }
+  ###############################################################################
+  #         THIS CODE LINKS THE OVERFLOW FROM THE FIRST NBS TO THE COMMON SECOND NBS
+  #         BY DIRECTING IT INTO THE SAME TANK AS THE TREATED WATER FROM EACH NBS
+  #         SO IF YOU WANTED TO GET OUTPUT ON THE EFFECTIVENESS OF THE FIRST ROW OF NBS
+  #         THAT WOULD NEED TO BE DONE BEFORE THIS PROCESS
+  ################################################################################
+
+  # get the rows to change.
+  nbsRows <- which(new_system$nbs_device_id == "LGW1")
+  #browser("overflow")
+  df_subset2 <<- new_system[grepl("LGW1" , new_system$nbs_device_id), ]
+  # mix overflow with the effluent of the NBS.  IMPORTANT: overflow will be at the orginal time step
+  # effluent may be delayed by the retention time. So overflow may meet treated effluent from an earlier time step.
+
+  for (rowIn in 1:(length(nbsRows))){
+
+    #browser("4th to LommaGW1")
+    caseIn <- df_subset2$overflow[rowIn]
+    new_row <- data.frame(
+      casename      = caseIn,
+      nbs_device_id = "",
+      time_start    = "1",
+      end_time      = "8",
+      link_time     = 0,
+      output_to     = df_subset2$output_to[rowIn],
+      overflow     = "",
+      stringsAsFactors = FALSE
+    )
+    #browser("overflow into effluent")
+    # Append the Case row to the new system
+    new_system <<- rbind(new_system, new_row)
+  }
+
+  ########################### END link overflow to next NBS ######################
+  ################################################################################
+
+  #Now filter to only rows with LommaGW1 as casename.
+
+  #Create a vector with every tank from Output
+  ##################### Build pairs to share an NBS #############################
+  grepString <- paste0("_worstLommaGW1") #eg worst4th_worstLommaGW6
+  df_subset2 <- new_system[match(unique(new_system$output_to[grepl(grepString, new_system$output_to)]),
+                                 new_system$output_to), ]
+
+  #put each new tank into a new Green Wall
+
+  browser("4th")
+  x <- nrow(df_subset2)
+  caseNameOut <- paste0(df_subset2$output_to[1], "4th",WBAR)
+  for (v in 1:x){
+    #browser("4th to LommaGW1")
+    caseIn <- df_subset2$output_to[v]
+    new_row <- data.frame(
+      casename      = caseIn,
+      nbs_device_id = "",
+      time_start    = "1",
+      end_time      = "8",
+      link_time     = 0,
+      output_to     = caseNameOut,
+      overflow     = "",
+      stringsAsFactors = FALSE
+    )
+    # Append the Case row to the new system
+    new_system <<- rbind(new_system, new_row)
+    #browser("4th")
+    #set new output tank for every 4th tank.
+    if(v %% 2 == 0) {
+      #rowInput <- df_subset$output_to[v]
+      iAddNBS(rowInput = caseNameOut,nbsName ="LommaGW6",caseNameOut, NBSID = "LGW6", overflowTank = "Tank_Discharge")
+      #browser("group to 5", next 5)
+      caseNameOut <- paste0(df_subset2$output_to[v+1], "4th",WBAR)
+
+    }
+
+    #Next v
+  }
+
+
+  #browser("remainder")
+  #Create one final NBS for any remaining Cases not in set of 2
+  if(v %% 4 == 0) {
+    dummy <- 1
+  }else {
+
+    rowInput <- df_subset$output_to[v]
+    iAddNBS(rowInput = caseNameOut,nbsName = "LommaGW6" ,caseNameOut, NBSID = "LGW6", overflowTank = "Tank_Discharge")
+
+  }
+
+  #Put final effluent into discharge tank
+  grepStr <- paste0("_worstLommaGW6") #e.g. _worstLommaGW6
+  #df_subset3 <<- new_system[grepl("worst4th_worst_LGW1_worst", new_system$output_to), ]
+  df_subset3 <<- new_system[grepl(grepStr, new_system$output_to), ]
+  x <- nrow(df_subset3)
+  for (v in 1:x){
+    #browser("4th to LommaGW1")
+    caseIn <- df_subset3[v,6]
+    new_row <- data.frame(
+      casename      = caseIn,
+      nbs_device_id = "",
+      time_start    = "",#v,
+      end_time      = "",#v,
+      link_time     = 0,
+      output_to     = "Tank_Discharge",
+      overflow     = "",
+      stringsAsFactors = FALSE
+    )
+    # Append the Case row to the new system
+    new_system <<- rbind(new_system, new_row)
+  }
+
+
+  #report to Console
+  iAddReportingforSystem1_2()
+  tableName <- "demo_system20b"
+  iUpploadTabletoDb(tableName, new_system)
+  view(new_system)
+} #System0End Adds Paired NBS as per 2b reporting
+
+iBuildSystem02bWBAR_End_1DAY_WBAR <- function(){
+  ######################### DESCRIPTION #######################################
+  ## Pairs of houses feed into 1 NBS, oveflow is direct into 2nd NBS.
+  ## Sets of four NBS feed into 2nd NBS, overlow is direct to discharge.
+  #############################################################################
+  #############################################################################
+  new_system <<- newSystemStart
+  ##################### Build Pairs to share an NBS ###########################
+
+  df <- new_system
+  df_subset <- df[grepl("Tank_Case_Domestic", df$output_to), ]
+  uniqueTanks <- unique(df_subset$output_to)
+
+  #browser("Append Case")
+  #Now, for each unique tank, put it into a PAIRED Tank
+  x <- 1
+  for(t in uniqueTanks){
+    if(t != "Tank_Discharge") {
+
+      #if i is odd then its time for a new output tank.
+      #set the output to previous tank if i is even.
+      if(x %% 2 == 0) {
+        caseNameOut <- paste0("Tank_Pair", x, WBAR)
+      } else {
+        caseNameOut <- paste0("Tank_Pair", x-1, WBAR)
+      }
+      x <- x + 1
+      caseIn <- t
+      new_row <- data.frame(
+        casename      = caseIn,
+        nbs_device_id = "",
+        time_start    = "1",#v,
+        end_time      = "8",#v,
+        link_time     = 0,
+        output_to     = caseNameOut,
+        overflow     = "",
+        stringsAsFactors = FALSE
+      )
+
+      # Append the Case row to the new system
+      new_system <<- rbind(new_system, new_row)
+      #Next t
+    }
+  }
+
+  #browser("Append Case")
+  #For each unique paired tank, put it into an NBS and name an overflow tank
+  df <- new_system
+  df_subset <- df[grepl("Pair", df$output_to), ]
+  uniqueTanks <- unique(df_subset$output_to)
+  for(t in uniqueTanks){
+    if(t != "Tank_Discharge") {
+
+      #add the overflow back
+      caseNameIn <- t
+
+      caseNameOut <- paste0(t)
+
       # Append the Case row to the new system
 
       # put the effluent into the NBS
-      #browser("2b to NBS")
+
       caseNameIn <- t
       nbsName<- paste0("LommaGW1")
       overflowTank <- paste0(caseNameIn, "_of")
@@ -993,8 +1161,6 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
   ########################### END link overflow to next NBS ######################
   ################################################################################
 
-  ########################### END link overflow to next NBS ######################
-  ################################################################################
 
   #Now filter to only rows with LommaGW1 as casename.
   #Create a vector with every tank from Output
@@ -1003,7 +1169,6 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
   df_subset2 <- new_system[match(unique(new_system$output_to[grepl(grepString, new_system$output_to)]),
                                  new_system$output_to), ]
 
-  #put each into a new tank 2 at a time.
   #put each new tank into a new Green Wall
 
   browser("4th")
@@ -1015,8 +1180,8 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
     new_row <- data.frame(
       casename      = caseIn,
       nbs_device_id = "",
-      time_start    = "1",#v,
-      end_time      = "8",#v,
+      time_start    = "1",
+      end_time      = "8",
       link_time     = 0,
       output_to     = caseNameOut,
       overflow     = "",
@@ -1027,9 +1192,9 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
     #browser("4th")
     #set new output tank for every 4th tank.
     if(v %% 2 == 0) {
-      #rowInput <- df_subset$output_to[v]
+
       iAddNBS(rowInput = caseNameOut,nbsName ="LommaGW6",caseNameOut, NBSID = "LGW6", overflowTank = "Tank_Discharge")
-      #browser("group to 5", next 5)
+
       caseNameOut <- paste0(df_subset2$output_to[v+1], "4th",WBAR)
 
     }
@@ -1049,16 +1214,9 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
 
   }
 
-  #Get all the tanks with "4th" in their name
-  #subnewSys <<- new_system[new_system$casename == "4th", ]
-  #x <- nrow(subnewSys)
-  #for (v in 1:x){
-
-  #}
-
   #Put final effluent into discharge tank
   grepStr <- paste0("_worstLommaGW6") #e.g. _worstLommaGW6
-  #df_subset3 <<- new_system[grepl("worst4th_worst_LGW1_worst", new_system$output_to), ]
+
   df_subset3 <<- new_system[grepl(grepStr, new_system$output_to), ]
   x <- nrow(df_subset3)
   for (v in 1:x){
@@ -1067,8 +1225,8 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
     new_row <- data.frame(
       casename      = caseIn,
       nbs_device_id = "",
-      time_start    = "",#v,
-      end_time      = "",#v,
+      time_start    = "",
+      end_time      = "",
       link_time     = 0,
       output_to     = "Tank_Discharge",
       overflow     = "",
@@ -1084,8 +1242,15 @@ iBuildSystem02bWBAR_End_WBAR <- function(){
   tableName <- "demo_system20b"
   iUpploadTabletoDb(tableName, new_system)
   view(new_system)
-} #System0End Adds Paired NBS as per 2b reporting
+} #System0End Adds Paired NBS as per
 
+#################################################################################
+#################### END Build Systems in parts #################################
+#################################################################################
+
+#################################################################################
+############## Build Complete NBS Systems (new set of households each time) #####
+#################################################################################
 
 #Altnernative Complete Systems (new Cases and pairings for each generated system)
 ibuildSystem1WBAR <- function(){
@@ -1115,10 +1280,10 @@ ibuildSystem1WBAR <- function(){
 
   #Calc number of each type of household
   #browser("test")
-  N <- 100 # number of people
-  Single <- 50 # number of single people
-  Shared <- 25 # number of people in shared house of 4
-  Family <- 25 # number of people in family of 4
+  N <- 100
+  Single <- 50 # number of single households
+  Shared <- 25 # number of shared households of 4
+  Family <- 25 # number of families of 4
 
   FamilyP <- round(Family / 4)
   SharedP <- round(Shared / 4)
@@ -1177,10 +1342,11 @@ ibuildSystem1WBAR <- function(){
 
   ####################### Put all results from LGW1 into Discharge Tank
   #browser()
+
   #Put final effluent into discharge tank
-  #Tank_Case_Domestic_UK_Single_worst29_worst_LGW1_worst
+
   grepStr <- paste0(WBAR,"LommaGW1")
-  #df_subset3 <<- new_system[grepl("worst4th_worst_LGW1_worst", new_system$output_to), ]
+
   df_subset3 <<- new_system[grepl(grepStr, new_system$output_to), ]
   x <- nrow(df_subset3)
   for (v in 1:x){
@@ -1206,7 +1372,7 @@ ibuildSystem1WBAR <- function(){
   iUpploadTabletoDb(tableName, new_system)
   view(new_system)
 
-} #SIMPLE 1:1 house:NBS. fixed timing per type.
+} #SIMPLE 1:1 house:NBS.
 iBuildSystem2aWBAR <- function(){
 
   ######################### DESCRIPTION #######################################
@@ -1219,13 +1385,14 @@ iBuildSystem2aWBAR <- function(){
   ## Each NBS is the same type, but performance per house may vary if _Rand set.
   ##
   ## Pairs of houses feed into 1 NBS, oveflow is direct to discharge.
-  ## Sets of four NBS feed into 2nd NBS, overlow is direct to discharge.
+  ## Pairs of NBS feed into 2nd NBS, overlow is direct to discharge.
   #############################################################################
   #############################################################################
-  #browser("iBuildSystem2aWBAR")
+
   #set if worst, best, avrg or rand case
   WBAR <<- "_worst"
   #browser("demo2")
+
   #Create a blank system
   iNewSystem()
   #Create a blank system
@@ -1240,10 +1407,10 @@ iBuildSystem2aWBAR <- function(){
 
   #Calc number of each type of household
   #browser("test")
-  N <- 100 # number of people
-  Single <- 50 # number of single people
-  Shared <- 25 # number of people in shared house of 4
-  Family <- 25 # number of people in family of 4
+  N <- 100
+  Single <- 50 # number of single households
+  Shared <- 25 # number of shared households of 4
+  Family <- 25 # number of families of 4
 
   FamilyP <- round(Family / 4)
   SharedP <- round(Shared / 4)
@@ -1403,7 +1570,7 @@ uniqueTanks <- unique(df_subset$output_to)
   iAddReportingforSystem1_2()
   tableName <- "demo_system2a"
   iUpploadTabletoDb(tableName, new_system)
-} #2:1+4:1 house:NBS. fixed timing, per type
+} #Paired houses and pair NBS, overflow unmanaged
 iBuildSystem2bWBAR <- function(){
   ######################### DESCRIPTION #######################################
   ################# Creates 100 houses for three different types of household
@@ -1436,10 +1603,10 @@ iBuildSystem2bWBAR <- function(){
 
   #Calc number of each type of household
   #browser("test")
-  N <- 100 # number of people
-  Single <- 50 # number of single people
-  Shared <- 25 # number of people in shared house of 4
-  Family <- 25 # number of people in family of 4
+  N <- 100
+  Single <- 50 # number of single households
+  Shared <- 25 # number of shared households of 4
+  Family <- 25 # number of families of 4
 
   FamilyP <- round(Family / 4)
   SharedP <- round(Shared / 4)
@@ -1497,7 +1664,7 @@ iBuildSystem2bWBAR <- function(){
     vecRow <- vecRow + 1
   }
 
-  #browser("Append Case")
+
   #For each unique paired tank, put it into an NBS and name an overflow tank
   df <- new_system
   df_subset <- df[grepl("Pair", df$output_to), ]
@@ -1530,7 +1697,6 @@ iBuildSystem2bWBAR <- function(){
 #         SO IF YOU WANTED TO GET OUTPUT ON THE EFFECTIVENESS OF THE FIRST ROW OF NBS
 #         THAT WOULD NEED TO BE DONE BEFORE THIS PROCESS
 #
-#         NOTE THAT THIS COULD HAVE BEEN DONE BY iAddNBS INSTEAD
 ################################################################################
 
   # get the rows to change.
@@ -1554,7 +1720,7 @@ iBuildSystem2bWBAR <- function(){
       overflow     = "",
       stringsAsFactors = FALSE
     )
-    #browser("overflow into effluent")
+
     # Append the Case row to the new system
     new_system <<- rbind(new_system, new_row)
   }
@@ -1607,7 +1773,7 @@ iBuildSystem2bWBAR <- function(){
 
 
   #browser("remainder")
-  #Create one final NBS for any remaining Cases not in set of 2
+
   if(v %% 2 == 0) {
     dummy <- 1
   }else {
@@ -1617,12 +1783,6 @@ iBuildSystem2bWBAR <- function(){
 
   }
 
-  #Get all the tanks with "4th" in their name
-  #subnewSys <<- new_system[new_system$casename == "4th", ]
-  #x <- nrow(subnewSys)
-  #for (v in 1:x){
-
-  #}
 
   #Put final effluent into discharge tank
   grepStr <- paste0("_worstLommaGW6") #e.g. _worstLommaGW6
@@ -1652,6 +1812,6 @@ iBuildSystem2bWBAR <- function(){
   tableName <- "demo_system2b"
   iUpploadTabletoDb(tableName, new_system)
   view(new_system)
-} # 2:1+4:1 house:NBS, chained overflow, fixed timing, per type
+} #Paired houses and pair NBS, overflow managed
 
 

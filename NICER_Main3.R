@@ -17,7 +17,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   sysdf1 <- Systemdf
   Systemdf <- sysdf1
 
-  #Repeated as not passed via plummer. Legacy?
+  #Repeated as not passed via plummer
   CaseIndependence <- FALSE
   DeviceIndependence <- TRUE
   subTankPerPeriod <- TRUE
@@ -33,12 +33,11 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   FlowIn <- FlowRateIn
   FlowOut <- FlowCapacity
   #TimeStep <- 0
-  Saturation <- 0
-  Saturation <- 0
-  TimeStepMax <- 3
-  Remainder <- -1
-  Overflow <- -1
-  Mixer <- 0
+  #Saturation <- 0
+  #TimeStepMax <- 3
+  #Remainder <- -1
+  #Overflow <- -1
+  #Mixer <- 0
  x <- 1
   #XPL is whatever the base x axis is on a segmented model,
   #which has the break points. In this code it is assumed to be ProcessedLiters
@@ -51,7 +50,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
 
 
   ################################### TANK SET UP ################################
-  #browser(text= 'tank set up')
+  #browser('tank set up')
   #Set Up Tank ready for outflow
   CaseIndependence <- TRUE
   if(CaseIndependence == TRUE){#resets tank name so new tank will be created
@@ -62,14 +61,14 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
     }
 
   IOSwitch <- 0
-  if(IOSwitch == 0){  #legacy!
+  if(IOSwitch == 0){
 
 
     #Vol 1 from Loadings
 
     aTankVol <- 0
 
-    #Find the relevant tank by name from
+    ##Find the relevant tank by name from
 
     dfSysTanks <- dfSysTanks
     dfSysTanksIndex <- nrow(dfSysTanks)
@@ -372,7 +371,6 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         mixedLoading <- mixedLoadList[[1]]
         mixedVol <- mixedLoadList[[2]]
 
-        # BOD is being mixed to 15.2 above HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
         loadTracker[CaseEnum, LoadEnum] <- mixedLoading
         if(LoadEnum == (FlowRateIndex -1)){
           loadTracker[CaseEnum, FlowRateIndex] <- mixedVol  #Only add volume if all loadings are completed
@@ -415,9 +413,8 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
         #browser("Case Update System Tanks if load Enum <> 1")
         #Add tank
         #debug(iTank)
-        #browser("I tank 1 start")
         dfSysTanks <- iTank(CaseSysTankName, CaseOutPut, CaseEnum, MixSwitch, IOSwitch, dfSysTanks, Load1, Vol1, TimeStep, LoadEnum)
-        #browser("I tank 1 end")
+
         CaseOutTankIndex <- which(dfSysTanks$TankCol == CaseSysTankName)
 
         loadTracker[CaseEnum, LoadEnum] <- Load1
@@ -482,7 +479,7 @@ NICE.Main3.CaseHandler <- function(CaseEnum, TimeStart, TimeStep, dfSysTanks, Ca
   NBSDevType <- Absdf[NBSDeviceIndex, NBSDeviceTypeIndex]
 
 
-  Remainder <- -1
+  #Remainder <- -1
   FirstPass <- 0
 
 
@@ -528,9 +525,9 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   tankName3 <- tankName2
 
   #Temporary Hard Code for ReCycles
-  Cycle <- 1 #Take this from System Table???
+  Cycle <- 1 #Take this from System Table - Future option
 
-  #GET THE NBSDev
+  ##GET THE NBSDev
   AbsdfDevTypeIndex <- grep("^device_type$", colnames(Absdf), ignore.case = TRUE)
   NBSDevType <- Absdf[NBSDeviceIndex, AbsdfDevTypeIndex]
 
@@ -538,7 +535,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #OverflowIndex <- grep("^Overflow$", colnames(CaseLoadM))
   #OverflowTankName <- Systemdf[NBSDeviceIndex, OverflowIndex]
 
-  #Get the capacity of the NBS
+  ##Get the capacity of the NBS
   #browser("NBS Capacity")
   AbsdfCapacityIndex <- grep("^CAPACITY$", colnames(Absdf), ignore.case = TRUE)
   NBSCapacity <- Absdf[NBSDeviceIndex, AbsdfCapacityIndex]
@@ -556,11 +553,6 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
   #if(tankName == "HF1"){
   #  browser("tankName")
   #}
-  #debug(iTank)
- if(tankName == "Tank_Pair6_worst_LGW1_worst") {
-   x <- 1
-   browser("tn")
-   }
 
   Load1 <- 0
   Vol1 <- 0
@@ -587,7 +579,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
       ##########################################################################
       ##########################################################################
 
-      #browser("Capacity Check")
+      ##browser("Capacity Check")
       overflowvol <- CaseLoadMTotalVolume - NBSCapacity
       if(overflowvol > 0) {
         CaseLoadM[CaseLoadMIndex1, CaseLoadMTotVolIndex] <- NBSCapacity # !!!!  Reduce the loading to Capacity
@@ -1168,7 +1160,7 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
 
               #Retention time now handled in System16.R
               CaseLoadM[TimeStep, LoadEnum] <- CaseLoadM[TimeStep, LoadEnum] - loadExtract # '[red] @Purple Update the loadings
-              if(CaseLoadM[TimeStep, LoadEnum] == 15.14){browser("stop")}
+
 
               ################################################################################
               ##################### Bi PRODUCTS   ############################################
@@ -1304,20 +1296,8 @@ NICE.Main3.NBSImpactCalc <- function(CaseLoad, TimeStart, TimeStep, NBSDeviceInd
       }
 
 
-
-    #} close for if reciculate 283
-
     LoadEnum <- LoadEnum + 1 }
      #browser("flow water onward")
-
-   #Apply the result
-   #browser("Update CaseLoadM with LoadExtract")
-   #browser("volume update")
-   #NO NEED TO UPDATE VOLUME HERE????????????????????????
-   #CaseLoadM[TimeStep, CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
-   #   CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] + CaseLoadM[TimeStep, CaseLoadMTotVolIndex]
-   #    if (is.na(CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex])) {CaseLoadM[(TimeStep + NBSRetentionTime), CaseLoadMTotVolIndex] <- CaseLoadM[TimeStep, CaseLoadMTotVolIndex] }
-
 
   ##############################################################################
   ###################### NBS END ###############################################
@@ -1425,47 +1405,6 @@ Nice.Main3.TankMixer <- function(sourceTankName, targetTankName, dfSysTanks,time
 
 
             dfSysTanks <- dfSysTanksPlusmixedTankOut
-
-            #if (dfSysTanksLength < dfSysTanksPlusmixedTankOutlength) {
-            # If this is the first loading AND the first water arriving in the tank for that time step, then either set the total volume to this Cases flow rate (for an independent Case) or add to the existing total volume
-            # #the flow rate from the new case..
-            # if(LoadEnum == 1) { #Manage the volum to be added per TIME STEP (NOT PER CASE OR PER LOADING)
-            #   #browser("start Load Loop for overflow tank")
-            #
-            #   # browser("Vol2 Temp Check")
-            #   # dfSysTanksRowIndex <- which(dfSysTanks$TankCol == targetTankName)
-            #   # templist <-  colnames(dfSysTanks[[1,2]])
-            #   # aTankVolIndex <- grep("^TotalVolume$", colnames(dfSysTanks))
-            #   # aTankmyDFTotVolIndex <- grep("^TotalVolume$", templist)
-            #
-            #   # Vol2  <- dfSysTanks[[dfSysTanksRowIndex,2]][CaseLoadMIndex1, aTankmyDFTotVolIndex]
-            #   # #dfSysTanks <- mixedTankOut
-            #   # Load2 <- dfSysTanks[[dfSysTanksRowIndex,2]][CaseLoadMIndex1, LoadEnum]
-            #   #
-            #   #
-            #   # mixedLoadList <- iMix(Vol1, Load1, Vol2, Load2)
-            #   # mixedLoad <- as.numeric(mixedLoadList[[1]])
-            #   # mixedVol <- as.numeric(mixedLoadList[[2]])
-            #   #
-            #   #
-            #   #
-            #   # # Update SysTank
-            #   # dfSysTanks[[dfSysTanksIndex,2]][CaseLoadMIndex1, LoadEnum] <- mixedLoad
-            #
-            #   browser("vol update check")
-            #   if(is.na(dfSysTanks[[targetTankIndex,2]][CaseLoadMIndex1,  CaseLoadMTotVolIndex])) {#This is the first loop for the tank at that time step
-            #     #Continue with the from previous case
-            #     dfSysTanks[[targetTankIndex,2]][CaseLoadMIndex1,  CaseLoadMTotVolIndex] <- Vol1
-            #
-            #   } else {# add to the volume already there
-            #     dfSysTanks[[targetTankIndex,2]][CaseLoadMIndex1,  CaseLoadMTotVolIndex] <- dfSysTanks[[1,2]][sourceTankIndex,  CaseLoadMTotVolIndex] + Vol1
-            #   }
-            # }
-
-            #}
-
-
-
 
           }
 

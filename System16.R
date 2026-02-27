@@ -12,21 +12,21 @@
 
 #Connect to the CASE table in postgress and read each line in order,
 
-#######################################  SOURCES ###################################
+  #######################################  SOURCES ###################################
 #source("System16.R")
 #source("~/foobar/NICER/NICER_Main3.R")
 #source("~/foobar/NICER/NICER_SetUp2.R")
 
 source("/home/rstudio/foobar/NICER/NICER_Main3.R")
-#source("/home/rstudio/foobar/NICER/NICER_SetUp2.R")  #Comment Out to run without database
+
 
 ############################## Report to Excel must be sourced first #############
 
-
+##iStoreGraphs
 iStoreGraphs <- function(p){
 
   library(ggplot2)
-  browser("store graph")
+  #browser("store graph")
   # Initialize empty list to store plots
   if (!exists("plotList", envir = .GlobalEnv)) {
     plotList <<- list()
@@ -36,7 +36,7 @@ iStoreGraphs <- function(p){
   plotList[[length(plotList) + 1]] <<- p
   # END store graphs
 }
-
+##iPlotStoredGraphs
 iPlotStoredGraphs <- function(){
   if (!is.null(dev.list()["RStudioGD"])) dev.off(dev.list()["RStudioGD"])
   library(ggplot2)
@@ -88,7 +88,7 @@ iPlotStoredGraphs <- function(){
   }
 
 }
-
+##iReporttoExcel
 iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFilePath) {
 
   #library(xlsx)
@@ -185,9 +185,9 @@ iReporttoExcel <- function(dfSysTanks, tankName, tabName, excelFileName, excelFi
   #browser("END")
   msg <- "Output Exported to Excel"
   return(msg)} #End iReporttoExcel
-
+##iReporttoGraph
 iReporttoGraph <- function(df, usrSystemTbl) {
- browser("graph")
+ #browser("graph")
  #df <- na.omit(df)
   # Load necessary library
   library(ggplot2)
@@ -284,7 +284,7 @@ iReporttoGraph <- function(df, usrSystemTbl) {
 
 
 
-############################# END REPORTTO EXCEL #################################
+############################# END REPORTS #################################
 
 
 #Hard Coded Variables and Switches
@@ -313,7 +313,7 @@ aTankPourRate <- 500  # Sets the rate at which aTank outputs back into the syste
 
 
 ############################# Functions Calls ######################################
-
+##System16.R.SystemRun
 System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   #Define Case Output Table
   # Get the index range for loadings up to FlowRate
@@ -326,7 +326,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   #usrSystemTbl <- "List&system_small2;system2;system3"
   #usrSystemTbl <- "List&system_small2"
   if(is.null(usrSystemTbl)) {
-    #NB cannot run list of tables through R at present
 
     usrSystemTbl <- "List~system_small2"
     #usrSystemTbl <- "List~system_geo1"#"List~system_small2"
@@ -481,7 +480,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   longestRetentionTime <- 0
 
 
-  #browser("calculate system end time")
+  ##browser("calculate system end time")
   PeriodIndexSystemdf <- 0
   while (systemdflooper < length(Systemdf[,1])) {
   #browser("while systemdf")
@@ -555,7 +554,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
             stop(paste0("WARNING - NBS Without NBS ID"))
           }
           if(Absdf$retention_time[NBSRowIndex] > longestRetentionTime) { longestRetentionTime <- Absdf$retention_time[NBSRowIndex]}
-
+          #browser("retention time")
         }
 
 
@@ -599,11 +598,6 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
   ##### CodeSection2  START Build the Case Output Table Template ###############
   ##############################################################################
 
-
-
-
-  #loadP <- rep("P", 11)   #OLD, Hard Coded to fix number of time steps at 11 for unit testing
-  #loadN <- c(1:11)
   warning(paste0("system end time:", systemEndTime))
   loadP <- rep("P", systemEndTime)
   loadN <- c(1:systemEndTime)
@@ -621,7 +615,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   myDFSize <- loadNameLength * systemEndTime #loadRows  ONLY NOT META DATA!!!!
 
-  #Create a dataframe with a matrix in on column
+  ##Create a dataframe with a matrix in one column
   myDF <- data.frame(i=integer(), loadArray=I(list()))
   #myDF[1:11, 'i'] <- 1
 
@@ -645,6 +639,8 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
   #TankCol <- c("test", "test", "test","test", "test")
   #browser(text = "Tank Col Break")
+
+  ##TankCol is a vector form of one row from the CaseOutPut
   TankCol <- empty_vec
   CaseOutPut['TankCol'] <- TankCol
   dfSysTanks <- as.data.frame(CaseOutPut)  #a dataframe array of tanks which can take the output from Cases
@@ -704,7 +700,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
     if (grepl("^CASE", sysRowName, ignore.case = TRUE)) {
 
       ##############################################################################
-      #    ADD GEO CASES TO loaddf here ############################################
+      ##    ADD GEO CASES TO loaddf here ############################################
       ##############################################################################
 
       if (grepl("_GEO$", sysRowName, ignore.case = TRUE)) {
@@ -752,7 +748,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       x <- 1
       # IF the  row is a case,
-      # Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
+      ## Grep the row in the loadings DF by CASE NAME. From this get CaseEnum based on its row index.
       sysRowName <- paste("^", sysRowName, "$", sep= "")
       CaseEnum <- grep(sysRowName, rownames(loaddf), perl = TRUE, ignore.case = TRUE)
       #if (CaseEnum == -1) {browser("CaseEnum")}
@@ -798,7 +794,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
           CaseEnum <- -1
           #browser("NO CASE")
         }
-
+        ## Process the Case
         CaseOut <- NICE.Main3.CaseHandler(CaseEnum, TimeStart, TimeStep, dfSysTanks, CaseOutPut, loaddf, Absdf, sysRowInt, Systemdf)
         #browser("CaseOut")
         dfSysTanks <- CaseOut
@@ -876,7 +872,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
       }
 
 
-      else { #ASSUME OUITPUT TO AN NBS
+      else { #ASSUME OUTPUT TO AN NBS
 
         #Find the NBS Device ID from the DeviceName
         #browser("to NBS")
@@ -1083,7 +1079,7 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
 
       msg <- messageStrAll
 
-      browser("report")
+      #browser("report")
       ReportNameStart <- "System_Discharge_"
       ReportNameAll <- paste0(ReportNameStart, usrSystemTbl)
 
@@ -1094,12 +1090,12 @@ System16.R.SystemRun <- function(usrSystemTbl = NULL) {
         msg <- iReporttoExcel(dfSysTanks, "Tank_Discharge", tabName, excelFileName, excelFilePath)
         warning(paste("Reported to Excel", NBSDeviceName))
       }
-      browser("graphs")
+      #browser("graphs")
 
       ##############################################################################
       ################ GRAPH RESULTS ###############################################
       ##############################################################################
-      browser("Graph")
+      #browser("Graph")
       x <- dfSysTanks[[2]]
       x <- dfSysTanks[[2]][1]
       x <- x[[1]]
@@ -1228,6 +1224,6 @@ return(msg)
 
 }#triggered by source on save. Runs NICER.
 
-System16.R.SystemRun()  # For calling function from RStudio #
+#System16.R.SystemRun()  # For calling function from RStudio #
 
 
